@@ -33,7 +33,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=46";
+    const V = "?v=47";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
@@ -54,7 +54,8 @@
   // a US state (or any place with a data bundle but no country file) opens on its data bundle, with its own census panels
   const asState = () => fetch(atlasData(`data/${key}/data.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(D => ({ key, title: D.title, panels: true, state: true }));
-  fetch(`assets/countries/${key}.json`).then(r => r.ok ? r.json() : asState()).then(C => {
+  // the country file is version-tagged: a page switched to the panels must not be served stale
+  fetch(`assets/countries/${key}.json?v=47`).then(r => r.ok ? r.json() : asState()).then(C => {
     if (C.panels) return panelPage(C);
     document.title = `${C.title} · Atlas of Voting Blocs`;
     $("c-title").textContent = C.title;

@@ -20,9 +20,8 @@ WORLD = os.path.join(REPO, "assets", "world")
 
 # blocs: per-unit assignments (column "bloc") for sizes; profiles: bloc x election mean shares (wide), or long (Colombia)
 CONFIG = {
-    "austria":  dict(blocs="Austria/model/fits/blocs_K10.csv", profiles="Austria/model/fits/bloc_profiles_K10.csv", unit="municipalities"),
-    "bosnia":   dict(blocs="Bosnia/hor_panel/model/fits_municipal/blocs_K8.csv", profiles="Bosnia/hor_panel/model/fits_municipal/bloc_profiles_K8.csv",
-                     unit="municipalities", heat="Bosnia/hor_panel/model/fits_municipal/heatmap_blocs_K8.png"),
+    "austria":  dict(panels=True, bundle=True, unit="municipalities"),
+    "bosnia":   dict(panels=True, bundle=True, unit="municipalities"),
     "bulgaria": dict(blocs="Bulgaria/model/vote_fits/blocs_K10.csv", profiles="Bulgaria/model/vote_fits/bloc_profiles_K10.csv",
                      unit="municipalities", heat="Bulgaria/maps/heatmap_parliament_2013-2026.png"),
     "brazil":   dict(panels=True, bundle=True, unit="polling places"),
@@ -30,14 +29,13 @@ CONFIG = {
                      unit="municipalities"),
     "croatia":  dict(panels=True, bundle=True, unit="polling stations"),
     "czechia":  dict(panels=True, bundle=True, unit="polling districts"),
-    "hungary":  dict(blocs="Hungary/model/fits_2014-2026/blocs_K15.csv", profiles="Hungary/model/fits_2014-2026/bloc_profiles_K15.csv",
-                     unit="settlements", heat="Hungary/maps/heatmap_parliament_1990-2026.png"),
+    "hungary":  dict(panels=True, bundle=True, unit="settlements"),
     "india":    dict(unit="assembly-constituency segments", heat="India/LSAC/model/maps/heatmap_ls_national_K16_clustered.png"),
     "israel":   dict(blocs="Israel/realign_2011/model/fits_2019_2022/blocs_K12.csv", profiles="Israel/realign_2011/model/fits_2019_2022/bloc_profiles_K12.csv",
                      unit="statistical areas"),
     "japan":    dict(panels=True, bundle=True, unit="municipalities"),
     "netherlands": dict(panels=True, bundle=True, unit="municipalities"),
-    "poland":   dict(heatjson=True, unit="polling districts"),
+    "poland":   dict(panels=True, bundle=True, unit="polling districts"),
     "romania":  dict(panels=True, bundle=True, unit="communes and towns"),
     "serbia":   dict(panels=True, bundle=True, unit="polling stations"),
     "slovakia": dict(blocs="Slovakia/model/fits/nrsr/blocs_K10.csv", profiles="Slovakia/model/fits/nrsr/bloc_profiles_K10.csv", unit="units"),
