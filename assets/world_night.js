@@ -140,7 +140,7 @@
       .on("click", (e, c) => { e.stopPropagation(); openCity(c); })
       .on("keydown", (e, c) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCity(c); } });
     cityG.append("circle").attr("class", "hit").attr("r", 4);    // invisible, a larger target for the pointer
-    cityG.append("circle").attr("class", "dot").attr("r", 1.6);
+    cityG.append("circle").attr("class", "dot").attr("r", 2.2);
     const placeCities = () => { const r = proj.rotate(), centre = [-r[0], -r[1]];
       cityG.attr("display", c => d3.geoDistance([c.lon, c.lat], centre) < Math.PI / 2 - 0.02 ? null : "none")
         .attr("transform", c => { const p = proj([c.lon, c.lat]); return p ? `translate(${p[0]},${p[1]})` : null; }); };
