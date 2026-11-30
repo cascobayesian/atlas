@@ -22,6 +22,8 @@ a { color: var(--ng-accent); }
 .ng-head .home { margin-left: auto; color: var(--ng-muted); text-decoration: none; font-size: .85rem; }
 .ng-refs { color: var(--ng-muted); font-size: .84rem; line-height: 1.5; margin: .3rem 0; max-width: 62rem; }
 .ng-refs b { color: var(--ng-ink); font-weight: 600; }
+.ng-cite { padding-left: 1.3rem; margin-top: 0; }
+.ng-cite li { margin: .15rem 0; }
 main { max-width: 1240px; margin: 0 auto; padding: 0 16px 3rem; }
 h1 { font-family: "IBM Plex Serif", serif; font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 1rem 0 .2rem; }
 .lede { color: var(--ng-muted); margin: 0 0 1rem; max-width: 60rem; font-family: "IBM Plex Serif", serif; font-style: italic; }
@@ -110,7 +112,12 @@ footer { color: var(--ng-muted); font-size: .8rem; margin-top: 1.4rem; }
 <p id="ng-view-note" aria-live="polite"></p>
 <footer>
   <p class="ng-refs">Code, datasets and examples: <a href="https://github.com/cascobayesian/atlas">cascobayesian/atlas</a>; the beta-binomial mixture model code, <a href="https://github.com/cascobayesian/Elections.BBMM">Elections.BBMM</a>; the data and analyses behind the atlas, <a href="https://github.com/cascobayesian/Local.Politics">Local.Politics</a> (GitHub).</p>
-  <p class="ng-refs"><b>Citation.</b> The atlas: John D. O&rsquo;Brien (2026), <i>Atlas of Voting Blocs</i>, <a href="https://cascobayesian.github.io/atlas/">https://cascobayesian.github.io/atlas/</a> (Zenodo, <a href="https://doi.org/10.5281/zenodo.24669180">doi:10.5281/zenodo.24669180</a>; data, <a href="https://doi.org/10.5281/zenodo.24669252">doi:10.5281/zenodo.24669252</a>; <a href="https://github.com/cascobayesian/atlas/blob/main/CITATION.cff">CITATION.cff</a>). The method itself: John D. O&rsquo;Brien (2026), &ldquo;<a href="https://doi.org/10.1017/psrm.2025.10050">A Bayesian mixture model captures temporal and spatial structure of voting blocs within longitudinal referendum data</a>,&rdquo; <i>Political Science Research and Methods</i>, 1&ndash;22. The analysis of local politics: Aaron Kaufman and John D. O&rsquo;Brien, &ldquo;The Structure of Local Politics,&rdquo; available on request.</p>
+  <p class="ng-refs"><b>Citation.</b></p>
+  <ul class="ng-refs ng-cite">
+    <li>The atlas itself: John D. O&rsquo;Brien (2026), <i>Atlas of Voting Blocs</i>, <a href="https://cascobayesian.github.io/atlas/">https://cascobayesian.github.io/atlas/</a> (Zenodo, <a href="https://doi.org/10.5281/zenodo.24669180">doi:10.5281/zenodo.24669180</a>; data, <a href="https://doi.org/10.5281/zenodo.24669252">doi:10.5281/zenodo.24669252</a>; <a href="https://github.com/cascobayesian/atlas/blob/main/CITATION.cff">CITATION.cff</a>).</li>
+    <li>The statistical method: John D. O&rsquo;Brien (2026), &ldquo;<a href="https://doi.org/10.1017/psrm.2025.10050">A Bayesian mixture model captures temporal and spatial structure of voting blocs within longitudinal referendum data</a>,&rdquo; <i>Political Science Research and Methods</i>, 1&ndash;22.</li>
+    <li>The analysis of local politics: Aaron Kaufman and John D. O&rsquo;Brien, &ldquo;The Structure of Local Politics,&rdquo; available on request.</li>
+  </ul>
   <p class="ng-refs"><b>License.</b> The atlas&rsquo;s data, maps and figures are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and its code under the MIT License (<a href="https://github.com/cascobayesian/atlas/blob/main/LICENSE.md">LICENSE</a>). Any use, adaptation or redistribution must credit the atlas and cite it as above.</p>
 </footer>
 </main>
