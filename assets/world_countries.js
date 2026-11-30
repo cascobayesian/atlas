@@ -98,7 +98,10 @@ const STARTED = [
   { name: "Ghana", note: "parliamentary results by constituency, with constituency maps" },
   { name: "Mexico", note: "work begun" },
   { name: "Slovenia", note: "polling stations matched to the 212 current municipalities, 2002–2026" },
-  { name: "Turkey", note: "work begun" }
+  { name: "Turkey", note: "work begun" },
+  { name: "South Africa", note: "work begun" },
+  { name: "Kenya", note: "work begun" },
+  { name: "Nigeria", note: "work begun" }
 ];
 const CANADA = { name: "Canada", key: "canada", title: "Canada", k: 15, k4: "assets/world_k4/canada.json", model: "Dirichlet-multinomial mixture",
   data: "70,644 polling divisions, federal elections 2015–2025; full interactive panels",
@@ -131,5 +134,9 @@ const CITIES = [
   ["calgary", "Calgary", -114.07, 51.05], ["edmonton", "Edmonton", -113.49, 53.55], ["winnipeg", "Winnipeg", -97.14, 49.90],
   ["paris", "Paris", 2.35, 48.86], ["marseille", "Marseille", 5.37, 43.30], ["lyon", "Lyon", 4.84, 45.76], ["nice", "Nice", 7.27, 43.70],
   ["nantes", "Nantes", -1.55, 47.22], ["montpellier", "Montpellier", 3.88, 43.61], ["strasbourg", "Strasbourg", 7.75, 48.58],
-  ["vienna", "Vienna", 16.37, 48.21]
+  ["vienna", "Vienna", 16.37, 48.21], ["baltimore", "Baltimore", -76.61, 39.29], ["cleveland", "Cleveland", -81.69, 41.50],
+  ["cincinnati", "Cincinnati", -84.51, 39.10], ["milwaukee", "Milwaukee", -87.91, 43.04], ["madison", "Madison", -89.40, 43.07],
+  ["raleigh", "Raleigh", -78.64, 35.78], ["hamilton", "Hamilton", -79.87, 43.26], ["sao_paulo", "São Paulo", -46.63, -23.55],
+  ["rio", "Rio de Janeiro", -43.20, -22.91], ["brasilia", "Brasília", -47.88, -15.79], ["manaus", "Manaus", -60.02, -3.12],
+  ["prague", "Prague", 14.45, 50.07], ["belgrade", "Belgrade", 20.44, 44.76], ["zagreb", "Zagreb", 15.99, 45.81]
 ].map(([key, title, lon, lat]) => ({ key, title, lon, lat }));

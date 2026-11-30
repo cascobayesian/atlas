@@ -120,7 +120,7 @@ h2.ap-place-name { font-size: 1.7rem; margin: 0; line-height: 1.2; }
 .city-grid figcaption { text-align: center; font-weight: 600; font-size: .95rem; line-height: 1.25; margin-top: .4rem; }
 .city-grid figure:hover, .city-grid figure:focus-visible, .city-grid figure.active { background: #eef1f3; outline: none; }
 .city-grid figure.active figcaption { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-@media (min-width: 1101px) { .city-grid figure:nth-child(17) { grid-column-start: 2; } }
+@media (min-width: 1101px) { #us figure:nth-child(25) { grid-column-start: 3; } }   /* 28 US cities: centre the last row of four */
 .city-head { font-size: 1.35rem; margin: 2rem 0 0; }
 .city-sub { font-size: .95rem; color: var(--slate); margin: .2rem 0 0; }
 @media (max-width: 1100px) { .city-grid { grid-template-columns: repeat(4, 1fr); } }

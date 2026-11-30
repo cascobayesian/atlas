@@ -71,7 +71,7 @@
     ALL.forEach((c, i) => { if (PAGES[i] && PAGES[i].panels) FULL.add(c.name); });
     const countries = topojson.feature(WORLD, WORLD.objects.countries).features;
     const land = svg.append("g").selectAll("path").data(countries).join("path").attr("class", "ng-land")
-      .classed("ng-fit", d => fitBy.has(d.properties.name) || d.properties.name === US_NAME);
+      .classed("ng-fit", d => FULL.has(d.properties.name));   // only coloured countries are clickable; grey ones do nothing
     const paintLand = () => { land.attr("fill", d => {
       const n = d.properties.name;
       if (showQuality) return QUALITY[n] ? QCOL[QUALITY[n]] : TODO_GREY;   // every country, fitted or not
@@ -117,10 +117,12 @@
       const rewind = g => ({ ...g, coordinates: g.type === "Polygon" ? g.coordinates.map(r => r.slice().reverse())
         : g.coordinates.map(p => p.map(r => r.slice().reverse())) });
       const nb = c.kShade || 4;
-      const g = svg.append("g").attr("class", "ng-k4").attr("tabindex", 0).attr("role", "link").attr("aria-label", `Open ${c.title}`);
+      const full = FULL.has(c.name);                     // a grey (in progress) country is not a link
+      const g = svg.append("g").attr("class", full ? "ng-k4" : "ng-k4 ng-grey-fit");
+      if (full) g.attr("tabindex", 0).attr("role", "link").attr("aria-label", `Open ${c.title}`);
       g.selectAll("path").data(fc.features.map(f => ({ ...f, geometry: rewind(f.geometry) }))).join("path")
         .attr("fill", f => blocColour(c.name, f.properties.b, nb));
-      g.on("click", () => open(c)).on("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(c); } })
+      g.on("click", () => { if (full) open(c); }).on("keydown", e => { if (full && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(c); } })
         .on("pointermove", e => { const f = e.target.__data__;
           showTip(e, FULL.has(c.name) ? `${c.title}: K = ${c.k}; bloc ${f.properties.b} of ${nb}, ${Math.round(100 * f.properties.share)}% of units`
             : `${c.title}: K = ${c.k}; full page to come`); })
@@ -147,7 +149,7 @@
       showTip(e, c ? `${c.title}: K = ${c.k}` + (FULL.has(n) ? "" : "; full page to come") : n === US_NAME ? "United States" : started.has(n) ? `${n}: work under way` +
         (QUALITY[n] ? `; records ${Q[QUALITY[n]]}` : "") : QUALITY[n] ? `${n}: election records ${Q[QUALITY[n]]}` : n); })
       .on("pointerleave", hideTip)
-      .on("click", (e, d) => { const c = fitBy.get(d.properties.name); if (c) open(c);  });
+      .on("click", (e, d) => { const c = fitBy.get(d.properties.name); if (c && FULL.has(c.name)) open(c); });
     const redraw = () => { haloC.attr("r", proj.scale() * 1.09); sphere.attr("d", path); grat.attr("d", path); land.attr("d", path); borders.attr("d", path);
       coast.attr("d", path); rim.attr("d", path); layers.forEach(g => g.selectAll("path").attr("d", path)); placeCities(); };
     redraw();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cities by country · Atlas of Voting Blocs</title>
-<meta name="description" content="Voting blocs in 22 US cities, inferred from precinct-level ballot questions and races, and in 8 Canadian cities, from federal elections, in 7 French cities, from presidential first rounds, and in Vienna, from city-council and national elections.">
+<meta name="description" content="Voting blocs in 28 US cities, inferred from precinct-level ballot questions and races, and in 9 Canadian cities, from federal elections, in 4 Brazilian cities, from presidential first rounds, in 7 French cities, from presidential first rounds, in Vienna, from city-council and national elections, and in Prague, Belgrade and Zagreb, from parliamentary elections.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
@@ -12,9 +12,10 @@
 <link rel="stylesheet" href="assets/bloc_profiles.css">
 <link rel="stylesheet" href="assets/atlas_heatmap.css">
 <link rel="stylesheet" href="assets/atlas.css">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script>try { if (sessionStorage.getItem("atlas-scroll") && /[?&]place=/.test(location.search)) document.documentElement.classList.add("restoring"); } catch (e) {}</script>
 <style>.restoring body { visibility: hidden; }</style>
+<style>#ap-colors { display: none !important; }   /* no colour-scheme link on the Cities page */</style>
 </head>
 <body>
 <header class="site-head">
@@ -26,7 +27,7 @@
 </header>
 <main class="wrap">
 <h1 class="title">Cities by country</h1>
-<p class="us-lede">Twenty-two American, eight Canadian and seven French cities and Vienna, each drawn on its own. Click a city to explore its blocs.</p>
+<p class="us-lede">Twenty-eight American, nine Canadian, four Brazilian and seven French cities, Vienna, Prague, Belgrade and Zagreb, each drawn on its own. Click a city to explore its blocs.</p>
 <h2 class="city-head">United States</h2>
 <p class="city-sub">Locations selected for referendum data</p>
 <section class="city-grid" id="us">
@@ -42,13 +43,19 @@
   <figure data-state="dallas" tabindex="0" role="button" aria-label="Show Dallas"><img src="assets/cities/dallas.png" width="600" height="600" alt="Voting blocs of Dallas" loading="lazy"><figcaption>Dallas</figcaption></figure>
   <figure data-state="msp" tabindex="0" role="button" aria-label="Show Minneapolis–St. Paul"><img src="assets/cities/msp.png" width="600" height="600" alt="Voting blocs of Minneapolis–St. Paul" loading="lazy"><figcaption>Minneapolis–St. Paul</figcaption></figure>
   <figure data-state="new_orleans" tabindex="0" role="button" aria-label="Show New Orleans"><img src="assets/cities/new_orleans.png" width="600" height="600" alt="Voting blocs of New Orleans" loading="lazy"><figcaption>New Orleans</figcaption></figure>
+  <figure data-state="madison" tabindex="0" role="button" aria-label="Show Madison"><img src="assets/cities/madison.png" width="600" height="600" alt="Voting blocs of Madison" loading="lazy"><figcaption>Madison</figcaption></figure>
+  <figure data-state="milwaukee" tabindex="0" role="button" aria-label="Show Milwaukee"><img src="assets/cities/milwaukee.png" width="600" height="600" alt="Voting blocs of Milwaukee" loading="lazy"><figcaption>Milwaukee</figcaption></figure>
   <figure data-state="chicago" tabindex="0" role="button" aria-label="Show Chicago"><img src="assets/cities/chicago.png" width="600" height="600" alt="Voting blocs of Chicago" loading="lazy"><figcaption>Chicago</figcaption></figure>
+  <figure data-state="cincinnati" tabindex="0" role="button" aria-label="Show Cincinnati"><img src="assets/cities/cincinnati.png" width="600" height="600" alt="Voting blocs of Cincinnati" loading="lazy"><figcaption>Cincinnati</figcaption></figure>
   <figure data-state="atlanta" tabindex="0" role="button" aria-label="Show Atlanta"><img src="assets/cities/atlanta.png" width="600" height="600" alt="Voting blocs of Atlanta" loading="lazy"><figcaption>Atlanta</figcaption></figure>
   <figure data-state="detroit" tabindex="0" role="button" aria-label="Show Detroit"><img src="assets/cities/detroit.png" width="600" height="600" alt="Voting blocs of Detroit" loading="lazy"><figcaption>Detroit</figcaption></figure>
   <figure data-state="columbus" tabindex="0" role="button" aria-label="Show Columbus"><img src="assets/cities/columbus.png" width="600" height="600" alt="Voting blocs of Columbus" loading="lazy"><figcaption>Columbus</figcaption></figure>
+  <figure data-state="cleveland" tabindex="0" role="button" aria-label="Show Cleveland"><img src="assets/cities/cleveland.png" width="600" height="600" alt="Voting blocs of Cleveland" loading="lazy"><figcaption>Cleveland</figcaption></figure>
   <figure data-state="charlotte" tabindex="0" role="button" aria-label="Show Charlotte"><img src="assets/cities/charlotte.png" width="600" height="600" alt="Voting blocs of Charlotte" loading="lazy"><figcaption>Charlotte</figcaption></figure>
   <figure data-state="south_florida" tabindex="0" role="button" aria-label="Show South Florida"><img src="assets/cities/south_florida.png" width="600" height="600" alt="Voting blocs of South Florida" loading="lazy"><figcaption>South Florida</figcaption></figure>
+  <figure data-state="raleigh" tabindex="0" role="button" aria-label="Show Raleigh"><img src="assets/cities/raleigh.png" width="600" height="600" alt="Voting blocs of Raleigh" loading="lazy"><figcaption>Raleigh</figcaption></figure>
   <figure data-state="dc" tabindex="0" role="button" aria-label="Show Washington, DC"><img src="assets/cities/dc.png" width="600" height="600" alt="Voting blocs of Washington, DC" loading="lazy"><figcaption>Washington, DC</figcaption></figure>
+  <figure data-state="baltimore" tabindex="0" role="button" aria-label="Show Baltimore"><img src="assets/cities/baltimore.png" width="600" height="600" alt="Voting blocs of Baltimore" loading="lazy"><figcaption>Baltimore</figcaption></figure>
   <figure data-state="philadelphia" tabindex="0" role="button" aria-label="Show Philadelphia"><img src="assets/cities/philadelphia.png" width="600" height="600" alt="Voting blocs of Philadelphia" loading="lazy"><figcaption>Philadelphia</figcaption></figure>
   <figure data-state="nyc" tabindex="0" role="button" aria-label="Show New York City"><img src="assets/cities/nyc.png" width="600" height="600" alt="Voting blocs of New York City" loading="lazy"><figcaption>New York City</figcaption></figure>
   <figure data-state="boston" tabindex="0" role="button" aria-label="Show Boston"><img src="assets/cities/boston.png" width="600" height="600" alt="Voting blocs of Boston" loading="lazy"><figcaption>Boston</figcaption></figure>
@@ -57,6 +64,7 @@
 <p class="city-sub">Inferred from recent parliamentary data</p>
 <section class="city-grid" id="canada">
   <figure data-state="toronto" tabindex="0" role="button" aria-label="Show Toronto"><img src="assets/cities/toronto.png" width="600" height="600" alt="Voting blocs of Toronto" loading="lazy"><figcaption>Toronto</figcaption></figure>
+  <figure data-state="hamilton" tabindex="0" role="button" aria-label="Show Hamilton"><img src="assets/cities/hamilton.png" width="600" height="600" alt="Voting blocs of Hamilton" loading="lazy"><figcaption>Hamilton</figcaption></figure>
   <figure data-state="ottawa_gatineau" tabindex="0" role="button" aria-label="Show Ottawa–Gatineau"><img src="assets/cities/ottawa_gatineau.png" width="600" height="600" alt="Voting blocs of Ottawa–Gatineau" loading="lazy"><figcaption>Ottawa–Gatineau</figcaption></figure>
   <figure data-state="montreal" tabindex="0" role="button" aria-label="Show Montréal"><img src="assets/cities/montreal.png" width="600" height="600" alt="Voting blocs of Montréal" loading="lazy"><figcaption>Montréal</figcaption></figure>
   <figure data-state="quebec_city" tabindex="0" role="button" aria-label="Show Québec City"><img src="assets/cities/quebec_city.png" width="600" height="600" alt="Voting blocs of Québec City" loading="lazy"><figcaption>Québec City</figcaption></figure>
@@ -64,6 +72,14 @@
   <figure data-state="calgary" tabindex="0" role="button" aria-label="Show Calgary"><img src="assets/cities/calgary.png" width="600" height="600" alt="Voting blocs of Calgary" loading="lazy"><figcaption>Calgary</figcaption></figure>
   <figure data-state="edmonton" tabindex="0" role="button" aria-label="Show Edmonton"><img src="assets/cities/edmonton.png" width="600" height="600" alt="Voting blocs of Edmonton" loading="lazy"><figcaption>Edmonton</figcaption></figure>
   <figure data-state="winnipeg" tabindex="0" role="button" aria-label="Show Winnipeg"><img src="assets/cities/winnipeg.png" width="600" height="600" alt="Voting blocs of Winnipeg" loading="lazy"><figcaption>Winnipeg</figcaption></figure>
+</section>
+<h2 class="city-head">Brazil</h2>
+<p class="city-sub">Inferred from recent presidential first-round data</p>
+<section class="city-grid" id="brazil">
+  <figure data-state="sao_paulo" tabindex="0" role="button" aria-label="Show São Paulo"><img src="assets/cities/sao_paulo.png" width="600" height="600" alt="Voting blocs of São Paulo" loading="lazy"><figcaption>São Paulo</figcaption></figure>
+  <figure data-state="rio" tabindex="0" role="button" aria-label="Show Rio de Janeiro"><img src="assets/cities/rio.png" width="600" height="600" alt="Voting blocs of Rio de Janeiro" loading="lazy"><figcaption>Rio de Janeiro</figcaption></figure>
+  <figure data-state="brasilia" tabindex="0" role="button" aria-label="Show Brasília"><img src="assets/cities/brasilia.png" width="600" height="600" alt="Voting blocs of Brasília" loading="lazy"><figcaption>Brasília</figcaption></figure>
+  <figure data-state="manaus" tabindex="0" role="button" aria-label="Show Manaus"><img src="assets/cities/manaus.png" width="600" height="600" alt="Voting blocs of Manaus" loading="lazy"><figcaption>Manaus</figcaption></figure>
 </section>
 <h2 class="city-head">France</h2>
 <p class="city-sub">Inferred from recent presidential election data</p>
@@ -81,8 +97,21 @@
 <section class="city-grid" id="austria">
   <figure data-state="vienna" tabindex="0" role="button" aria-label="Show Vienna"><img src="assets/cities/vienna.png" width="600" height="600" alt="Voting blocs of Vienna" loading="lazy"><figcaption>Vienna</figcaption></figure>
 </section>
-<div class="us-foot"><p class="us-cap">Cities inside a covered state show the state&rsquo;s blocs, cut to the city. Canadian cities show Canada&rsquo;s fifteen national blocs (2015&ndash;2025 federal elections), cut to the city, in Canada&rsquo;s own color scheme. French cities each have their own ten blocs, fitted to the polling stations&rsquo; presidential first-round votes (2012&ndash;2022 for Paris, Marseille, Lyon and Nantes; 2017&ndash;2022 for Nice, Montpellier and Strasbourg). Vienna has its own ten blocs, fitted jointly to its polling districts&rsquo; Gemeinderat (2015&ndash;2025) and Nationalrat (2013&ndash;2024) votes; its population figures are eligible voters.</p>
-<a class="us-more" href="colors.html">For more about the color scheme &rarr;</a></div>
+<h2 class="city-head">Czechia</h2>
+<p class="city-sub">Inferred from recent parliamentary election data</p>
+<section class="city-grid" id="czechia">
+  <figure data-state="prague" tabindex="0" role="button" aria-label="Show Prague"><img src="assets/cities/prague.png" width="600" height="600" alt="Voting blocs of Prague" loading="lazy"><figcaption>Prague</figcaption></figure>
+</section>
+<h2 class="city-head">Serbia</h2>
+<p class="city-sub">Inferred from recent parliamentary election data</p>
+<section class="city-grid" id="serbia">
+  <figure data-state="belgrade" tabindex="0" role="button" aria-label="Show Belgrade"><img src="assets/cities/belgrade.png" width="600" height="600" alt="Voting blocs of Belgrade" loading="lazy"><figcaption>Belgrade</figcaption></figure>
+</section>
+<h2 class="city-head">Croatia</h2>
+<p class="city-sub">Inferred from recent parliamentary election data</p>
+<section class="city-grid" id="croatia">
+  <figure data-state="zagreb" tabindex="0" role="button" aria-label="Show Zagreb"><img src="assets/cities/zagreb.png" width="600" height="600" alt="Voting blocs of Zagreb" loading="lazy"><figcaption>Zagreb</figcaption></figure>
+</section>
 <div id="ap-mount"></div>
 </main>
 <footer class="site-foot">
