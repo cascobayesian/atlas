@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-8958-7749"
     affiliation: "Bowdoin College"
 version: "1.0.0"
+doi: "10.5281/zenodo.24669180"
 date-released: "2026-11-29"
 url: "https://cascobayesian.github.io/atlas/"
 repository-code: "https://github.com/cascobayesian/atlas"

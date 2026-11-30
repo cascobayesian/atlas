@@ -37,4 +37,4 @@ Cite the atlas as given in [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this r
 O'Brien (2026), *Political Science Research and Methods*, [doi:10.1017/psrm.2025.10050](https://doi.org/10.1017/psrm.2025.10050),
 and Kaufman and O'Brien, "The Structure of Local Politics" (manuscript). Data, maps and figures are
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); code is MIT. Both require attribution; see
-[`LICENSE.md`](LICENSE.md). Tagged releases are archived on Zenodo with a DOI (metadata in `.zenodo.json`).
+[`LICENSE.md`](LICENSE.md). Tagged releases are archived on Zenodo: [doi:10.5281/zenodo.24669180](https://doi.org/10.5281/zenodo.24669180) (all versions; metadata in `.zenodo.json`).

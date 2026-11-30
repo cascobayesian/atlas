@@ -14,7 +14,7 @@ The Atlas of Voting Blocs is released under two licenses, both of which **requir
 Any use, adaptation or redistribution of the atlas's data, maps or figures, in print, online or in derived
 datasets, must credit the atlas and cite it as given in [`CITATION.cff`](CITATION.cff):
 
-> O'Brien, John D. (2026). *Atlas of Voting Blocs*. https://cascobayesian.github.io/atlas/
+> O'Brien, John D. (2026). *Atlas of Voting Blocs*. Zenodo. https://doi.org/10.5281/zenodo.24669180
 
 Scholarly work that uses the voting blocs should also cite the method and the analysis:
 
