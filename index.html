@@ -42,10 +42,11 @@ h1 { font-family: "IBM Plex Serif", serif; font-weight: 600; font-size: clamp(1.
 .ng-coast { fill: none; stroke: rgba(70,115,150,.45); stroke-width: .4; pointer-events: none; }
 .ng-city { cursor: pointer; outline: none; }
 .ng-city .hit { fill: transparent; }
-.ng-city .dot { fill: #6b7580; fill-opacity: .7; animation: ng-pulse 5s ease-in-out infinite; }
+.ng-city .dot { fill: #6b7580; fill-opacity: .7; }
+#ng-globe.spinning .ng-city .dot { animation: ng-pulse 5s ease-in-out infinite; }   /* pulse only while the globe turns */
 @keyframes ng-pulse { 0%, 100% { fill: #6b7580; } 50% { fill: #a9b2ba; } }   /* a slow, gentle grey pulse */
-@media (prefers-reduced-motion: reduce) { .ng-city .dot { animation: none; } }
-.ng-city:hover .dot, .ng-city:focus-visible .dot { animation: none; fill: var(--ng-link); fill-opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #ng-globe.spinning .ng-city .dot { animation: none; } }
+#ng-globe .ng-city:hover .dot, #ng-globe .ng-city:focus-visible .dot { animation: none; fill: var(--ng-link); fill-opacity: 1; }
 .ng-rim { fill: none; stroke: #9cc3d8; stroke-width: 1; pointer-events: none; }
 .ng-tip { position: absolute; pointer-events: none; font-size: 12px; background: #fff; color: var(--ng-ink); border: 1px solid #c8d1d9; box-shadow: 0 1px 4px rgba(0,0,0,.12);
           padding: 2px 7px; border-radius: 3px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
@@ -135,6 +136,6 @@ footer { color: var(--ng-muted); font-size: .8rem; margin-top: 1.4rem; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="assets/world_countries.js?v=6"></script>
-<script src="assets/world_night.js?v=18"></script>
+<script src="assets/world_night.js?v=20"></script>
 </body>
 </html>

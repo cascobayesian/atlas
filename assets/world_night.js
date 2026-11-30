@@ -142,7 +142,7 @@
     cityG.append("circle").attr("class", "hit").attr("r", 4);    // invisible, a larger target for the pointer
     cityG.append("circle").attr("class", "dot").attr("r", 1.6);
     const placeCities = () => { const r = proj.rotate(), centre = [-r[0], -r[1]];
-      cityG.attr("display", c => d3.geoDistance([c.lon, c.lat], centre) < Math.PI / 2 - 0.02 ? null : "none")
+      cityG.attr("visibility", c => d3.geoDistance([c.lon, c.lat], centre) < Math.PI / 2 - 0.02 ? null : "hidden")   // not display: that restarts the pulse, and the dots must pulse in unison
         .attr("transform", c => { const p = proj([c.lon, c.lat]); return p ? `translate(${p[0]},${p[1]})` : null; }); };
     land.on("pointermove", (e, d) => { const n = d.properties.name, c = fitBy.get(n);
       if (showQuality) return showTip(e, QUALITY[n] ? `${c ? c.title : n === US_NAME ? "United States" : n}: election records ${Q[QUALITY[n]]}` : n);
@@ -157,10 +157,10 @@
     // turning: a slow spin (about 2.3 degrees a second) only in the base view; a drag, zoom or click stops it for good,
     // until the reset button restores the base view
     const SPEED = 0.0375, KMAX = 8, BASE = [-15, -32]; let spin = null, last = null;
-    const startSpin = () => { if (spin) return; last = null;
+    const startSpin = () => { if (spin) return; last = null; svgEl.classList.add("spinning");   // the city dots pulse only while it turns
       spin = d3.timer(t => { const dt = last === null ? 16 : t - last; last = t;
         const r = proj.rotate(); proj.rotate([r[0] + SPEED * dt / 16, r[1]]); redraw(); }); };
-    const pause = () => { if (spin) { spin.stop(); spin = null; } };
+    const pause = () => { if (spin) { spin.stop(); spin = null; } svgEl.classList.remove("spinning"); };
     stopSpin = pause;
     startSpin();
     const px = () => W / svgEl.getBoundingClientRect().width;
