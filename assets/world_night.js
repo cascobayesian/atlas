@@ -24,9 +24,11 @@
   // fitted countries not yet brought up to it keep their bloc shading in grey. The US counts as full (its states are).
   const FULL = new Set([US_NAME]);
   const FIT_GREY = "#a3acb5", TODO_GREY = "#e2e6ea";   // in progress; not done
+  // drawn grey (in progress) but still open their atlas page when clicked
+  const GREY_OPEN = new Set(["Brazil", "Austria", "Czechia"]);
   const blocColour = (name, b, nb) => {                  // b = 1 largest -> palest; nb blocs
     const t = nb > 1 ? (b - 1) / (nb - 1) : 0;           // 0 largest .. 1 smallest
-    if (!FULL.has(name)) return FIT_GREY;                 // fitted, full page to come: one grey, no bloc shading
+    if (!FULL.has(name) || GREY_OPEN.has(name)) return FIT_GREY;   // in progress: one grey, no bloc shading
     return d3.hcl(HUE.get(name), 22 + 48 * t, 90 - 48 * t).formatHex();
   };
   const QCOL = { 4: "#1a9850", 3: "#a8d45a", 2: "#f4a340", 1: "#d7301f" };
@@ -69,9 +71,10 @@
   ]).then(([WORLD, USA, USB, QUAL, K4, PAGES]) => {
     QUALITY = QUAL;
     ALL.forEach((c, i) => { if (PAGES[i] && PAGES[i].panels) FULL.add(c.name); });
+    const linkable = n => FULL.has(n) || GREY_OPEN.has(n);
     const countries = topojson.feature(WORLD, WORLD.objects.countries).features;
     const land = svg.append("g").selectAll("path").data(countries).join("path").attr("class", "ng-land")
-      .classed("ng-fit", d => FULL.has(d.properties.name));   // only coloured countries are clickable; grey ones do nothing
+      .classed("ng-fit", d => linkable(d.properties.name));   // coloured countries and GREY_OPEN are clickable; other grey ones do nothing
     const paintLand = () => { land.attr("fill", d => {
       const n = d.properties.name;
       if (showQuality) return QUALITY[n] ? QCOL[QUALITY[n]] : TODO_GREY;   // every country, fitted or not
@@ -117,14 +120,14 @@
       const rewind = g => ({ ...g, coordinates: g.type === "Polygon" ? g.coordinates.map(r => r.slice().reverse())
         : g.coordinates.map(p => p.map(r => r.slice().reverse())) });
       const nb = c.kShade || 4;
-      const full = FULL.has(c.name);                     // a grey (in progress) country is not a link
+      const full = linkable(c.name);                     // a grey (in progress) country is not a link, unless in GREY_OPEN
       const g = svg.append("g").attr("class", full ? "ng-k4" : "ng-k4 ng-grey-fit");
       if (full) g.attr("tabindex", 0).attr("role", "link").attr("aria-label", `Open ${c.title}`);
       g.selectAll("path").data(fc.features.map(f => ({ ...f, geometry: rewind(f.geometry) }))).join("path")
         .attr("fill", f => blocColour(c.name, f.properties.b, nb));
       g.on("click", () => { if (full) open(c); }).on("keydown", e => { if (full && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(c); } })
         .on("pointermove", e => { const f = e.target.__data__;
-          showTip(e, FULL.has(c.name) ? `${c.title}: K = ${c.k}; bloc ${f.properties.b} of ${nb}, ${Math.round(100 * f.properties.share)}% of units`
+          showTip(e, GREY_OPEN.has(c.name) ? `${c.title}: K = ${c.k}` : FULL.has(c.name) ? `${c.title}: K = ${c.k}; bloc ${f.properties.b} of ${nb}, ${Math.round(100 * f.properties.share)}% of units`
             : `${c.title}: K = ${c.k}; full page to come`); })
         .on("pointerleave", hideTip);
       layers.push(g); blocLayers.push(g); });
@@ -146,10 +149,10 @@
         .attr("transform", c => { const p = proj([c.lon, c.lat]); return p ? `translate(${p[0]},${p[1]})` : null; }); };
     land.on("pointermove", (e, d) => { const n = d.properties.name, c = fitBy.get(n);
       if (showQuality) return showTip(e, QUALITY[n] ? `${c ? c.title : n === US_NAME ? "United States" : n}: election records ${Q[QUALITY[n]]}` : n);
-      showTip(e, c ? `${c.title}: K = ${c.k}` + (FULL.has(n) ? "" : "; full page to come") : n === US_NAME ? "United States" : started.has(n) ? `${n}: work under way` +
+      showTip(e, c ? `${c.title}: K = ${c.k}` + (linkable(n) ? "" : "; full page to come") : n === US_NAME ? "United States" : started.has(n) ? `${n}: work under way` +
         (QUALITY[n] ? `; records ${Q[QUALITY[n]]}` : "") : QUALITY[n] ? `${n}: election records ${Q[QUALITY[n]]}` : n); })
       .on("pointerleave", hideTip)
-      .on("click", (e, d) => { const c = fitBy.get(d.properties.name); if (c && FULL.has(c.name)) open(c); });
+      .on("click", (e, d) => { const c = fitBy.get(d.properties.name); if (c && linkable(c.name)) open(c); });
     const redraw = () => { haloC.attr("r", proj.scale() * 1.09); sphere.attr("d", path); grat.attr("d", path); land.attr("d", path); borders.attr("d", path);
       coast.attr("d", path); rim.attr("d", path); layers.forEach(g => g.selectAll("path").attr("d", path)); placeCities(); };
     redraw();
