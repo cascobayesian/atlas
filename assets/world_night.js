@@ -1,9 +1,10 @@
-// The night globe on the front page (index.html): the atlas on a dark orthographic globe, coloured as the editorial flat map
+// The globe on the front page (index.html): the atlas on an orthographic globe with a pale sea, coloured as the editorial flat map
 // (drafts/world_presentation_maps.R, map B): each fitted country in its own hue, its blocs (assets/world_k4/<key>.json,
-// b = 1 the largest) from deep (smallest) to pale (largest); countries without a fit translucent grey. A toggle colours
-// the countries without a fit by the quality of their election records (assets/world_quality.json, grades 1-4); countries
-// with work under way (STARTED) light grey; US states with atlas blocs shaded by their blocs, all in the one US hue; the others grey. Only countries whose
-// page has the full template are coloured; other fitted countries are one grey.
+// b = 1 the largest) from deep (smallest) to pale (largest). Two greys: in progress (fitted without the full page, or work
+// under way: STARTED) and not done. US states with atlas blocs shaded by their blocs, all in the one US hue; the others
+// not done. Only countries whose page has the full template are coloured. A toggle colours every country, fitted or not,
+// by the quality of its election records (assets/world_quality.json, grades 1-4), hiding the blocs. Cities in the urban
+// atlas (CITIES) are circled dots that open cities.html?place=<key>.
 // The globe turns slowly only in its base view: a drag, a zoom or a click stops it, the reset button restores the base
 // view and the turning. Zoom with the on-map buttons, Ctrl/Cmd-wheel, a pinch or a double-click.
 // Country lists from assets/world_countries.js (FITTED, PANELS, US_STATES, STARTED, GRADES). Click a fitted country to
@@ -22,7 +23,7 @@
   // countries whose page has the full template (assets/countries/<key>.json with panels: true) are drawn in their hue;
   // fitted countries not yet brought up to it keep their bloc shading in grey. The US counts as full (its states are).
   const FULL = new Set([US_NAME]);
-  const FIT_GREY = "#8f979e";
+  const FIT_GREY = "#a3acb5", TODO_GREY = "#e2e6ea";   // in progress; not done
   const blocColour = (name, b, nb) => {                  // b = 1 largest -> palest; nb blocs
     const t = nb > 1 ? (b - 1) / (nb - 1) : 0;           // 0 largest .. 1 smallest
     if (!FULL.has(name)) return FIT_GREY;                 // fitted, full page to come: one grey, no bloc shading
@@ -36,14 +37,14 @@
   const path = d3.geoPath(proj);
   const defs = svg.append("defs");
   const sea = defs.append("radialGradient").attr("id", "ng-sea").attr("cx", "40%").attr("cy", "35%").attr("r", "70%");
-  sea.append("stop").attr("offset", "0%").attr("stop-color", "#16283a"); sea.append("stop").attr("offset", "100%").attr("stop-color", "#070e17");
+  sea.append("stop").attr("offset", "0%").attr("stop-color", "#e4f2f9"); sea.append("stop").attr("offset", "100%").attr("stop-color", "#bddcec");
   const halo = defs.append("radialGradient").attr("id", "ng-halo");
-  halo.append("stop").attr("offset", "86%").attr("stop-color", "#3b7fb3").attr("stop-opacity", 0.35);
-  halo.append("stop").attr("offset", "100%").attr("stop-color", "#3b7fb3").attr("stop-opacity", 0);
+  halo.append("stop").attr("offset", "86%").attr("stop-color", "#9cc3d8").attr("stop-opacity", 0.3);
+  halo.append("stop").attr("offset", "100%").attr("stop-color", "#9cc3d8").attr("stop-opacity", 0);
   const haloC = svg.append("circle").attr("cx", W / 2).attr("cy", W / 2).attr("r", R0 * 1.09).attr("fill", "url(#ng-halo)").attr("class", "ng-halo");
   const sphere = svg.append("path").datum({ type: "Sphere" }).attr("fill", "url(#ng-sea)");
   const grat = svg.append("path").datum(d3.geoGraticule().step([15, 15])()).attr("class", "ng-grat");
-  const layers = [];
+  const layers = [], blocLayers = [];   // blocLayers: hidden while the record quality shows
   let showQuality = false, QUALITY = {};
   const fitBy = new Map(ALL.map(c => [c.name, c]));
   const started = new Set(STARTED.map(c => c.name));
@@ -71,28 +72,26 @@
     const countries = topojson.feature(WORLD, WORLD.objects.countries).features;
     const land = svg.append("g").selectAll("path").data(countries).join("path").attr("class", "ng-land")
       .classed("ng-fit", d => fitBy.has(d.properties.name) || d.properties.name === US_NAME);
-    const paintLand = () => land.attr("fill", d => {
+    const paintLand = () => { land.attr("fill", d => {
       const n = d.properties.name;
+      if (showQuality) return QUALITY[n] ? QCOL[QUALITY[n]] : TODO_GREY;   // every country, fitted or not
       if (fitBy.has(n)) return blocColour(n, 1, 4);            // under the bloc layer: the palest step
-      if (n === US_NAME) return "rgba(196,205,214,.16)";
-      if (started.has(n)) return "#c9d0d6";                     // work under way: light grey
-      if (showQuality && QUALITY[n]) return QCOL[QUALITY[n]];
-      return "rgba(196,205,214,.16)";
-    }).attr("fill-opacity", d => { const n = d.properties.name;
-      return started.has(n) ? 0.8 : (showQuality && !fitBy.has(n) && n !== US_NAME && QUALITY[n]) ? 0.55 : 1; });
+      if (started.has(n)) return FIT_GREY;                      // work under way: in progress
+      return TODO_GREY;
+    }).attr("fill-opacity", d => showQuality && QUALITY[d.properties.name] ? 0.85 : 1);
+      blocLayers.forEach(g => g.style("display", showQuality ? "none" : null)); };
     paintLand();
     // the United States: every state with atlas blocs in the one US hue, shaded by its blocs; the rest grey
     if (USA) {
       const done = new Set(US_STATES);
       const g = svg.append("g").attr("class", "ng-us");
       g.selectAll("path").data(topojson.feature(USA, USA.objects.states).features).join("path")
-        .attr("fill", d => done.has(d.properties.name) ? US_PINK : "#c9d0d6")           // the rest: no bloc analysis yet
-        .attr("fill-opacity", d => done.has(d.properties.name) ? 1 : 0.8)
-        .attr("stroke", "rgba(5,9,15,.55)").attr("stroke-width", 0.35)
+        .attr("fill", d => done.has(d.properties.name) ? US_PINK : TODO_GREY)           // the rest: no bloc analysis yet
+        .attr("stroke", "rgba(255,255,255,.9)").attr("stroke-width", 0.35)
         .style("cursor", d => done.has(d.properties.name) ? "pointer" : "default")
         .on("pointermove", (e, d) => showTip(e, `${d.properties.name}: ${done.has(d.properties.name) ? "voting blocs in the atlas" : "no bloc analysis yet"}`))
         .on("pointerleave", hideTip).on("click", (e, d) => { if (done.has(d.properties.name)) openState(d.properties.name); });
-      layers.push(g);
+      layers.push(g); blocLayers.push(g);
       // each fitted state's blocs, shaded as a country's blocs are, every state in the one US hue (assets/world_k4/us_states.json)
       if (USB) {
         const rw = gm => ({ ...gm, coordinates: gm.type === "Polygon" ? gm.coordinates.map(r => r.slice().reverse())
@@ -106,11 +105,11 @@
           .attr("fill", f => blocColour(US_NAME, f.properties.b, f.properties.nb)).style("cursor", "pointer")
           .on("pointermove", (e, f) => showTip(e, `${f.properties.state}: bloc ${f.properties.b} of ${f.properties.nb}, ${Math.round(100 * f.properties.share)}% of units`))
           .on("pointerleave", hideTip).on("click", (e, f) => openState(f.properties.state));
-        layers.push(gb);
+        layers.push(gb); blocLayers.push(gb);
         // the state lines again on top, so neighbouring states stay apart
         const gl = svg.append("path").datum(topojson.mesh(USA, USA.objects.states, (a, b) => a !== b)).attr("class", "ng-us-lines")
-          .attr("fill", "none").attr("stroke", "rgba(5,9,15,.55)").attr("stroke-width", 0.45);
-        layers.push({ selectAll: () => gl });
+          .attr("fill", "none").attr("stroke", "rgba(255,255,255,.9)").attr("stroke-width", 0.45);
+        layers.push({ selectAll: () => gl }); blocLayers.push(gl);
       }
     }
     // fitted countries: their blocs
@@ -126,18 +125,31 @@
           showTip(e, FULL.has(c.name) ? `${c.title}: K = ${c.k}; bloc ${f.properties.b} of ${nb}, ${Math.round(100 * f.properties.share)}% of units`
             : `${c.title}: K = ${c.k}; full page to come`); })
         .on("pointerleave", hideTip);
-      layers.push(g); });
+      layers.push(g); blocLayers.push(g); });
     // borders between countries above everything; coastlines faint
     const borders = svg.append("path").datum(topojson.mesh(WORLD, WORLD.objects.countries, (a, b) => a !== b)).attr("class", "ng-borders");
     const coast = svg.append("path").datum(topojson.mesh(WORLD, WORLD.objects.countries, (a, b) => a === b)).attr("class", "ng-coast");
     const rim = svg.append("path").datum({ type: "Sphere" }).attr("class", "ng-rim");
+    // cities in the urban atlas: a circled dot each, on top of everything, hidden on the far side of the globe
+    const openCity = c => { stopSpin(); location.href = `cities.html?place=${c.key}`; };
+    const cityG = svg.append("g").attr("class", "ng-citydots").selectAll("g").data(CITIES).join("g").attr("class", "ng-city")
+      .attr("tabindex", 0).attr("role", "link").attr("aria-label", c => `Open the city atlas: ${c.title}`)
+      .on("pointermove", (e, c) => showTip(e, `${c.title}: voting blocs in the city atlas`)).on("pointerleave", hideTip)
+      .on("click", (e, c) => { e.stopPropagation(); openCity(c); })
+      .on("keydown", (e, c) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCity(c); } });
+    cityG.append("circle").attr("class", "ring").attr("r", 4.2);
+    cityG.append("circle").attr("class", "dot").attr("r", 1.5);
+    const placeCities = () => { const r = proj.rotate(), centre = [-r[0], -r[1]];
+      cityG.attr("display", c => d3.geoDistance([c.lon, c.lat], centre) < Math.PI / 2 - 0.02 ? null : "none")
+        .attr("transform", c => { const p = proj([c.lon, c.lat]); return p ? `translate(${p[0]},${p[1]})` : null; }); };
     land.on("pointermove", (e, d) => { const n = d.properties.name, c = fitBy.get(n);
+      if (showQuality) return showTip(e, QUALITY[n] ? `${c ? c.title : n === US_NAME ? "United States" : n}: election records ${Q[QUALITY[n]]}` : n);
       showTip(e, c ? `${c.title}: K = ${c.k}` + (FULL.has(n) ? "" : "; full page to come") : n === US_NAME ? "United States" : started.has(n) ? `${n}: work under way` +
         (QUALITY[n] ? `; records ${Q[QUALITY[n]]}` : "") : QUALITY[n] ? `${n}: election records ${Q[QUALITY[n]]}` : n); })
       .on("pointerleave", hideTip)
       .on("click", (e, d) => { const c = fitBy.get(d.properties.name); if (c) open(c);  });
     const redraw = () => { haloC.attr("r", proj.scale() * 1.09); sphere.attr("d", path); grat.attr("d", path); land.attr("d", path); borders.attr("d", path);
-      coast.attr("d", path); rim.attr("d", path); layers.forEach(g => g.selectAll("path").attr("d", path)); };
+      coast.attr("d", path); rim.attr("d", path); layers.forEach(g => g.selectAll("path").attr("d", path)); placeCities(); };
     redraw();
 
     // turning: a slow spin (about 2.3 degrees a second) only in the base view; a drag, zoom or click stops it for good,
@@ -177,7 +189,7 @@
     document.getElementById("ng-zreset").addEventListener("click", () => { proj.rotate(BASE); proj.scale(R0); redraw(); startSpin(); });
 
     // side panel: the record-quality toggle
-    const counts = [1, 2, 3, 4].map(g => Object.entries(QUALITY).filter(([n, v]) => v === g && !fitBy.has(n) && n !== US_NAME).length);
+    const counts = [1, 2, 3, 4].map(g => Object.values(QUALITY).filter(v => v === g).length);   // every country
     document.getElementById("ng-qkey").innerHTML = GRADES.map(G =>
       `<li><i style="background:${QCOL[G.g]}"></i><span><b>${esc(G.name)}</b> (${counts[G.g - 1]})<small>${esc(G.text)}</small></span></li>`).join("");
     const qbtn = document.getElementById("ng-qbtn"), qkey = document.getElementById("ng-qwrap");

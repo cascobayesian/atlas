@@ -11,10 +11,11 @@ if (/[?&]place=/.test(location.search)) location.replace("us.html" + location.se
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Serif:ital,wght@0,600;1,400&display=swap">
 <style>
-:root { --ng-bg: #05090f; --ng-panel: #0d1520; --ng-line: #23313f; --ng-ink: #eef1f4; --ng-muted: #94a6b6; --ng-accent: #e9c46a; }
+:root { --ng-bg: #ffffff; --ng-panel: #f6f8fa; --ng-line: #dce3e9; --ng-ink: #1b2430; --ng-muted: #5a6875; --ng-accent: #e9c46a; --ng-link: #8a5a00;
+        --ng-wip: #a3acb5; --ng-todo: #e2e6ea; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ng-bg); color: var(--ng-ink); font-family: "IBM Plex Sans", system-ui, sans-serif; }
-a { color: var(--ng-accent); }
+a { color: var(--ng-link); }
 .ng-head { display: flex; gap: 1.4rem; align-items: baseline; flex-wrap: wrap; padding: 1rem 16px .2rem; max-width: 1240px; margin: 0 auto; }
 .ng-head .name { font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ng-ink); text-decoration: none; }
 .ng-head nav a { color: var(--ng-muted); text-decoration: none; margin-right: 1rem; font-size: .92rem; }
@@ -32,39 +33,44 @@ h1 { font-family: "IBM Plex Serif", serif; font-weight: 600; font-size: clamp(1.
 .ng-globe { position: relative; max-width: 760px; width: 100%; margin: 0 auto; }
 .ng-globe svg { display: block; width: 100%; height: auto; cursor: grab; touch-action: pan-y; }
 .ng-globe svg.dragging { cursor: grabbing; }
-.ng-grat { fill: none; stroke: rgba(120,160,190,.16); stroke-width: .5; }
+.ng-grat { fill: none; stroke: rgba(70,120,160,.16); stroke-width: .5; }
 .ng-land { stroke: none; }
 .ng-fit, .ng-k4, .ng-us path { cursor: pointer; }
 .ng-k4 { outline: none; } .ng-k4 path { stroke: none; } .ng-k4:hover path, .ng-k4:focus-visible path { filter: brightness(1.15) saturate(1.2); }
-.ng-borders { fill: none; stroke: rgba(225,233,240,.62); stroke-width: .7; stroke-linejoin: round; pointer-events: none; }
-.ng-coast { fill: none; stroke: rgba(160,185,205,.35); stroke-width: .4; pointer-events: none; }
-.ng-rim { fill: none; stroke: #2f5a7c; stroke-width: 1; pointer-events: none; }
-.ng-tip { position: absolute; pointer-events: none; font-size: 12px; background: #0d1520; color: var(--ng-ink); border: 1px solid #3a4b5a;
+.ng-borders { fill: none; stroke: rgba(255,255,255,.9); stroke-width: .7; stroke-linejoin: round; pointer-events: none; }
+.ng-coast { fill: none; stroke: rgba(70,115,150,.45); stroke-width: .4; pointer-events: none; }
+.ng-city { cursor: pointer; outline: none; }
+.ng-city .ring { fill: #fff; fill-opacity: .9; stroke: #1b2430; stroke-width: 1.4; }
+.ng-city .dot { fill: #1b2430; }
+.ng-city:hover .ring, .ng-city:focus-visible .ring { stroke: var(--ng-link); stroke-width: 2; }
+.ng-city:hover .dot, .ng-city:focus-visible .dot { fill: var(--ng-link); }
+.ng-rim { fill: none; stroke: #9cc3d8; stroke-width: 1; pointer-events: none; }
+.ng-tip { position: absolute; pointer-events: none; font-size: 12px; background: #fff; color: var(--ng-ink); border: 1px solid #c8d1d9; box-shadow: 0 1px 4px rgba(0,0,0,.12);
           padding: 2px 7px; border-radius: 3px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); z-index: 2; }
 aside { background: var(--ng-panel); border: 1px solid var(--ng-line); border-radius: 8px; padding: 1rem 1rem .6rem; }
 aside h2 { font-family: "IBM Plex Sans Condensed", sans-serif; font-size: .95rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ng-muted); margin: 0 0 .6rem; }
 aside p { font-size: .85rem; color: var(--ng-muted); margin: 0 0 .7rem; line-height: 1.4; }
-.ng-qbtn { width: 100%; padding: .55rem .8rem; border-radius: 6px; border: 1px solid #4a5d6e; background: #132131; color: var(--ng-ink);
+.ng-qbtn { width: 100%; padding: .55rem .8rem; border-radius: 6px; border: 1px solid #b9c4ce; background: #fff; color: var(--ng-ink);
            font: inherit; font-size: .9rem; cursor: pointer; margin: .2rem 0 .7rem; }
 .ng-qbtn:hover, .ng-qbtn:focus-visible { border-color: var(--ng-accent); outline: none; }
-.ng-qbtn[aria-pressed="true"] { background: #2a2414; border-color: var(--ng-accent); }
+.ng-qbtn[aria-pressed="true"] { background: #fbf3dc; border-color: var(--ng-accent); }
 ul { list-style: none; margin: 0; padding: 0; }
 .ng-ramp { display: flex; height: .8rem; border-radius: 2px; overflow: hidden; } .ng-ramp i { flex: 1; }
 #ng-qkey li { display: grid; grid-template-columns: 1.1rem 1fr; gap: .55rem; margin: 0 0 .5rem; font-size: .84rem; }
 #ng-qkey i { height: .9rem; border-radius: 2px; margin-top: .15rem; opacity: .85; }
 #ng-qkey small { display: block; color: var(--ng-muted); font-size: .76rem; line-height: 1.35; }
 .ng-grey { display: grid; grid-template-columns: 1.1rem 1fr; gap: .55rem; font-size: .84rem; color: var(--ng-muted); margin: .4rem 0 .2rem; }
-.ng-grey i { height: .9rem; border-radius: 2px; background: rgba(196,205,214,.22); border: 1px solid rgba(225,233,240,.3); }
+.ng-grey i { height: .9rem; border-radius: 2px; background: var(--ng-todo); border: 1px solid #cfd6dc; }
 .ng-grey i.full { background: linear-gradient(90deg, #f0c9a6, #8fb3e6, #e58cb5); border: 0; }
-.ng-grey i.fit { background: #8f979e; border: 0; }
-.ng-grey i.wip { background: #c9d0d6; border-color: #c9d0d6; opacity: .8; }
+.ng-grey i.wip { background: var(--ng-wip); border: 0; }
+.ng-grey i.city { width: .9rem; height: .9rem; border-radius: 50%; background: radial-gradient(circle, #1b2430 0 22%, #fff 26% 52%, #1b2430 56%); border: 0; }
 .ng-cities { display: inline-flex; align-items: center; gap: .5rem; margin: .5rem 0 1.2rem; padding: .6rem 1.2rem; border-radius: 999px;
              background: var(--ng-accent); color: #14110a; font-weight: 600; text-decoration: none; font-size: .95rem; transition: filter .15s, transform .15s; }
 .ng-cities:hover, .ng-cities:focus-visible { filter: brightness(1.08); transform: translateY(-1px); outline: none; }
 .ng-ctl { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; }
-.ng-ctl button { width: 32px; height: 32px; padding: 0; border: 1px solid #4a5d6e; border-radius: 6px; background: #0d1520cc; color: var(--ng-ink);
+.ng-ctl button { width: 32px; height: 32px; padding: 0; border: 1px solid #b9c4ce; border-radius: 6px; background: #ffffffcc; color: var(--ng-ink);
                  font-size: 18px; line-height: 1; cursor: pointer; }
-.ng-ctl button:hover, .ng-ctl button:focus-visible { border-color: var(--ng-accent); color: var(--ng-accent); outline: none; }
+.ng-ctl button:hover, .ng-ctl button:focus-visible { border-color: var(--ng-link); color: var(--ng-link); outline: none; }
 .ng-hint { color: var(--ng-muted); font-size: .78rem; text-align: center; margin: .3rem 0 0; }
 .ng-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0 .4rem; }
 @media (max-width: 720px) { .ng-views { grid-template-columns: 1fr; } }
@@ -72,10 +78,10 @@ ul { list-style: none; margin: 0; padding: 0; }
            padding: 1rem 1.1rem; font: inherit; cursor: pointer; transition: border-color .15s, transform .15s;
            display: flex; flex-direction: column; justify-content: flex-start; }
 .ng-view:hover, .ng-view:focus-visible { border-color: var(--ng-accent); outline: none; transform: translateY(-2px); }
-.ng-view[aria-pressed="true"] { border-color: var(--ng-accent); background: #18160f; }
+.ng-view[aria-pressed="true"] { border-color: var(--ng-accent); background: #fbf3dc; }
 .ng-view h3 { margin: 0 0 .35rem; font-family: "IBM Plex Sans Condensed", sans-serif; font-size: 1.15rem; letter-spacing: .02em; }
 .ng-view p { margin: 0; color: var(--ng-muted); font-size: .88rem; line-height: 1.4; }
-#ng-view-note { color: var(--ng-accent); font-size: .88rem; min-height: 1.2em; }
+#ng-view-note { color: var(--ng-link); font-size: .88rem; min-height: 1.2em; }
 footer { color: var(--ng-muted); font-size: .8rem; margin-top: 1.4rem; }
 </style>
 </head>
@@ -89,17 +95,17 @@ footer { color: var(--ng-muted); font-size: .8rem; margin-top: 1.4rem; }
 <h1>The Atlas of Voting Blocs</h1>
 <a class="ng-cities" href="cities.html">Explore the cities &rarr;</a>
 <div class="ng-stage">
-  <div class="ng-globe"><svg id="ng-globe" role="img" aria-label="Night globe: countries with full pages coloured by their voting blocs, other fitted countries in grey shades, countries with work under way light grey, others translucent grey"></svg><div class="ng-tip" id="ng-tip" hidden></div>
+  <div class="ng-globe"><svg id="ng-globe" role="img" aria-label="Globe: countries with full pages coloured by their voting blocs, countries in progress mid grey, others light grey, cities in the urban atlas as circled dots"></svg><div class="ng-tip" id="ng-tip" hidden></div>
     <div class="ng-ctl"><button type="button" id="ng-zin" aria-label="Zoom in">+</button><button type="button" id="ng-zout" aria-label="Zoom out">&minus;</button><button type="button" id="ng-zreset" aria-label="Reset the view">&#8634;</button></div>
-    <p class="ng-hint">Drag to turn &middot; Ctrl/Cmd-scroll, pinch or double-click to zoom &middot; click a coloured country for its blocs</p></div>
+    <p class="ng-hint">Drag to turn &middot; Ctrl/Cmd-scroll, pinch or double-click to zoom &middot; click a coloured country or a city for its blocs</p></div>
   <aside aria-label="Key">
     <h2>Key</h2>
     <div class="ng-grey"><i class="full"></i><span>Blocs fitted, full country page</span></div>
-    <div class="ng-grey"><i class="fit"></i><span>Blocs fitted, full page to come</span></div>
-    <div class="ng-grey"><i class="wip"></i><span>Work under way</span></div>
-    <div class="ng-grey"><i></i><span>Not yet fitted</span></div>
-    <h2 style="margin-top:1rem">Where the model has not run</h2>
-    <p>How good are the election records in the countries without a fit?</p>
+    <div class="ng-grey"><i class="wip"></i><span>In progress</span></div>
+    <div class="ng-grey"><i></i><span>Not done</span></div>
+    <div class="ng-grey"><i class="city"></i><span>City in the urban atlas</span></div>
+    <h2 style="margin-top:1rem">Election records</h2>
+    <p>How good are the election records in each country, including those already fitted?</p>
     <button type="button" class="ng-qbtn" id="ng-qbtn" aria-pressed="false" aria-controls="ng-qwrap">Show record quality</button>
     <div id="ng-qwrap" hidden><ul id="ng-qkey"></ul></div>
   </aside>
@@ -124,7 +130,7 @@ footer { color: var(--ng-muted); font-size: .8rem; margin-top: 1.4rem; }
 <script src="assets/host.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="assets/world_countries.js?v=3"></script>
-<script src="assets/world_night.js?v=13"></script>
+<script src="assets/world_countries.js?v=4"></script>
+<script src="assets/world_night.js?v=14"></script>
 </body>
 </html>

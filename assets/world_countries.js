@@ -115,3 +115,21 @@ const GRADES = [
   { g: 2, name: "Limited", text: "Coarse units, few elections, or results only in scanned documents." },
   { g: 1, name: "Poor: not usable", text: "National totals only, or records too scattered or unreliable to use." }
 ];
+
+// Cities in the urban atlas (cities.html?place=<key>), drawn on the front-page globe as circled dots; lon/lat of the city
+// centre (Minneapolis–St. Paul between the two, South Florida at Miami, Phoenix & Tucson at Phoenix)
+const CITIES = [
+  ["portland", "Portland", -122.68, 45.52], ["sf", "San Francisco", -122.42, 37.77], ["seattle", "Seattle", -122.33, 47.61],
+  ["la_county", "Los Angeles", -118.24, 34.05], ["san_diego", "San Diego", -117.16, 32.72], ["slc", "Salt Lake City", -111.89, 40.76],
+  ["phoenix_tucson", "Phoenix & Tucson", -112.07, 33.45], ["denver", "Denver", -104.99, 39.74], ["austin", "Austin", -97.74, 30.27],
+  ["dallas", "Dallas", -96.80, 32.78], ["msp", "Minneapolis–St. Paul", -93.17, 44.96], ["new_orleans", "New Orleans", -90.07, 29.95],
+  ["chicago", "Chicago", -87.63, 41.88], ["atlanta", "Atlanta", -84.39, 33.75], ["detroit", "Detroit", -83.05, 42.33],
+  ["columbus", "Columbus", -83.00, 39.96], ["charlotte", "Charlotte", -80.84, 35.23], ["south_florida", "South Florida", -80.19, 25.76],
+  ["dc", "Washington, DC", -77.04, 38.91], ["philadelphia", "Philadelphia", -75.17, 39.95], ["nyc", "New York City", -74.00, 40.71],
+  ["boston", "Boston", -71.06, 42.36], ["toronto", "Toronto", -79.38, 43.65], ["ottawa_gatineau", "Ottawa–Gatineau", -75.70, 45.42],
+  ["montreal", "Montréal", -73.57, 45.50], ["quebec_city", "Québec City", -71.21, 46.81], ["vancouver", "Vancouver", -123.12, 49.28],
+  ["calgary", "Calgary", -114.07, 51.05], ["edmonton", "Edmonton", -113.49, 53.55], ["winnipeg", "Winnipeg", -97.14, 49.90],
+  ["paris", "Paris", 2.35, 48.86], ["marseille", "Marseille", 5.37, 43.30], ["lyon", "Lyon", 4.84, 45.76], ["nice", "Nice", 7.27, 43.70],
+  ["nantes", "Nantes", -1.55, 47.22], ["montpellier", "Montpellier", 3.88, 43.61], ["strasbourg", "Strasbourg", 7.75, 48.58],
+  ["vienna", "Vienna", 16.37, 48.21]
+].map(([key, title, lon, lat]) => ({ key, title, lon, lat }));
