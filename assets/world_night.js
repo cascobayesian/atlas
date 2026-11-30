@@ -130,15 +130,15 @@
     const borders = svg.append("path").datum(topojson.mesh(WORLD, WORLD.objects.countries, (a, b) => a !== b)).attr("class", "ng-borders");
     const coast = svg.append("path").datum(topojson.mesh(WORLD, WORLD.objects.countries, (a, b) => a === b)).attr("class", "ng-coast");
     const rim = svg.append("path").datum({ type: "Sphere" }).attr("class", "ng-rim");
-    // cities in the urban atlas: a circled dot each, on top of everything, hidden on the far side of the globe
+    // cities in the urban atlas: a small translucent dot each, on top of everything, hidden on the far side of the globe
     const openCity = c => { stopSpin(); location.href = `cities.html?place=${c.key}`; };
     const cityG = svg.append("g").attr("class", "ng-citydots").selectAll("g").data(CITIES).join("g").attr("class", "ng-city")
       .attr("tabindex", 0).attr("role", "link").attr("aria-label", c => `Open the city atlas: ${c.title}`)
       .on("pointermove", (e, c) => showTip(e, `${c.title}: voting blocs in the city atlas`)).on("pointerleave", hideTip)
       .on("click", (e, c) => { e.stopPropagation(); openCity(c); })
       .on("keydown", (e, c) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCity(c); } });
-    cityG.append("circle").attr("class", "ring").attr("r", 4.2);
-    cityG.append("circle").attr("class", "dot").attr("r", 1.5);
+    cityG.append("circle").attr("class", "hit").attr("r", 4);    // invisible, a larger target for the pointer
+    cityG.append("circle").attr("class", "dot").attr("r", 1.6);
     const placeCities = () => { const r = proj.rotate(), centre = [-r[0], -r[1]];
       cityG.attr("display", c => d3.geoDistance([c.lon, c.lat], centre) < Math.PI / 2 - 0.02 ? null : "none")
         .attr("transform", c => { const p = proj([c.lon, c.lat]); return p ? `translate(${p[0]},${p[1]})` : null; }); };
