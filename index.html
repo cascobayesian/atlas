@@ -42,8 +42,8 @@ h1 { font-family: "IBM Plex Serif", serif; font-weight: 600; font-size: clamp(1.
 .ng-coast { fill: none; stroke: rgba(70,115,150,.45); stroke-width: .4; pointer-events: none; }
 .ng-city { cursor: pointer; outline: none; }
 .ng-city .hit { fill: transparent; }
-.ng-city .dot { fill: #4a5561; fill-opacity: .8; animation: ng-pulse 2.6s ease-in-out infinite; }
-@keyframes ng-pulse { 0%, 100% { fill: #4a5561; } 50% { fill: #c4cbd2; } }   /* soft dark to light grey */
+.ng-city .dot { fill: #6b7580; fill-opacity: .7; animation: ng-pulse 5s ease-in-out infinite; }
+@keyframes ng-pulse { 0%, 100% { fill: #6b7580; } 50% { fill: #a9b2ba; } }   /* a slow, gentle grey pulse */
 @media (prefers-reduced-motion: reduce) { .ng-city .dot { animation: none; } }
 .ng-city:hover .dot, .ng-city:focus-visible .dot { animation: none; fill: var(--ng-link); fill-opacity: 1; }
 .ng-rim { fill: none; stroke: #9cc3d8; stroke-width: 1; pointer-events: none; }
@@ -65,8 +65,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .ng-grey i { height: .9rem; border-radius: 2px; background: var(--ng-todo); border: 1px solid #cfd6dc; }
 .ng-grey i.full { background: linear-gradient(90deg, #f0c9a6, #8fb3e6, #e58cb5); border: 0; }
 .ng-grey i.wip { background: var(--ng-wip); border: 0; }
-.ng-grey i.city { width: .55rem; height: .55rem; margin: .2rem 0 0 .27rem; border-radius: 50%; background: #4a5561; border: 0; animation: ng-pulse-bg 2.6s ease-in-out infinite; }
-@keyframes ng-pulse-bg { 0%, 100% { background: #4a5561; } 50% { background: #c4cbd2; } }
+.ng-grey i.city { width: .45rem; height: .45rem; margin: .25rem 0 0 .3rem; border-radius: 50%; background: #6b7580; opacity: .7; border: 0; animation: ng-pulse-bg 5s ease-in-out infinite; }
+@keyframes ng-pulse-bg { 0%, 100% { background: #6b7580; } 50% { background: #a9b2ba; } }
 @media (prefers-reduced-motion: reduce) { .ng-grey i.city { animation: none; } }
 .ng-cities { display: inline-flex; align-items: center; gap: .5rem; margin: .5rem 0 1.2rem; padding: .6rem 1.2rem; border-radius: 999px;
              background: var(--ng-accent); color: #14110a; font-weight: 600; text-decoration: none; font-size: .95rem; transition: filter .15s, transform .15s; }
@@ -135,6 +135,6 @@ footer { color: var(--ng-muted); font-size: .8rem; margin-top: 1.4rem; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="assets/world_countries.js?v=6"></script>
-<script src="assets/world_night.js?v=17"></script>
+<script src="assets/world_night.js?v=18"></script>
 </body>
 </html>
