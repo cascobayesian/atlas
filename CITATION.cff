@@ -11,6 +11,13 @@ version: "1.0.0"
 doi: "10.5281/zenodo.24669180"
 date-released: "2026-11-29"
 url: "https://cascobayesian.github.io/atlas/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24669180"
+    description: "Code and pages, all versions"
+  - type: doi
+    value: "10.5281/zenodo.24669252"
+    description: "Data, maps and figures, all versions"
 repository-code: "https://github.com/cascobayesian/atlas"
 license: CC-BY-4.0
 keywords:
