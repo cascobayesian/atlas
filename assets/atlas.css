@@ -26,6 +26,12 @@
 .ap-blocs li.on, .ap-blocs li:focus-visible { background: #f2f1ee; outline: none; }
 .ap-blocs li.sel { background: #e8e5de; box-shadow: inset 3px 0 0 #222; }
 .ap-blocs li.fade { opacity: .6; }
+.ap-blocs.collapsed li:nth-child(n+7) { display: none; }   /* first six blocs; the bar below opens the rest */
+.ap-blocs-more { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; margin: .35rem 0 0;
+                 padding: .4rem .6rem; border: 1px solid #ddd; border-radius: 6px; background: #f7f6f3; color: #333;
+                 font: inherit; font-size: .8rem; cursor: pointer; }
+.ap-blocs-more:hover, .ap-blocs-more:focus-visible { border-color: #222; background: #efede8; outline: none; }
+.ap-blocs-more[hidden] { display: none; }
 .ap-swatch { grid-row: span 2; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center;
              justify-content: center; font-weight: 700; font-size: .74rem; }
 .ap-swatch.sm { display: inline-flex; width: 1.15rem; height: 1.15rem; font-size: .62rem; margin-right: .4rem; border-width: 1px; }
@@ -38,8 +44,10 @@
 .ap-tnum { margin-top: .2rem; color: #444; }
 /* subpanel */
 .ap-subpanel { margin-top: 1.5rem; border-top: 1px dashed #ccc; padding-top: .75rem; scroll-margin-top: 4rem; }
-.ap-tabs { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.ap-tabs [role=tab] { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: .28rem .8rem; font-size: .8rem; color: #333; cursor: pointer; }
+.ap-tabs { display: flex; align-items: stretch; gap: .5rem; margin-bottom: 1rem; }
+/* four large, squarish buttons sharing the full width of the panels above */
+.ap-tabs [role=tab] { flex: 1 1 0; min-width: 0; border: 1px solid #ccc; background: #fff; border-radius: 6px; padding: .75rem .6rem;
+                      font-size: .95rem; font-weight: 600; color: #333; cursor: pointer; text-align: center; }
 .ap-tabs [role=tab]:hover { border-color: #222; }
 .ap-tabs [role=tab][aria-selected=true] { background: #222; border-color: #222; color: #fff; }
 .ap-sub-close { margin-left: auto; background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: #555; }

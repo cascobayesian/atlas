@@ -247,6 +247,18 @@
       li.addEventListener("click", () => selectBloc(b));
       li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBloc(b); } });
     });
+    // more than six blocs: show the first six, with a bar below that opens the rest (keeps the four panels about one height)
+    const SHOW = 6, moreBtn = document.getElementById("ap-blocs-more");
+    if (moreBtn) {
+      const extra = D.blocs.length - SHOW;
+      const setOpen = open => { ol.classList.toggle("collapsed", !open); moreBtn.setAttribute("aria-expanded", String(open));
+        moreBtn.innerHTML = open ? `<span aria-hidden="true">&#9652;</span> Show fewer blocs` : `<span aria-hidden="true">&#9662;</span> Show all ${D.blocs.length} blocs`; };
+      moreBtn.hidden = extra <= 0;
+      if (extra > 0) { setOpen(false); moreBtn.onclick = () => setOpen(ol.classList.contains("collapsed")); }
+      else ol.classList.remove("collapsed");
+      // a bloc chosen elsewhere (map, PCA, heatmap) that sits in the hidden part opens the list
+      on(() => { if (S.selBloc != null && ol.classList.contains("collapsed") && D.blocs.findIndex(x => x.b === S.selBloc) >= SHOW) setOpen(true); });
+    }
     ol.addEventListener("pointerleave", () => { S.hoverBloc = null; update(); });
     ol.addEventListener("focusout", e => { if (!ol.contains(e.relatedTarget)) { S.hoverBloc = null; update(); } });
     on(() => ol.querySelectorAll("li").forEach(li => {
