@@ -1,0 +1,39 @@
+{
+  "title": "Atlas of Voting Blocs",
+  "upload_type": "dataset",
+  "description": "An interactive atlas of voting blocs in US states and cities and in countries worldwide, inferred from precinct- and polling-unit-level returns of ballot questions and races with beta-binomial and Dirichlet-multinomial mixture models. Live at <a href=\"https://cascobayesian.github.io/atlas/\">https://cascobayesian.github.io/atlas/</a>. Data, maps and figures are CC BY 4.0; code is MIT. Please cite this record and O'Brien (2026), Political Science Research and Methods, doi:10.1017/psrm.2025.10050.",
+  "creators": [
+    {
+      "name": "O'Brien, John D.",
+      "orcid": "0000-0001-8958-7749",
+      "affiliation": "Bowdoin College"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "voting blocs",
+    "elections",
+    "referendums",
+    "precinct data",
+    "mixture models",
+    "political geography"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1017/psrm.2025.10050",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "arXiv:2301.01677",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ],
+  "references": [
+    "O'Brien, John D. (2026). A Bayesian mixture model captures temporal and spatial structure of voting blocs within longitudinal referendum data. Political Science Research and Methods, 1-22. https://doi.org/10.1017/psrm.2025.10050",
+    "Kaufman, Aaron R. and John D. O'Brien. The Structure of Local Politics. Manuscript."
+  ]
+}

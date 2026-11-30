@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use the Atlas of Voting Blocs, its data, maps or figures, please cite it as below, together with the method paper (O'Brien 2026, PSRM)."
+title: "Atlas of Voting Blocs"
+type: dataset
+authors:
+  - family-names: "O'Brien"
+    given-names: "John D."
+    orcid: "https://orcid.org/0000-0001-8958-7749"
+    affiliation: "Bowdoin College"
+version: "1.0.0"
+date-released: "2026-11-29"
+url: "https://cascobayesian.github.io/atlas/"
+repository-code: "https://github.com/cascobayesian/atlas"
+license: CC-BY-4.0
+keywords:
+  - voting blocs
+  - elections
+  - referendums
+  - precinct data
+  - mixture models
+  - political geography
+abstract: >-
+  An interactive atlas of voting blocs in US states and cities and in countries worldwide, inferred from
+  precinct- and polling-unit-level returns of ballot questions and races with beta-binomial and
+  Dirichlet-multinomial mixture models.
+references:
+  - type: article
+    authors:
+      - family-names: "O'Brien"
+        given-names: "John D."
+        orcid: "https://orcid.org/0000-0001-8958-7749"
+    title: "A Bayesian mixture model captures temporal and spatial structure of voting blocs within longitudinal referendum data"
+    journal: "Political Science Research and Methods"
+    year: 2026
+    start: 1
+    end: 22
+    doi: "10.1017/psrm.2025.10050"
+  - type: manuscript
+    authors:
+      - family-names: "Kaufman"
+        given-names: "Aaron R."
+      - family-names: "O'Brien"
+        given-names: "John D."
+        orcid: "https://orcid.org/0000-0001-8958-7749"
+    title: "The Structure of Local Politics"

@@ -30,3 +30,11 @@ in the browser from data, with MapLibre and PMTiles for the maps.
   allowing GET/HEAD from `https://cascobayesian.github.io` (and `http://localhost:8765` for testing) with the
   `Range` header, exposing `Content-Range`, `Content-Length`, `ETag` and `Accept-Ranges`.
 - `scripts/publish_data.sh` (the old single bundle on the `data` release) is retired; the release is kept as a backup.
+
+### Citation and license
+
+Cite the atlas as given in [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button), together with
+O'Brien (2026), *Political Science Research and Methods*, [doi:10.1017/psrm.2025.10050](https://doi.org/10.1017/psrm.2025.10050),
+and Kaufman and O'Brien, "The Structure of Local Politics" (manuscript). Data, maps and figures are
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); code is MIT. Both require attribution; see
+[`LICENSE.md`](LICENSE.md). Tagged releases are archived on Zenodo with a DOI (metadata in `.zenodo.json`).
