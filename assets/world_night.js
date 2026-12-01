@@ -25,7 +25,7 @@
   const FULL = new Set([US_NAME]);
   const FIT_GREY = "#a3acb5", TODO_GREY = "#e2e6ea";   // in progress; not done
   // drawn grey (in progress) but still open their atlas page when clicked
-  const GREY_OPEN = new Set(["Brazil", "Austria", "Czechia", "Serbia", "Bosnia and Herz.", "Poland", "Hungary"]);
+  const GREY_OPEN = new Set(["Brazil", "Czechia", "Bosnia and Herz.", "Poland", "Hungary"]);
   const blocColour = (name, b, nb) => {                  // b = 1 largest -> palest; nb blocs
     const t = nb > 1 ? (b - 1) / (nb - 1) : 0;           // 0 largest .. 1 smallest
     if (!FULL.has(name) || GREY_OPEN.has(name)) return FIT_GREY;   // in progress: one grey, no bloc shading
