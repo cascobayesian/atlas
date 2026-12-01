@@ -25,7 +25,9 @@
   const FULL = new Set([US_NAME]);
   const FIT_GREY = "#a3acb5", TODO_GREY = "#e2e6ea";   // in progress; not done
   // drawn grey (in progress) but still open their atlas page when clicked
-  const GREY_OPEN = new Set(["Brazil", "Czechia", "Bosnia and Herz.", "Poland", "Hungary"]);
+  const GREY_OPEN = new Set(["Brazil", "Czechia", "Poland", "Hungary"]);
+  // drawn grey (in progress) and not clickable, even though a full page exists
+  const GREY_CLOSED = new Set(["Bosnia and Herz."]);
   const blocColour = (name, b, nb) => {                  // b = 1 largest -> palest; nb blocs
     const t = nb > 1 ? (b - 1) / (nb - 1) : 0;           // 0 largest .. 1 smallest
     if (!FULL.has(name) || GREY_OPEN.has(name)) return FIT_GREY;   // in progress: one grey, no bloc shading
@@ -70,7 +72,7 @@
     Promise.all(ALL.map(c => fetch(`assets/countries/${c.key}.json`).then(r => r.ok ? r.json() : null).catch(() => null)))
   ]).then(([WORLD, USA, USB, QUAL, K4, PAGES]) => {
     QUALITY = QUAL;
-    ALL.forEach((c, i) => { if (PAGES[i] && PAGES[i].panels) FULL.add(c.name); });
+    ALL.forEach((c, i) => { if (PAGES[i] && PAGES[i].panels && !GREY_CLOSED.has(c.name)) FULL.add(c.name); });
     const linkable = n => FULL.has(n) || GREY_OPEN.has(n);
     const countries = topojson.feature(WORLD, WORLD.objects.countries).features;
     const land = svg.append("g").selectAll("path").data(countries).join("path").attr("class", "ng-land")
