@@ -21,6 +21,7 @@ WORLD = os.path.join(REPO, "assets", "world")
 # blocs: per-unit assignments (column "bloc") for sizes; profiles: bloc x election mean shares (wide), or long (Colombia)
 CONFIG = {
     "argentina": dict(panels=True, bundle=True, unit="electoral circuits"),                        # grade-4 first pass (2026-12-01), provisional
+    "australia": dict(panels=True, bundle=True, unit="statistical areas (SA1)"),
     "turkey": dict(panels=True, bundle=True, unit="districts"),
     "taiwan": dict(panels=True, bundle=True, unit="villages"),
     "south_korea": dict(panels=True, bundle=True, unit="eup/myeon/dong"),
