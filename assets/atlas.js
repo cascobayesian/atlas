@@ -481,13 +481,16 @@
       const bounds = D.view || [[h.minLon, h.minLat], [h.maxLon, h.maxLat]];
       // the limit is 20 miles beyond the place, widened first to a square around it, so that a tall or wide place
       // (Maine) still fits whole in a square map when zoomed out
+      // a place whose tiles cross 180° (New Zealand with the Chathams) has a header extent spanning the globe: use its own view
+      if (h.maxLon - h.minLon > 180 && D.view) h = { ...h, minLon: D.view[0][0], minLat: D.view[0][1], maxLon: D.view[1][0], maxLat: D.view[1][1] };
       const cos = Math.cos((h.minLat + h.maxLat) / 2 * Math.PI / 180), dLat = 20 / 69.0, dLon = 20 / (69.17 * cos);
       const cx = (h.minLon + h.maxLon) / 2, cy = (h.minLat + h.maxLat) / 2;
       const half = Math.max((h.maxLon - h.minLon) / 2 * cos, (h.maxLat - h.minLat) / 2) * 1.08;   // in latitude degrees
       // ... and widened again to the map's own shape, so that a wide map (the enlarged view) is not forced to zoom in
       const limit = () => { const w = container.clientWidth || 1, hh = container.clientHeight || 1, ax = Math.max(1, w / hh), ay = Math.max(1, hh / w);
-        return [[Math.min(h.minLon, cx - ax * half / cos) - dLon, Math.min(h.minLat, cy - ay * half) - dLat],
-                [Math.max(h.maxLon, cx + ax * half / cos) + dLon, Math.max(h.maxLat, cy + ay * half) + dLat]]; };
+        const cl = (v, m) => Math.max(-m, Math.min(m, v));   // a place across 180° (New Zealand's Chathams) spans the globe: keep the limit valid
+        return [[cl(Math.min(h.minLon, cx - ax * half / cos) - dLon, 180), cl(Math.min(h.minLat, cy - ay * half) - dLat, 85)],
+                [cl(Math.max(h.maxLon, cx + ax * half / cos) + dLon, 180), cl(Math.max(h.maxLat, cy + ay * half) + dLat, 85)]]; };
       const map = new maplibregl.Map({ container, style: "https://tiles.openfreemap.org/styles/positron", bounds, fitBoundsOptions: { padding: 10 }, maxBounds: limit(),
         attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, preserveDrawingBuffer: /[?&]test/.test(location.search) });
       map.touchZoomRotate.disableRotation();

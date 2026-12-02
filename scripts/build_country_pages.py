@@ -20,6 +20,18 @@ WORLD = os.path.join(REPO, "assets", "world")
 
 # blocs: per-unit assignments (column "bloc") for sizes; profiles: bloc x election mean shares (wide), or long (Colombia)
 CONFIG = {
+    "argentina": dict(panels=True, bundle=True, unit="electoral circuits"),                        # grade-4 first pass (2026-12-01), provisional
+    "italy": dict(panels=True, bundle=True, unit="comuni"),
+    "peru": dict(panels=True, bundle=True, unit="districts"),
+    "denmark": dict(panels=True, bundle=True, unit="polling districts"),
+    "new_zealand": dict(panels=True, bundle=True, unit="statistical areas (SA2)"),
+    "norway": dict(panels=True, bundle=True, unit="polling districts"),
+    "puerto_rico": dict(panels=True, bundle=True, unit="precincts"),
+    "georgia": dict(panels=True, bundle=True, unit="polling locations"),
+    "finland": dict(panels=True, bundle=True, unit="municipalities"),
+    "ghana": dict(panels=True, bundle=True, unit="constituencies"),
+    "hong_kong": dict(panels=True, bundle=True, unit="District Council constituency areas"),
+    "jamaica": dict(panels=True, bundle=True, unit="polling divisions"),
     "austria":  dict(panels=True, bundle=True, unit="municipalities"),
     "bosnia":   dict(panels=True, bundle=True, unit="municipalities"),
     "bulgaria": dict(blocs="Bulgaria/model/vote_fits/blocs_K10.csv", profiles="Bulgaria/model/vote_fits/bloc_profiles_K10.csv",
@@ -238,8 +250,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     rows = countries_js()
     index = []
+    only = set(sys.argv[1:])                     # optional: build only these keys
     for c in rows:
         key = c["key"]; cfg = CONFIG.get(key, {})
+        if only and key not in only: continue
         caps = {f[0]: f[1] for f in (c["figs"] or [])}
         demog = next(((f[2]["open"], f[2]["cap"]) for f in (c["figs"] or []) if len(f) > 2), None)
         page = dict(key=key, title=c["title"], k=c["k"], kShade=c["kShade"], model=c["model"], data=c["data"], why=c["why"],
