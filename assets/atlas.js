@@ -1022,12 +1022,14 @@
       }
       if (OVP[which]) {                              // country pages: the topic for this unit, its bloc and the country
         const p = OVP[which], med = a => { const v = a.filter(x => x != null).sort((x, y) => x - y); return v.length ? v[v.length >> 1] : null; };
-        if (p.kind === "dens" || p.kind === "keep") {
+        if (p.kind === "dens" || p.kind === "keep" || p.kind === "val") {   // val: a measure that is not a share (income, an index)
           const val = p.kind === "dens" ? G.dens : G.val[which], all = [...Array(N).keys()];
           const vu = val[u], vb = med(ids.map(i => val[i])), vp = med(all.map(i => val[i])), mx = Math.max(vu || 0, vb || 0, vp || 0) * 1.1 || 1;
-          const f = x => x == null ? "&ndash;" : p.kind === "dens" ? Math.round(x).toLocaleString() : Math.round(x) + "%";
+          const f = x => x == null ? "&ndash;" : p.kind === "dens" ? Math.round(x).toLocaleString() : p.kind === "val" ? (+x.toPrecision(3)).toLocaleString("en-US") : Math.round(x) + "%";
+          const pw = D.popword ? D.popword[0].toUpperCase() + D.popword.slice(1) : "Residents";
           return head + statRow(who, vu || 0, mx, G.col[which][u], f(vu)) + statRow(`Bloc ${b} median`, vb || 0, mx, "#9aa3ad", f(vb)) +
-            statRow(`${placeLab} median`, vp || 0, mx, "#c9ced3", f(vp)) + (p.kind === "dens" ? `<p class="ap-note">Residents per km&sup2;.</p>` : "");
+            statRow(`${placeLab} median`, vp || 0, mx, "#c9ced3", f(vp)) + (p.kind === "dens" ? `<p class="ap-note">${esc(pw)} per km&sup2;.</p>` :
+            p.kind === "val" && p.tip ? `<p class="ap-note">${esc(String(p.tip).replace(/<[^>]*>|\{v\}/g, "").trim())}</p>` : "");
         }
         const T = PF.topics.find(t => t.k === p.topic), sh = G.shares[p.topic], has = sh[T.cats[0][0]][u] != null;
         const uv = Object.fromEntries(T.cats.map(c => [c[0], (sh[c[0]][u] || 0) / 100]));
