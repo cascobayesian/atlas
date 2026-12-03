@@ -155,7 +155,7 @@ const FITTED = [
       ["pca.gif", "Rotating principal coordinates (Jensen-Shannon distance) of the Gemeinden's 2017, 2019 and 2024 vote shares, coloured by the K = 10 blocs."],
       ["vienna_map.png", "Vienna: joint K = 10 bloc map of the 1,504 polling districts (Gemeinderat and Nationalrat elections fitted together). Legend: bloc, polling districts, and the fitted shares of its top two parties in the 2025 Gemeinderat and 2024 Nationalrat elections."],
       ["vienna_pca.gif", "Vienna: rotating principal coordinates (Jensen-Shannon distance) of the polling districts, Gemeinderat elections on the left and Nationalrat elections on the right, both coloured by the joint K = 10 blocs."]] },
-  { name: "Bosnia and Herz.", key: "bosnia", title: "Bosnia and Herzegovina", k: 8, k4: "assets/world_k4/bosnia.json", model: "Dirichlet-multinomial mixture",
+  { name: "Bosnia and Herz.", key: "bosnia", title: "Bosnia and Herzegovina", k: 8, grey: true, k4: "assets/world_k4/bosnia.json", model: "Dirichlet-multinomial mixture",
     data: "142 municipalities, House of Representatives elections 2010–2026, votes by party family",
     why: "K = 8 has the lowest BIC of K = 5–10", pca: true },
   { name: "Brazil", key: "brazil", title: "Brazil", k: 15, k4: "assets/world_k4/brazil.json", model: "Dirichlet-multinomial mixture",

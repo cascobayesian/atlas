@@ -139,6 +139,7 @@ h2.ap-place-name { font-size: 1.7rem; margin: 0; line-height: 1.2; }
 .world .wm-land:hover { filter: brightness(.94); }
 .wm-land.wm-q1 { fill: var(--wm-q1); } .wm-land.wm-q2 { fill: var(--wm-q2); } .wm-land.wm-q3 { fill: var(--wm-q3); } .wm-land.wm-q4 { fill: var(--wm-q4); }
 .wm-land.wm-some { fill: var(--wm-grey); }
+.wm-land.wm-click { cursor: pointer; outline: none; }
 .wm-land.wm-fit { fill: #fbfaf8; cursor: pointer; outline: none; }
 .wm-land.wm-fit:not(.wm-has-k4) { fill: #e9dde2; }
 .wm-k4, .wm-us { cursor: pointer; outline: none; }

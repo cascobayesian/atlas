@@ -8,6 +8,7 @@
 //     blocs with properties b = 1-4, largest first, n, share; assets/world_k4/<key>.json; kShade: the number of blocs in
 //     that file when it is not 4, e.g. Romania's K = 5); click or Enter calls c.open()
 //     if given (Canada opens its interactive panels) or else opts.onFit(c) (the bloc map and PCA figure).
+//   grey: true on a fitted country draws it solid grey like work under way (no K = 4 layer), still clickable.
 //   us: the United States, its states with atlas blocs (us.states, us-atlas names) in slate pink; click opens us.open().
 //   started: work begun (data pulled, maps made) but no fit yet: solid grey.
 //   quality: { name: 1-4 } the grade of the available sub-national election records from the regional surveys, from red
@@ -31,7 +32,7 @@ window.drawWorld = (el, opts = {}) => Promise.all([
   const US = "United States of America";
   const openFit = c => c.open ? c.open() : opts.onFit && opts.onFit(c);
   land.each(function (d) { const n = d.properties.name;
-    this.setAttribute("class", "wm-land" + (fitBy.has(n) || (opts.us && n === US) ? " wm-fit" : started.has(n) ? " wm-some"
+    this.setAttribute("class", "wm-land" + (fitBy.has(n) && fitBy.get(n).grey ? " wm-some wm-click" : fitBy.has(n) || (opts.us && n === US) ? " wm-fit" : started.has(n) ? " wm-some"
       : quality[n] ? " wm-q" + quality[n] : "")); });
   const keyGo = f => e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } };
   land.filter(d => fitBy.has(d.properties.name)).attr("tabindex", 0).attr("role", "button")
@@ -63,7 +64,7 @@ window.drawWorld = (el, opts = {}) => Promise.all([
   }
   // K = 4 bloc layers of the fitted countries: slate pink of rising opacity from 0.3 to 0.9, b = 1 (the largest bloc) palest
   const alpha = (b, n) => 0.3 + 0.6 * ((b || 1) - 1) / Math.max(1, n - 1);
-  const k4done = Promise.all((opts.fitted || []).filter(c => c.k4).map(c => fetch(c.k4).then(r => r.ok ? r.json() : null).then(fc => {
+  const k4done = Promise.all((opts.fitted || []).filter(c => c.k4 && !c.grey).map(c => fetch(c.k4).then(r => r.ok ? r.json() : null).then(fc => {
     if (!fc) return;
     const g = svg.insert("g", ".wm-borders").attr("class", "wm-k4").attr("data-country", c.key);
     g.selectAll("path").data(fc.features.map(f => ({ ...f, geometry: rewind(f.geometry) }))).join("path").attr("d", path)
