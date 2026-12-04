@@ -10,6 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
 
 
+SH_LO, SH_HI, SH_TICKS = 1, 100, [1, 3, 10, 30, 100]   # shrines / temples per 10,000 residents
+
+
 def japan():
     key = "japan"
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
@@ -47,11 +50,20 @@ def japan():
              h="Residents 25 and over whose last school was a university or graduate school", tip="of residents 25+ with a university degree"),
         dict(k="age", t="Aged 65 and over", kind="ramp", topic="age", cats=["a65"], max=60, stops=RB_RAMP,
              h="Residents aged 65 and over, as a share of those 15 and over", tip="of residents 15+ aged 65 and over"),
+        # shrine and temple symbols of the GSI base map (Japan project's model/gsi_worship.R, model/shrines.R), per 10,000 residents, log scale
+        dict(k="shinto", t="Shinto shrines", kind="val", lo=SH_LO, hi=SH_HI, log=True, stops=RB_RAMP, ticks=SH_TICKS,
+             h="Shinto shrines (jinja) per 10,000 residents (GSI base map, log scale)", tip="<b>{v}</b> Shinto shrines per 10,000 residents"),
+        dict(k="buddhist", t="Buddhist temples", kind="val", lo=SH_LO, hi=SH_HI, log=True, stops=RB_RAMP, ticks=SH_TICKS,
+             h="Buddhist temples (tera) per 10,000 residents (GSI base map, log scale)", tip="<b>{v}</b> Buddhist temples per 10,000 residents"),
     ]
+    sh = {r["location_id"]: r for r in read_csv(os.path.join(C, "Japan/data/jp_shrines_temples_gsi_locations.csv"))}
+    rate = lambda k: [None if sh.get(i) is None or num(sh[i][k + "_per10k"]) is None else round(num(sh[i][k + "_per10k"]), 1) for i in ids]
+    vals = dict(shinto=rate("shinto"), buddhist=rate("buddhist"))
     note = ("PR votes from the Ministry of Internal Affairs and Communications&rsquo; municipal returns; age, education, industry and nationality "
-            "from the 2020 census (e-Stat municipality tables; &ldquo;not stated&rdquo; and unclassifiable left out), summed over")
+            "from the 2020 census (e-Stat municipality tables; &ldquo;not stated&rdquo; and unclassifiable left out); Shinto shrines and "
+            "Buddhist temples are the 神社 and 寺院 symbols of the GSI base map (国土地理院 vector tiles), counted per 10,000 residents of 2020, summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. "
-          "Gray: no data (Futaba, Fukushima, had no residents in 2020).")
+          "Gray: no data (Futaba, Fukushima, had no residents in 2020).", vals=vals)
 
 
 if __name__ == "__main__":

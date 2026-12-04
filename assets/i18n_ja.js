@@ -25,6 +25,9 @@
     "Near the Japanese average": "全国平均並み", "Farming, forestry, fishing above average": "農林漁業が平均以上",
     "Manufacturing, construction, mining above average": "製造業・建設業・鉱業が平均以上", "Both above average": "両方とも平均以上",
     "Aged 65 and over": "65歳以上", "Residents aged 65 and over, as a share of those 15 and over": "15歳以上人口に占める65歳以上の割合",
+    "Shinto shrines": "神社", "Buddhist temples": "寺院",
+    "Shinto shrines (jinja) per 10,000 residents (GSI base map, log scale)": "人口1万人あたりの神社数（国土地理院地図、対数目盛）",
+    "Buddhist temples (tera) per 10,000 residents (GSI base map, log scale)": "人口1万人あたりの寺院数（国土地理院地図、対数目盛）",
     "Pinned. Click anywhere on the heatmap to free it.": "固定中。ヒートマップのどこかをクリックすると解除します。",
     "probability of belonging to this bloc": "このブロックに属する確率", "Bloc probability": "ブロック所属確率", "Assignment certainty": "所属の確からしさ",
     "No votes recorded here.": "得票の記録はありません。", "No data recorded here.": "データの記録はありません。", "no vote": "得票なし",
@@ -58,7 +61,7 @@
     ["Manufacturing, construction, mining", "製造業・建設業・鉱業"], ["Services", "サービス業"],
     ["Nationality", "国籍"], ["Foreign nationals", "外国人"], ["Japanese", "日本人"],
     ["Japan", "日本"], ["Other", "その他"],
-    ["of residents 25+ with a university degree", "（25歳以上のうち大学卒）"], ["of residents 15+ aged 65 and over", "（15歳以上のうち65歳以上）"]
+    ["of residents 25+ with a university degree", "（25歳以上のうち大学卒）"], ["of residents 15+ aged 65 and over", "（15歳以上のうち65歳以上）"], ["Shinto shrines per 10,000 residents", "（人口1万人あたりの神社数）"], ["Buddhist temples per 10,000 residents", "（人口1万人あたりの寺院数）"]
   ];
   const short = { LDP: "自民", "Kōmei": "公明", CDP: "立憲", Ishin: "維新", JCP: "共産", SDP: "社民", Your: "みんな", Tomorrow: "未来", Oth: "他",
     NextGen: "次世代", "Kibō": "希望", DPFP: "国民", Reiwa: "れいわ", Sansei: "参政", Hoshu: "保守", CRA: "中道", Mirai: "みらい" };
