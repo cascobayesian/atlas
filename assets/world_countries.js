@@ -228,6 +228,12 @@ const FITTED = [
       ["map.png", "Bloc map, K = 10, drawn on municipalities: a municipality split into several units takes the bloc of most of its 2023 voters (black outline where its units fall in more than one bloc). Insets: Bratislava and Košice city districts."],
       ["pca.gif", "Rotating principal components of the units' 2016–2023 vote shares, coloured by the K = 10 blocs; dot area proportional to 2023 voters."],
       ["heatmap.png", "Party vote shares in each election (columns), one row per unit, grouped by K = 10 bloc."]] },
+  { name: "Slovenia", key: "slovenia", title: "Slovenia", k: 10, grey: true, model: "Dirichlet-multinomial mixture",
+    data: "2,998 polling areas (GURS RPE register, 2021 districts), National Assembly elections 2011, 2014, 2018, 2022 and 2026: DVK station results at regular polling stations, 2011–2018 stations placed on today's areas by polling-place name (chained through EP 2019), 2022–2026 linked directly; lists with at least 1% nationally plus Other",
+    why: "K = 10, hand-picked (no K sweep yet; three starts, the runner-up 22 log-posterior units below the best). Template page: draft bloc names, no census overlay yet",
+    figs: [
+      ["map.png", "Bloc map, K = 10, on the 2,999 RPE polling areas, with Ljubljana and Maribor insets. Blocs numbered by 2026 SDS share, highest first; legend gives areas, 2026 voters, the municipality with most voters and the bloc's mean 2026 shares of its three largest lists. Names are drafts."],
+      ["pca.gif", "Rotating Jensen–Shannon principal coordinates of the polling areas' 2011–2026 list shares, coloured by the K = 10 blocs. PC1 (28%) runs from Svoboda and Positive Slovenia to SDS; PC2 (8%) is the NSi vote against SLS, SD and DeSUS."]] },
   { name: "Switzerland", key: "switzerland", title: "Switzerland", k: 15, k4: "assets/world_k4/switzerland.json", model: "beta-binomial mixture",
     data: "communes, national referendums 2012–2025", why: "K = 15 at ζ = 1, every bloc at least 3% of communes", pca: true }
 ];
@@ -241,7 +247,6 @@ const STARTED = [
   { name: "France", note: "2022 presidential results by commune, 2024 legislative maps, Paris polling stations" },
   { name: "Ghana", note: "parliamentary results by constituency, with constituency maps" },
   { name: "Mexico", note: "work begun" },
-  { name: "Slovenia", note: "polling stations matched to the 212 current municipalities, 2002–2026" },
   { name: "Turkey", note: "work begun" },
   { name: "South Africa", note: "work begun" },
   { name: "Kenya", note: "work begun" },
