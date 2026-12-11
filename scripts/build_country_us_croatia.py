@@ -65,18 +65,18 @@ def croatia(key="croatia"):
         dict(k="born", t="Born abroad", kind="ramp", topic="born", cats=["abroad"], max=30, stops=RB_RAMP,
              h="Born abroad, 2021 census", tip="born abroad (2021)"),
     ]
-    note = ("Sabor and presidential votes from the State Electoral Commission (DIP) open data, by 2024 polling station; ethnicity, religion, "
+    note = ("Sabor votes (the blocs) and presidential votes (shown for comparison) from the State Electoral Commission (DIP) open data, by 2024 polling station; ethnicity, religion, "
             "education, age and birthplace from the 2021 census (DZS, by town and municipality: every station carries its "
             "municipality&rsquo;s figures, so composition does not vary within a municipality), summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too.")
 
 
 def variant_page():
-    """assets/countries/croatia_1pct.json: the page record of the 1% fit (K = 28), reached by the "1%" button on Croatia's page
+    """assets/countries/croatia_1pct.json: the page record of the 1% fit (K = 24, Sabor-only), reached by the "1%" button on Croatia's page
     (assets/country.js VARIANTS); the same as croatia.json (scripts/build_country_pages.py) but for its key, K and rule."""
     c = json.load(open(os.path.join(REPO, "assets", "countries", "croatia.json"), encoding="utf-8"))
-    c = dict(key="croatia_1pct", title=c["title"], k=28, kShade=c.get("kShade", 4), model=c["model"], data=c["data"],
-             why="K = 28, the 1% rule (largest K at which every bloc holds at least 1% of stations; only 1 of 10 starts reaches the best fit)",
+    c = dict(key="croatia_1pct", title=c["title"], k=24, kShade=c.get("kShade", 4), model=c["model"], data=c["data"],
+             why="K = 24, the 1% rule taken strictly (every K up to 24 has all blocs at 1% of stations or more; only 1 of 10 starts reaches the best fit)",
              unit=c["unit"], panels=True)
     json.dump(c, open(os.path.join(REPO, "assets", "countries", "croatia_1pct.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
