@@ -17,7 +17,7 @@
   // where the data lives: data/ next to the page, or another host (e.g. a Cloudflare R2 bucket) set on #ap's data-data
   const DATA = atlasData(root.dataset.data || "data/");   // assets/host.js maps data/ to the R2 bucket
   // no place chosen: the page is just the US map (assets/us_map.js); clicking a place reloads with ?place=<key>
-  if (!(qp && /^[a-z_]+$/.test(qp))) return;
+  if (!(qp && /^[a-z0-9_]+$/.test(qp))) return;
   const base = `${DATA}${qp}/`;
   root.hidden = false; document.getElementById("ap-head").hidden = false;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -49,7 +49,7 @@
   if (COUNTRY || root.dataset.over || root.dataset.state) { const pk = root.querySelector(".ap-pick"); if (pk) pk.hidden = true; }
   else fetch(DATA + "places.json").then(r => r.ok ? r.json() : []).then(list => {
     const sel = document.getElementById("ap-place"); if (!sel || !list.length) return;
-    const cur = base.match(/([a-z_]+)\/$/)[1];
+    const cur = base.match(/([a-z0-9_]+)\/$/)[1];
     sel.innerHTML = list.map(p => `<option value="${p.key}"${p.key === cur ? " selected" : ""}>${esc(p.title)}</option>`).join("");
     sel.addEventListener("change", () => window.atlasOpen(sel.value));
   }).catch(() => {});
@@ -111,7 +111,7 @@
       const vote = (PF.topics || []).find(T => T.k === OV.vote);
       // every election, for the heatmap's unit readout: profile.json "ballots" when a page lists them one by one (Switzerland's
       // referendums, several a year), otherwise its v<year> topics
-      PF.votes = PF.ballots || (PF.topics || []).filter(T => /^v\d{4}$/.test(T.k));
+      PF.votes = PF.ballots || (PF.topics || []).filter(T => /^v\d{4}(p\d)?$/.test(T.k));
       PF.topics = OV.topics.concat(vote ? [vote] : []);
       G.shares = Object.assign(G.shares || {}, OV.shares);
       Object.assign(PF.place, OV.place); Object.entries(OV.blocs).forEach(([b, x]) => Object.assign(PF.blocs[b], x));
@@ -567,7 +567,7 @@
       const draw = () => { const W = box.clientWidth, H = W, dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
         const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingEnabled = false;
         const bar = 6, gs = layoutGroups(H, 1.5);
-        for (const g of gs) { ctx.drawImage(cells, 0, g.r0, nc, g.n, 0, g.y, W - bar - 2, g.h); ctx.fillStyle = BLOC_C[g.b].c; ctx.fillRect(W - bar, g.y, bar, g.h); } };
+        for (const g of gs) { ctx.drawImage(cells, 0, g.r0, HJ.thumb || nc, g.n, 0, g.y, W - bar - 2, g.h); ctx.fillStyle = BLOC_C[g.b].c; ctx.fillRect(W - bar, g.y, bar, g.h); } };
       new ResizeObserver(draw).observe(box); recolorFns.push(draw);
       const open = () => openTab("heat");
       box.addEventListener("click", open); box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }); }
@@ -580,7 +580,7 @@
       const htip = document.createElement("div"); htip.className = "atlas-heat-tip"; htip.hidden = true;
       wrap.append(baseC, over, htip);
       // country pages: the units named up the side, and above the columns each election's year and its parties in their colours
-      const YR = HJ.q.map(q => (String(q.l).match(/^(\d{4}),\s*/) || [])[1] || null), PTY = HJ.q.map(q => String(q.l).replace(/^\d{4},\s*/, ""));
+      const YR = HJ.q.map(q => (String(q.l).match(/^(\d{4}(?: R\d)?),\s*/) || [])[1] || null), PTY = HJ.q.map(q => String(q.l).replace(/^\d{4}(?: R\d)?,\s*/, ""));   // "2024 R1, ...": a presidential round
       const AXES = !!(OV && YR.every(y => y));
       let head = null, sizeBox = host, groups = [];
       if (AXES) {
@@ -591,7 +591,7 @@
         const ncol = HJ.q.length, at = c => `${(100 * c / ncol).toFixed(3)}%`;
         host.classList.add("ap-heat-axes");
         host.insertAdjacentHTML("beforeend", `<div class="ap-heat-y"><span>${esc(D.unit[0].toUpperCase() + D.unit.slice(1))}, grouped by bloc</span></div>` +
-          `<div class="ap-heat-col"><div class="ap-heat-head"><div class="ap-heat-years">${groups.map(g => `<span style="left:${at(g.c0)};width:${at(g.n)}">${g.y}</span>`).join("")}</div>` +
+          `<div class="ap-heat-col"><div class="ap-heat-head"><div class="ap-heat-years">${groups.map((g, i) => `<span style="left:${at(g.c0)};width:${at(g.n)}" title="${g.y}">${i && / R\d$/.test(g.y) && groups[i - 1].y.slice(0, 4) === g.y.slice(0, 4) ? g.y.slice(5) : g.y}</span>`).join("")}</div>` +
           `<div class="ap-heat-parties">${HJ.q.map((q, c) => { const col = colOf(PTY[c]);
             return `<span style="left:${at(c)};width:${at(1)};background:${col};color:${ink(col)}" title="${esc(q.l)}">${esc(q.w || PTY[c].slice(0, 3))}</span>`; }).join("")}</div></div></div>`);
         sizeBox = host.querySelector(".ap-heat-col"); head = sizeBox.querySelector(".ap-heat-head"); sizeBox.append(wrap);

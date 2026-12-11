@@ -12,12 +12,15 @@
     : `<span class="badge" style="background:#1d2b39;color:#eef1f4">${b.b}</span>`;
   const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   const elLabel = e => String(e).replace(/^[A-Z]+(?=\d{4}$)/, "");          // "S2024" -> "2024", "PR2026" -> "2026"
-  if (!key || !/^[a-z_]+$/.test(key)) { $("c-title").textContent = "No country chosen"; $("c-sub").innerHTML = `Pick one on the <a href="./">globe</a>.`; return; }
+  if (!key || !/^[a-z0-9_]+$/.test(key)) { $("c-title").textContent = "No country chosen"; $("c-sub").innerHTML = `Pick one on the <a href="./">globe</a>.`; return; }
 
   // a country with the full interactive panels: the design of the US state panels (us.html?place=nc), run by assets/atlas.js
   // on data/<key>/ with the census topics and demographic PCAs of assets/countries/<key>_us.json (scripts/build_country_us.py)
   const loadCSS = href => new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = ok; l.onerror = ok; document.head.appendChild(l); });
   const loadJS = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = () => no(new Error(src)); document.body.appendChild(t); });
+  // pages with a second fit: a button beside Hi-contrast switches between them (pressed on the alternative)
+  const VARIANTS = { croatia: { to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 28, the largest K at which every bloc holds at least 1% of stations" },
+    croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 13, the largest K at which every bloc holds at least 3% of stations" } };
   const LANGS = { japan: { code: "ja", label: "日本語", file: "assets/i18n_ja.js" } };   // pages with a translation
   // a note under the title, shown from the start while the data load (pages with very many units)
   const NOTICES = { brazil: "Brazil is divided into about 94,000 polling places, so the maps, the PCA and the other panels may take a while to load and can be slow to respond, especially on phones and older computers." };
@@ -33,7 +36,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=51";
+    const V = "?v=54";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
@@ -41,6 +44,9 @@
       .then(() => loadJS("assets/panel.js" + V)).then(() => { if (NOTICES[C.key]) $("ap-head").insertAdjacentHTML("afterend",
         `<p class="ap-notice" role="note" style="margin:.4rem 0 .9rem;padding:.55rem .8rem;border-left:3px solid #c98a00;background:#fff7e0;color:#4a3b00;font-size:.92rem">${esc(NOTICES[C.key])}</p>`); })
       .then(() => loadJS("assets/high_contrast.js" + V))
+      .then(() => { const A = VARIANTS[C.key]; if (!A) return;      // a second fit of the same data (Croatia: the 1% rule's K = 28 beside the 3% rule's K = 13)
+        const u = new URL(location.href); u.searchParams.set("c", A.to);
+        document.getElementById("ap-hc").insertAdjacentHTML("afterend", `<a class="ap-hc ap-variant" href="${u.search}" role="button" aria-pressed="${A.on}" title="${esc(A.tip)}">${esc(A.label)}</a>`); })
       .then(() => { const L = LANGS[C.key]; if (!L) return;           // a second language: a button to switch, and the translation
         const on = new URLSearchParams(location.search).get("lang") === L.code, u = new URL(location.href);
         if (on) u.searchParams.delete("lang"); else u.searchParams.set("lang", L.code);
@@ -55,7 +61,7 @@
   const asState = () => fetch(atlasData(`data/${key}/data.json`)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(D => ({ key, title: D.title, panels: true, state: true }));
   // the country file is version-tagged: a page switched to the panels must not be served stale
-  fetch(`assets/countries/${key}.json?v=48`).then(r => r.ok ? r.json() : asState()).then(C => {
+  fetch(`assets/countries/${key}.json?v=49`).then(r => r.ok ? r.json() : asState()).then(C => {
     if (C.panels) return panelPage(C);
     document.title = `${C.title} · Atlas of Voting Blocs`;
     $("c-title").textContent = C.title;
