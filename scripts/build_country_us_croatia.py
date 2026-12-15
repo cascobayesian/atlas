@@ -5,8 +5,10 @@ Units are the 6,793 polling stations of 2024 in data/croatia/data.json (units.mu
 station carries its municipality's 2021 census composition; residents are the municipal population shared out by 2024
 registered voters (Croatia/model/atlas_export_stations.R). Measures from the 2021 census
 (DZS, by town/municipality) in Croatia/data/municipal_covariates_2021.csv (Croatia/code/covariates_build.R): ethnicity,
-religion, education (15+), age and birthplace; density from the same file. Six demographic PCAs in two rows:
-ethnic minorities, not religious, density; tertiary education, age 65+, born abroad.
+religion, education (15+), age and birthplace; density from the same file. Twelve demographic PCAs, three to a row:
+ethnic minorities, not religious, density; tertiary education, age 65+, born abroad; secondary education, employment rate
+20-64, accommodation and food (NKD section I); mother tongue not Croatian, children per woman 45+, development index 2024
+(the last six as kind "val" panels from the same file).
 
     python3 scripts/build_country_us_croatia.py
 """
@@ -64,11 +66,37 @@ def croatia(key="croatia"):
              h="Aged 65 and over, 2021", tip="aged 65 and over"),
         dict(k="born", t="Born abroad", kind="ramp", topic="born", cats=["abroad"], max=30, stops=RB_RAMP,
              h="Born abroad, 2021 census", tip="born abroad (2021)"),
+        # third and fourth rows: measures that are not topics of the profiles (kind "val", values per station from its municipality)
+        dict(k="sec", t="Secondary education", kind="val", lo=40, hi=70, stops=RB_RAMP, suffix="%", ticks=[40, 50, 60, 70],
+             h="Secondary education, residents 15+", tip="<b>{v}%</b> of residents 15+ with secondary education"),
+        dict(k="empl", t="Employment rate", kind="val", lo=45, hi=80, stops=RB_RAMP, suffix="%", ticks=[50, 60, 70, 80],
+             h="Employed, residents 20&ndash;64, 2021 census", tip="<b>{v}%</b> of residents 20&ndash;64 employed"),
+        dict(k="tourism", t="Accommodation and food", kind="val", lo=0, hi=30, stops=RB_RAMP, suffix="%", ticks=[0, 10, 20, 30],
+             h="Employed in accommodation and food service (NKD section I)", tip="<b>{v}%</b> of employed residents in accommodation and food service"),
+        dict(k="lang", t="Mother tongue", kind="val", lo=0, hi=30, stops=RB_RAMP, suffix="%", ticks=[0, 10, 20, 30],
+             h="Mother tongue other than Croatian, 2021 census", tip="<b>{v}%</b> with a mother tongue other than Croatian"),
+        dict(k="fert", t="Fertility", kind="val", lo=1.6, hi=2.8, stops=RB_RAMP, ticks=[1.6, 2.0, 2.4, 2.8],
+             h="Live-born children per woman aged 45+, 2021 census", tip="<b>{v}</b> live-born children per woman aged 45+"),
+        dict(k="dev", t="Development index", kind="val", lo=80, hi=115, stops=RB_RAMP, ticks=[80, 90, 100, 110],
+             h="Development index 2024 (national average of towns and municipalities = 100)", tip="<b>{v}</b> on the 2024 development index (average = 100)"),
     ]
+    def per_station(f, nd=1):
+        out = []
+        for m in mun:
+            r = cv.get(m); x = None if r is None else f(r)
+            out.append(None if x is None else round(x, nd))
+        return out
+    col = lambda c: (lambda r: num(r.get(c)))
+    vals = dict(sec=per_station(col("edu_secondary_pct")), empl=per_station(col("employment_rate_20_64")),
+                tourism=per_station(col("ind_i_accommodation_food_pct")),
+                lang=per_station(lambda r: None if num(r.get("lang_croatian_pct")) is None else max(0.0, 100 - num(r["lang_croatian_pct"]))),
+                fert=per_station(col("children_per_woman_45plus"), 2), dev=per_station(col("dev_index_2024")))
     note = ("Sabor votes (the blocs) and presidential votes (shown for comparison) from the State Electoral Commission (DIP) open data, by 2024 polling station; ethnicity, religion, "
-            "education, age and birthplace from the 2021 census (DZS, by town and municipality: every station carries its "
+            "education, age, birthplace, employment, industry, mother tongue and fertility from the 2021 census and the development index from the "
+            "Ministry of Regional Development&rsquo;s 2024 classification (by town and municipality: every station carries its "
             "municipality&rsquo;s figures, so composition does not vary within a municipality), summed over")
-    build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too.")
+    build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too.",
+          vals=vals, cols=3)
 
 
 def variant_page():

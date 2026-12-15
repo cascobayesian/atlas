@@ -169,7 +169,7 @@
           const pos = x => Math.max(0, Math.min(1, (L(Math.max(x, p.lo)) - L(p.lo)) / (L(p.hi) - L(p.lo))));
           G.col[p.k] = v.map(x => x == null ? "#bdbdbd" : at(p.stops, pos(x))); G.val[p.k] = v; G.tipfmt[p.k] = p.tip;
           return { k: p.k, t: p.t, key: `<h4>${p.h}</h4><div class="ap-ramp" style="background:${grad(p.stops)}"></div>` +
-            `<div class="ap-ticks">${p.ticks.map((x, j) => `<span style="left:${(100 * pos(x)).toFixed(1)}%">${(p.prefix || "") + x.toLocaleString("en-US")}${j === p.ticks.length - 1 && x >= p.hi ? "+" : ""}</span>`).join("")}</div>` };
+            `<div class="ap-ticks">${p.ticks.map((x, j) => `<span style="left:${(100 * pos(x)).toFixed(1)}%">${(p.prefix || "") + x.toLocaleString("en-US") + (p.suffix || "")}${j === p.ticks.length - 1 && x >= p.hi ? "+" : ""}</span>`).join("")}</div>` };
         }
         // ramp: the sum of some of the topic's shares, on one scale from 0 to p.max
         const v = U.id.map((_, i) => sh[p.cats[0]][i] == null ? null : p.cats.reduce((s, c) => s + (sh[c][i] || 0), 0));
@@ -850,7 +850,7 @@
         `PC1 accounts for ${Math.round(100 * lg.r2_pc1_logdens)}% of the variation in log density, ${Math.round(100 * lg.r2_pc1_white)}% in white share and ` +
         `${Math.round(100 * lg.r2_pc1_ba)}% in bachelor&rsquo;s share across these ${D.unit}. Gray: no residents (no returns for partisanship).</p>`);
       // up to four panels in one row; more wrap into even rows (six: two rows of three)
-      host.querySelector(".ap-demog-grid").style.setProperty("--n", K.length <= 4 ? K.length : Math.ceil(K.length / Math.ceil(K.length / 4)));
+      host.querySelector(".ap-demog-grid").style.setProperty("--n", OV && OV.cols ? OV.cols : K.length <= 4 ? K.length : Math.ceil(K.length / Math.ceil(K.length / 4)));   // OV.cols: a page that sets its own row width
       // readouts for data-defined panels: G.tipfmt[k] with {v} for the unit's value G.val[k]
       const tipOf = k => demogTip[k] || (G.tipfmt && G.tipfmt[k] ? u => G.val[k][u] != null ? `<div class="ap-tnum">${G.tipfmt[k].replace("{v}", G.val[k][u].toLocaleString("en-US"))}</div>` : "" : null);
       // country mode: each panel has its own camera, all starting from the same view and still until its play is pressed
@@ -1025,7 +1025,7 @@
         if (p.kind === "dens" || p.kind === "keep" || p.kind === "val") {   // val: a measure that is not a share (income, an index)
           const val = p.kind === "dens" ? G.dens : G.val[which], all = [...Array(N).keys()];
           const vu = val[u], vb = med(ids.map(i => val[i])), vp = med(all.map(i => val[i])), mx = Math.max(vu || 0, vb || 0, vp || 0) * 1.1 || 1;
-          const f = x => x == null ? "&ndash;" : p.kind === "dens" ? Math.round(x).toLocaleString() : p.kind === "val" ? (+x.toPrecision(3)).toLocaleString("en-US") : Math.round(x) + "%";
+          const f = x => x == null ? "&ndash;" : p.kind === "dens" ? Math.round(x).toLocaleString() : p.kind === "val" ? (+x.toPrecision(3)).toLocaleString("en-US") + (p.suffix || "") : Math.round(x) + "%";
           const pw = D.popword ? D.popword[0].toUpperCase() + D.popword.slice(1) : "Residents";
           return head + statRow(who, vu || 0, mx, G.col[which][u], f(vu)) + statRow(`Bloc ${b} median`, vb || 0, mx, "#9aa3ad", f(vb)) +
             statRow(`${placeLab} median`, vp || 0, mx, "#c9ced3", f(vp)) + (p.kind === "dens" ? `<p class="ap-note">${esc(pw)} per km&sup2;.</p>` :
