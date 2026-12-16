@@ -11,17 +11,28 @@ import json, os
 from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
 
 
-def bosnia():
-    key = "bosnia"
+def bosnia(key="bosnia"):
+    """key "bosnia": the 142 municipalities; "bosnia_stations": the 4,857 polling stations (data/bosnia_stations, written by
+    Bosnia/hor_panel/model/atlas_export_stations.R), each carrying its municipality's census figures, except ethnicity,
+    which is its settlement's where the station name matched a settlement (census2013_station.csv)."""
+    stations = key == "bosnia_stations"
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     G = json.load(open(os.path.join(REPO, "data", key, "demog.json"), encoding="utf-8"))
     ids = D["units"]["id"]
-    rows = {r["muni_code"]: r for r in read_csv(os.path.join(C, "Bosnia/hor_panel/output/census/census2013_municipal.csv"))}
+    if stations:
+        rows = {}
+        for r in read_csv(os.path.join(C, "Bosnia/hor_panel/output/census/census2013_station.csv")):
+            o = {k[5:]: x for k, x in r.items() if k.startswith("muni_")}             # municipal figures, unprefixed
+            if r["settlement_match"] != "town":                                       # a matched settlement: its ethnicity
+                for g in ("bosniak", "croat", "serb", "other", "undeclared"): o["eth_" + g] = r["set_" + g]
+            rows[r["station_code"]] = o
+    else:
+        rows = {r["muni_code"]: r for r in read_csv(os.path.join(C, "Bosnia/hor_panel/output/census/census2013_municipal.csv"))}
     R = [rows.get(i) for i in ids]
     pop = [p or 0 for p in G["pop"]]
     ETHC = ["#2E8B3E", "#1F78B4", "#C0392B", "#B8B0A2"]
     topics = [
-        dict(k="ethnicity", t="Ethnicity (2013 census)", cats=[
+        dict(k="ethnicity", t="Ethnicity of the settlement (2013 census; the municipality where no settlement matched)" if stations else "Ethnicity (2013 census)", cats=[
             ["bos", "Bosniak", ETHC[0]], ["cro", "Croat", ETHC[1]], ["ser", "Serb", ETHC[2]], ["oth", "Other, undeclared or no answer", ETHC[3]]]),
         dict(k="religion", t="Religion (2013 census)", cats=[
             ["islam", "Islam", "#2E8B3E"], ["cath", "Catholic", "#1F78B4"], ["orth", "Orthodox", "#C0392B"],
@@ -55,7 +66,9 @@ def bosnia():
     panels = [
         dict(k="dens", t="Population density", kind="dens", stops=NC_RAMP),
         dict(k="ethnicity", t="Ethnicity", kind="mix", topic="ethnicity", colors=ETHC,
-             h="Ethnicity (2013 census)", note="Colours mix in proportion to each group&rsquo;s share of the municipality&rsquo;s residents (2013 census)."),
+             h="Ethnicity (2013 census)", note=("Colours mix in proportion to each group&rsquo;s share of the residents of the station&rsquo;s settlement "
+             "(its municipality&rsquo;s where the station name matched no settlement), 2013 census." if stations else
+             "Colours mix in proportion to each group&rsquo;s share of the municipality&rsquo;s residents (2013 census).")),
         dict(k="tert", t="Higher education", kind="ramp", topic="education", cats=["tert"], max=25, stops=RB_RAMP,
              h="Residents 15+ with higher or university education (2013 census)", tip="with higher or university education"),
         dict(k="other", t="From the other entity", kind="ramp", topic="migration", cats=["other"], max=25, stops=RB_RAMP,
@@ -64,10 +77,28 @@ def bosnia():
     note = ("House of Representatives votes from CIK BiH&rsquo;s polling-station results, summed to the 142 municipalities; ethnicity, religion, "
             "mother tongue and education from the 2013 census final results and migration from its Book 8 (Agency for Statistics of BiH), "
             "by municipality, weighted by 2013 residents, summed over")
+    if stations:
+        note = ("House of Representatives votes from CIK BiH&rsquo;s polling-station results; ethnicity of the station&rsquo;s settlement (2013 census, "
+                "settlement matched by station name; the municipality&rsquo;s where none matched, about two in five stations); religion, mother tongue, "
+                "education and migration by municipality (every station carries its municipality&rsquo;s figures). Agency for Statistics of BiH. "
+                "Weighted by estimated residents, summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. "
           "Census figures are the Agency for Statistics&rsquo; (BHAS); Republika Srpska&rsquo;s institute does not accept them and publishes its own ethnicity counts, "
           "with fewer residents and, in some municipalities, a lower Bosniak share.")
 
 
+def variant_page():
+    """assets/countries/bosnia_stations.json: the page record of the polling-station fit (K = 11), reached by the "Stations" button
+    on Bosnia's municipal page (assets/country.js VARIANTS); as bosnia.json but for its key, K, units and rule."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "bosnia.json"), encoding="utf-8"))
+    c = dict(key="bosnia_stations", title=c["title"], k=11, kShade=c.get("kShade", 4), model=c["model"],
+             data="4,857 polling stations (2026; 2010–2022 stations linked by code), House of Representatives elections 2010–2026, votes by party family",
+             why="K = 11, the largest K up to which every bloc holds at least 3% of stations (K = 2–20, 10 starts each)",
+             unit="polling stations", panels=True)
+    json.dump(c, open(os.path.join(REPO, "assets", "countries", "bosnia_stations.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
     bosnia()
+    bosnia("bosnia_stations")
+    variant_page()
