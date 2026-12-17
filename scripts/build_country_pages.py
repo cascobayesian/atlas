@@ -38,7 +38,7 @@ CONFIG = {
     "hong_kong": dict(panels=True, bundle=True, unit="District Council constituency areas"),
     "jamaica": dict(panels=True, bundle=True, unit="polling divisions"),
     "austria":  dict(panels=True, bundle=True, unit="municipalities"),
-    "bosnia":   dict(panels=True, bundle=True, unit="municipalities"),
+    "bosnia":   dict(panels=True, bundle=True, unit="polling stations"),
     "bulgaria": dict(blocs="Bulgaria/model/vote_fits/blocs_K10.csv", profiles="Bulgaria/model/vote_fits/bloc_profiles_K10.csv",
                      unit="municipalities", heat="Bulgaria/maps/heatmap_parliament_2013-2026.png"),
     "brazil":   dict(panels=True, bundle=True, unit="polling places"),

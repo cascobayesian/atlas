@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bosnia and Herzegovina's census overlay for the country page (assets/countries/bosnia_us.json), in the design of the US
 state panels; see build_country_us.py (canada(), germany()) for the format.  Reads data/bosnia/{data,demog,profile}.json
-(written by Bosnia/hor_panel/model/atlas_export_atlas_panel.R) and Bosnia/hor_panel/output/census/census2013_municipal.csv
+(written by Bosnia/hor_panel/model/atlas_export_stations.R) and Bosnia/hor_panel/output/census/census2013_station.csv
 (2013 census by municipality: BHAS final results, and BHAS Book 8 for migration; built by scripts/09_census_2013.py and
 model/census_covariates.R).  The 2013 census used the same 142 municipalities as the units, so the match is one-to-one.
 
@@ -11,11 +11,11 @@ import json, os
 from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
 
 
-def bosnia(key="bosnia"):
-    """key "bosnia": the 142 municipalities; "bosnia_stations": the 4,857 polling stations (data/bosnia_stations, written by
+def bosnia(key="bosnia", stations=True):
+    """stations=True (the atlas entry since 2026-12-17): the 4,857 polling stations of data/bosnia (written by
     Bosnia/hor_panel/model/atlas_export_stations.R), each carrying its municipality's census figures, except ethnicity,
-    which is its settlement's where the station name matched a settlement (census2013_station.csv)."""
-    stations = key == "bosnia_stations"
+    which is its settlement's where the station name matched a settlement (census2013_station.csv).
+    stations=False: the 142 municipalities of the retired municipal page (atlas_export_atlas_panel.R)."""
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     G = json.load(open(os.path.join(REPO, "data", key, "demog.json"), encoding="utf-8"))
     ids = D["units"]["id"]
@@ -87,18 +87,5 @@ def bosnia(key="bosnia"):
           "with fewer residents and, in some municipalities, a lower Bosniak share.")
 
 
-def variant_page():
-    """assets/countries/bosnia_stations.json: the page record of the polling-station fit (K = 11), reached by the "Stations" button
-    on Bosnia's municipal page (assets/country.js VARIANTS); as bosnia.json but for its key, K, units and rule."""
-    c = json.load(open(os.path.join(REPO, "assets", "countries", "bosnia.json"), encoding="utf-8"))
-    c = dict(key="bosnia_stations", title=c["title"], k=11, kShade=c.get("kShade", 4), model=c["model"],
-             data="4,857 polling stations (2026; 2010–2022 stations linked by code), House of Representatives elections 2010–2026, votes by party family",
-             why="K = 11, the largest K up to which every bloc holds at least 3% of stations (K = 2–20, 10 starts each)",
-             unit="polling stations", panels=True)
-    json.dump(c, open(os.path.join(REPO, "assets", "countries", "bosnia_stations.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-
-
 if __name__ == "__main__":
     bosnia()
-    bosnia("bosnia_stations")
-    variant_page()

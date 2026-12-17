@@ -20,9 +20,7 @@
   const loadJS = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = () => no(new Error(src)); document.body.appendChild(t); });
   // pages with a second fit: a button beside Hi-contrast switches between them (pressed on the alternative)
   const VARIANTS = { croatia: { to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" },
-    croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" },
-    bosnia: { to: "bosnia_stations", label: "Stations", on: false, tip: "Show the polling-station blocs: K = 11 over 4,857 stations (the 3% rule), drawn as Voronoi cells around approximate station locations" },
-    bosnia_stations: { to: "bosnia", label: "Stations", on: true, tip: "Back to the municipal blocs: K = 8 over 142 municipalities" } };
+    croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" } };
   const LANGS = { japan: { code: "ja", label: "日本語", file: "assets/i18n_ja.js" } };   // pages with a translation
   // a note under the title, shown from the start while the data load (pages with very many units)
   const NOTICES = { brazil: "Brazil is divided into about 94,000 polling places, so the maps, the PCA and the other panels may take a while to load and can be slow to respond, especially on phones and older computers." };
@@ -38,7 +36,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=56";
+    const V = "?v=57";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
