@@ -1,0 +1,1 @@
+{"key":"israel_all","title":"Israel","k":11,"kShade":4,"model":"Dirichlet-multinomial mixture","data":"3,072 statistical areas (2011), ten Knesset elections 2006–2026 (2026 uncertified)","why":"K = 11 by the 3% rule (best of 10 starts at each K = 2–30)","unit":"statistical areas","panels":true}

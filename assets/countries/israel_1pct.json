@@ -1,0 +1,1 @@
+{"key":"israel_1pct","title":"Israel","k":19,"kShade":4,"model":"Dirichlet-multinomial mixture","data":"2,873 statistical areas (2011), five Knesset elections April 2019–2022","why":"K = 19, the 1% rule taken strictly (every K up to 19 has all blocs at 1% of areas or more; best of 10 starts)","unit":"statistical areas","panels":true}

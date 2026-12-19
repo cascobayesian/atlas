@@ -20,7 +20,16 @@
   const loadJS = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = () => no(new Error(src)); document.body.appendChild(t); });
   // pages with a second fit: a button beside Hi-contrast switches between them (pressed on the alternative)
   const VARIANTS = { croatia: { to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" },
-    croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" } };
+    croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" },
+    // Israel: two buttons, the 1% rule and the 2006–2026 elections, each pressed on the pages it shows
+    israel: [{ to: "israel_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19 on the 2019–2022 elections" },
+             { to: "israel_all", label: "2006–26", on: false, tip: "Show the blocs of all ten elections, 2006–2026 (K = 11, 3% rule)" }],
+    israel_1pct: [{ to: "israel", label: "1%", on: true, tip: "Back to the 3% blocs: K = 14 on the 2019–2022 elections" },
+                  { to: "israel_all_1pct", label: "2006–26", on: false, tip: "Show the 1% blocs of all ten elections, 2006–2026 (K = 15)" }],
+    israel_all: [{ to: "israel_all_1pct", label: "1%", on: false, tip: "Show the 1% blocs of all ten elections (K = 15)" },
+                 { to: "israel", label: "2006–26", on: true, tip: "Back to the 2019–2022 elections (K = 14, 3% rule)" }],
+    israel_all_1pct: [{ to: "israel_all", label: "1%", on: true, tip: "Back to the 3% blocs of all ten elections (K = 11)" },
+                      { to: "israel_1pct", label: "2006–26", on: true, tip: "Back to the 2019–2022 elections (K = 19, 1% rule)" }] };
   const LANGS = { japan: { code: "ja", label: "日本語", file: "assets/i18n_ja.js" } };   // pages with a translation
   // a note under the title, shown from the start while the data load (pages with very many units)
   const NOTICES = { brazil: "Brazil is divided into about 94,000 polling places, so the maps, the PCA and the other panels may take a while to load and can be slow to respond, especially on phones and older computers." };
@@ -36,7 +45,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=57";
+    const V = "?v=58";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
@@ -45,8 +54,10 @@
         `<p class="ap-notice" role="note" style="margin:.4rem 0 .9rem;padding:.55rem .8rem;border-left:3px solid #c98a00;background:#fff7e0;color:#4a3b00;font-size:.92rem">${esc(NOTICES[C.key])}</p>`); })
       .then(() => loadJS("assets/high_contrast.js" + V))
       .then(() => { const A = VARIANTS[C.key]; if (!A) return;      // a second fit of the same data (Croatia: the 1% rule's K = 24 beside the 3% rule's K = 12)
-        const u = new URL(location.href); u.searchParams.set("c", A.to);
-        document.getElementById("ap-hc").insertAdjacentHTML("afterend", `<a class="ap-hc ap-variant" href="${u.search}" role="button" aria-pressed="${A.on}" title="${esc(A.tip)}">${esc(A.label)}</a>`); })
+        let at = document.getElementById("ap-hc");                    // one button, or several in order (Israel: 1% rule; 2006–2026 elections)
+        for (const a of [].concat(A)) { const u = new URL(location.href); u.searchParams.set("c", a.to);
+          at.insertAdjacentHTML("afterend", `<a class="ap-hc ap-variant" href="${u.search}" role="button" aria-pressed="${a.on}" title="${esc(a.tip)}">${esc(a.label)}</a>`);
+          at = at.nextElementSibling; } })
       .then(() => { const L = LANGS[C.key]; if (!L) return;           // a second language: a button to switch, and the translation
         const on = new URLSearchParams(location.search).get("lang") === L.code, u = new URL(location.href);
         if (on) u.searchParams.delete("lang"); else u.searchParams.set("lang", L.code);

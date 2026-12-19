@@ -111,7 +111,7 @@
       const vote = (PF.topics || []).find(T => T.k === OV.vote);
       // every election, for the heatmap's unit readout: profile.json "ballots" when a page lists them one by one (Switzerland's
       // referendums, several a year), otherwise its v<year> topics
-      PF.votes = PF.ballots || (PF.topics || []).filter(T => /^v\d{4}(p\d)?$/.test(T.k));
+      PF.votes = PF.ballots || (PF.topics || []).filter(T => /^v\d{4}(p\d|[ab])?$/.test(T.k));   // v2019a / v2019b: two elections in a year (Israel)
       PF.topics = OV.topics.concat(vote ? [vote] : []);
       G.shares = Object.assign(G.shares || {}, OV.shares);
       Object.assign(PF.place, OV.place); Object.entries(OV.blocs).forEach(([b, x]) => Object.assign(PF.blocs[b], x));
@@ -580,7 +580,7 @@
       const htip = document.createElement("div"); htip.className = "atlas-heat-tip"; htip.hidden = true;
       wrap.append(baseC, over, htip);
       // country pages: the units named up the side, and above the columns each election's year and its parties in their colours
-      const YR = HJ.q.map(q => (String(q.l).match(/^(\d{4}(?: R\d)?),\s*/) || [])[1] || null), PTY = HJ.q.map(q => String(q.l).replace(/^\d{4}(?: R\d)?,\s*/, ""));   // "2024 R1, ...": a presidential round
+      const YR = HJ.q.map(q => (String(q.l).match(/^(\d{4}(?: R\d| [A-Z][a-z]{2})?),\s*/) || [])[1] || null), PTY = HJ.q.map(q => String(q.l).replace(/^\d{4}(?: R\d| [A-Z][a-z]{2})?,\s*/, ""));   // "2024 R1, ...": a presidential round; "2019 Apr, ...": two elections in a year (Israel)
       const AXES = !!(OV && YR.every(y => y));
       let head = null, sizeBox = host, groups = [];
       if (AXES) {
