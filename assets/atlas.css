@@ -194,3 +194,9 @@
 #ap-src .ap-method-body h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #555; margin: 1rem 0 .3rem; }
 #ap-src .ap-method-body h3:first-child { margin-top: 0; }
 #ap-src .ap-method-body code { font-size: .85em; background: #f1f3f5; padding: 0 .25em; border-radius: 3px; }
+/* PCA | NMDS | t-SNE switch (pages whose data.json lists data.embed, coordinates in units.<k>_x/_y/_z) */
+.ap-emb { display: inline-flex; border: 1px solid #bbb; border-radius: 3px; overflow: hidden; }
+.ap-emb button { font: inherit; letter-spacing: inherit; text-transform: inherit; padding: .15rem .45rem; border: 0; background: #fff; color: #555; cursor: pointer; }
+.ap-emb button + button { border-left: 1px solid #bbb; }
+.ap-emb button[aria-pressed="true"] { background: #222; color: #fff; }
+.ap-emb button:focus-visible { outline: 2px solid #222; outline-offset: -2px; }

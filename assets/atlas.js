@@ -166,10 +166,16 @@
         }
         if (p.kind === "val") {                     // a measure that is not a share (OV.vals[p.k], e.g. income): p.lo to p.hi, log scale if p.log
           const v = OV.vals[p.k], L = p.log ? Math.log : (x => x);
-          const pos = x => Math.max(0, Math.min(1, (L(Math.max(x, p.lo)) - L(p.lo)) / (L(p.hi) - L(p.lo))));
+          let pos = x => Math.max(0, Math.min(1, (L(Math.max(x, p.lo)) - L(p.lo)) / (L(p.hi) - L(p.lo))));
+          if (p.rank) {                             // p.rank: coloured by rank within the country (as "dens"), so the middle of the range gets most of the ramp
+            const s = v.filter(x => x != null).sort((a, b) => a - b), n = s.length;
+            const bnd = (x, le) => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (le ? s[m] <= x : s[m] < x) lo = m + 1; else hi = m; } return lo; };
+            pos = x => Math.max(0, Math.min(1, ((bnd(x, false) + bnd(x, true)) / 2 - 0.5) / Math.max(n - 1, 1)));   // ties share their middle rank
+            p = { ...p, ticks: p.ticks.filter(x => pos(x) > 0.02 && pos(x) < 0.98).reduce((a, x) => (!a.length || pos(x) - pos(a[a.length - 1]) >= 0.12 ? a.concat(x) : a), []) };
+          }
           G.col[p.k] = v.map(x => x == null ? "#bdbdbd" : at(p.stops, pos(x))); G.val[p.k] = v; G.tipfmt[p.k] = p.tip;
           return { k: p.k, t: p.t, key: `<h4>${p.h}</h4><div class="ap-ramp" style="background:${grad(p.stops)}"></div>` +
-            `<div class="ap-ticks">${p.ticks.map((x, j) => `<span style="left:${(100 * pos(x)).toFixed(1)}%">${(p.prefix || "") + x.toLocaleString("en-US") + (p.suffix || "")}${j === p.ticks.length - 1 && x >= p.hi ? "+" : ""}</span>`).join("")}</div>` };
+            `<div class="ap-ticks">${p.ticks.map((x, j) => `<span style="left:${(100 * pos(x)).toFixed(1)}%">${(p.prefix || "") + x.toLocaleString("en-US") + (p.suffix || "")}${!p.rank && j === p.ticks.length - 1 && x >= p.hi ? "+" : ""}</span>`).join("")}</div>` };
         }
         // ramp: the sum of some of the topic's shares, on one scale from 0 to p.max
         const v = U.id.map((_, i) => sh[p.cats[0]][i] == null ? null : p.cats.reduce((s, c) => s + (sh[c][i] || 0), 0));
@@ -270,15 +276,25 @@
 
     // ---- PCA views: one camera, many canvases (the main plot and the three demographic ones) ----
     const idx = [...Array(N).keys()].filter(i => U.x[i] != null), n = idx.length;
-    const raw = [U.x, U.y, U.z];
-    const SC = raw.map(a => { let lo = Infinity, hi = -Infinity; for (const i of idx) { lo = Math.min(lo, a[i]); hi = Math.max(hi, a[i]); } return { c: (lo + hi) / 2, h: (hi - lo) / 2 || 1 }; });
-    const P = new Float32Array(3 * N); for (const i of idx) for (let k = 0; k < 3; k++) P[3 * i + k] = (raw[k][i] - SC[k].c) / SC[k].h;
+    // the 3-D embedding: the PCA (U.x, U.y, U.z) or, where data.json lists them in D.embed ([{k, label, cap, tip, ax}]), other
+    // 3-D embeddings of the same distances (U[k + "_x"], U[k + "_y"], U[k + "_z"], e.g. NMDS, t-SNE); every view reads P, so
+    // switching refills P (and the bloc centroids) and redraws
+    const EMBS = [{ k: "pca", label: "PCA", ax: "PC", tip: "Principal coordinates of the distances between units" }]
+      .concat((D.embed || []).filter(e => Array.isArray(U[e.k + "_x"]) && U[e.k + "_x"].length === N));
+    const EMB = { k: "pca", has: EMBS.length > 1 };
+    const embOf = k => EMBS.find(e => e.k === k);
+    const AX = () => embOf(EMB.k).ax || embOf(EMB.k).label;
+    const P = new Float32Array(3 * N);
+    const fillP = raw => { const SC = raw.map(a => { let lo = Infinity, hi = -Infinity; for (const i of idx) { lo = Math.min(lo, a[i]); hi = Math.max(hi, a[i]); } return { c: (lo + hi) / 2, h: (hi - lo) / 2 || 1 }; });
+      for (const i of idx) for (let k = 0; k < 3; k++) P[3 * i + k] = (raw[k][i] - SC[k].c) / SC[k].h; };
+    fillP([U.x, U.y, U.z]);
     const R = Math.sqrt(3), DCAM = 6 * R, L = 0.92 * R;
     const pops = idx.map(i => U.pop[i] || 1).sort((a, b) => a - b), med = pops[n >> 1] || 1;
     const size = new Float32Array(N); for (const i of idx) size[i] = Math.min(2.4, Math.max(0.85 * Math.sqrt((U.pop[i] || med) / med) * Math.min(1, Math.sqrt(1500 / n)), 0.15));   // capped: a city among small towns
-    const cent = D.blocs.map(b => { const s = [0, 0, 0]; let m = 0;
+    const centOf = b => { const s = [0, 0, 0]; let m = 0;
       for (const i of idx) if (U.b[i] === b.b) { s[0] += P[3 * i]; s[1] += P[3 * i + 1]; s[2] += P[3 * i + 2]; m++; }
-      return { b, p: s.map(v => v / Math.max(m, 1)) }; });
+      return s.map(v => v / Math.max(m, 1)); };
+    const cent = D.blocs.map(b => ({ b, p: centOf(b) }));
     const cam = { theta: 30, phi: 20, auto: true, t: 0 }, CAM0 = cam;
     const views = [];
     // a camera per PCA group: the PCAs share `cam` unless one is given its own (country mode's demographic panels, each
@@ -329,10 +345,10 @@
         ctx.font = `700 ${Math.max(9, Math.round(13 * k))}px system-ui, sans-serif`; ctx.fillStyle = "#222"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         const lab = (pts, txt) => { let best = null; for (const [a, o] of pts) { proj(...a, tmp); if (!best || tmp[2] < best[2]) best = [tmp[2], o]; }
           proj(...best[1], tmp2); ctx.fillText(txt, tmp2[0], tmp2[1]); };
-        lab([[[0, -1, -1], [0, -1.25, -1.1]], [[0, 1, -1], [0, 1.25, -1.1]]], "PC1");
-        lab([[[-1, 0, -1], [-1.25, 0, -1.1]], [[1, 0, -1], [1.25, 0, -1.1]]], "PC2");
+        lab([[[0, -1, -1], [0, -1.25, -1.1]], [[0, 1, -1], [0, 1.25, -1.1]]], AX() + "1");
+        lab([[[-1, 0, -1], [-1.25, 0, -1.1]], [[1, 0, -1], [1.25, 0, -1.1]]], AX() + "2");
         { let best = null; for (const [a, b] of C) { proj(a, b, 0, tmp); if (!best || tmp[0] < best[0]) best = [tmp[0], a, b]; }
-          proj(best[1] * 1.18, best[2] * 1.18, 0, tmp); ctx.fillText("PC3", tmp[0], tmp[1]); }
+          proj(best[1] * 1.18, best[2] * 1.18, 0, tmp); ctx.fillText(AX() + "3", tmp[0], tmp[1]); }
         for (const i of idx) { proj(P[3 * i], P[3 * i + 1], P[3 * i + 2], tmp); v.sx[i] = tmp[0]; v.sy[i] = tmp[1]; v.sd[i] = tmp[2]; }
         const scope = box.closest("dialog") ? "dlg" : sub ? "sub" : "main", order = idx.slice().sort((a, b) => v.sd[b] - v.sd[a]), fb = focusOf(scope);
         const dot = (i, grow, alpha, stroke) => {
@@ -419,8 +435,20 @@
       if (toDemog) openTab("demog"); else if (u != null) update();
     };
     makePCA(document.getElementById("ap-pca"), i => B[U.b[i]].color, null, pcaClick(true));
-    const pcLine = () => D.pct.map((v, j) => `<span><b>PC${j + 1}</b> ${v.toFixed(1)}%</span>`).join("");
+    const pcLine = () => EMB.k !== "pca" ? (embOf(EMB.k).cap || "")
+      : D.pct.map((v, j) => `<span><b>PC${j + 1}</b> ${v.toFixed(1)}%</span>`).join("");
     document.getElementById("ap-pca-cap").innerHTML = pcLine();
+    if (EMB.has) {                                 // PCA | NMDS | ... switch in place of the PCA title
+      const t = document.querySelector('.ap-enlarge[data-target="pca"]').parentNode, lbl = t.firstChild;
+      const sw = document.createElement("span"); sw.className = "ap-emb"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Choose the 3-D view of the distances");
+      sw.innerHTML = EMBS.map(e => `<button type="button" data-emb="${e.k}" aria-pressed="${e.k === EMB.k}" title="${esc(e.tip || e.label)}">${esc(e.label)}</button>`).join("");
+      if (lbl && lbl.nodeType === 3) lbl.replaceWith(sw); else t.prepend(sw);
+      sw.addEventListener("click", e => { const b = e.target.closest("button[data-emb]"); if (!b || b.dataset.emb === EMB.k) return;
+        EMB.k = b.dataset.emb; fillP(EMB.k === "pca" ? [U.x, U.y, U.z] : ["_x", "_y", "_z"].map(a => U[EMB.k + a]));
+        cent.forEach(c => { c.p = centOf(c.b); });
+        sw.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.emb === EMB.k)));
+        document.getElementById("ap-pca-cap").innerHTML = pcLine(); views.forEach(w => w.dirty = true); });
+    }
     if (COUNTRY) { document.getElementById("ap-pca-cap").insertAdjacentHTML("afterend", `<button type="button" class="ap-demog-link">Click to view demographics</button>`);
       document.querySelector(".ap-demog-link").addEventListener("click", () => openTab(S.tab === "demog" ? null : "demog")); }
     requestAnimationFrame(frame);

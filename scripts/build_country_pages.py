@@ -52,6 +52,7 @@ CONFIG = {
     "japan":    dict(panels=True, bundle=True, unit="municipalities"),
     "netherlands": dict(panels=True, bundle=True, unit="municipalities"),
     "poland":   dict(panels=True, bundle=True, unit="polling districts"),
+    "portugal": dict(panels=True, bundle=True, unit="parishes"),
     "romania":  dict(panels=True, bundle=True, unit="communes and towns"),
     "serbia":   dict(panels=True, bundle=True, unit="polling stations"),
     "slovakia": dict(blocs="Slovakia/model/fits/nrsr/blocs_K10.csv", profiles="Slovakia/model/fits/nrsr/bloc_profiles_K10.csv", unit="units"),
