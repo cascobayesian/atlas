@@ -84,33 +84,27 @@ def croatia(key="croatia"):
         if dia[i] is not None: o["dialect"] = dia[i]
         return o
 
-    panels = [   # dialect first; then rows of three: ethnicity, religion, density; tertiary education, age 65+, born abroad
+    panels = [   # three rows of three (the user's order, 2026-12-24); age 65+, secondary education, accommodation and food and mother tongue dropped
+        # first row: population density, development index, higher education
+        dict(k="dens", t="Population density", kind="dens", stops=NC_RAMP),
+        dict(k="dev", t="Development index", kind="val", lo=80, hi=115, stops=RB_RAMP, ticks=[80, 90, 100, 110],
+             h="Development index 2024 (national average of towns and municipalities = 100)", tip="<b>{v}</b> on the 2024 development index (average = 100)"),
+        dict(k="edu", t="Higher education", kind="ramp", topic="education", cats=["tertiary"], max=40, stops=RB_RAMP,
+             h="Higher education, residents 15+", tip="of residents 15+ with higher education"),
+        # second row: dialect, ethnic minorities, not religious
         dict(k="dialect", t="Dialect", kind="mix", topic="dialect", largest=True,
              h="Largest dialect area"),
         dict(k="ethnicity", t="Ethnic minorities", kind="ramp", topic="ethnicity", cats=["serb", "other", "nd"], max=30, stops=RB_RAMP,
              h="Not declaring Croat ethnicity, 2021 census", tip="not declaring Croat ethnicity"),
         dict(k="religion", t="Not religious", kind="ramp", topic="religion", cats=["none"], max=20, stops=RB_RAMP,
              h="Not religious or agnostic, 2021 census", tip="not religious or agnostic"),
-        dict(k="dens", t="Population density", kind="dens", stops=NC_RAMP),
-        dict(k="edu", t="Higher education", kind="ramp", topic="education", cats=["tertiary"], max=40, stops=RB_RAMP,
-             h="Higher education, residents 15+", tip="of residents 15+ with higher education"),
-        dict(k="age", t="Aged 65 and over", kind="ramp", topic="age", cats=["over65"], max=40, stops=RB_RAMP,
-             h="Aged 65 and over, 2021", tip="aged 65 and over"),
-        dict(k="born", t="Born abroad", kind="ramp", topic="born", cats=["abroad"], max=30, stops=RB_RAMP,
-             h="Born abroad, 2021 census", tip="born abroad (2021)"),
-        # third and fourth rows: measures that are not topics of the profiles (kind "val", values per station from its municipality)
-        dict(k="sec", t="Secondary education", kind="val", lo=40, hi=70, stops=RB_RAMP, suffix="%", ticks=[40, 50, 60, 70],
-             h="Secondary education, residents 15+", tip="<b>{v}%</b> of residents 15+ with secondary education"),
+        # third row: employment rate, born abroad, fertility
         dict(k="empl", t="Employment rate", kind="val", lo=45, hi=80, stops=RB_RAMP, suffix="%", ticks=[50, 60, 70, 80],
              h="Employed, residents 20&ndash;64, 2021 census", tip="<b>{v}%</b> of residents 20&ndash;64 employed"),
-        dict(k="tourism", t="Accommodation and food", kind="val", lo=0, hi=30, stops=RB_RAMP, suffix="%", ticks=[0, 10, 20, 30],
-             h="Employed in accommodation and food service (NKD section I)", tip="<b>{v}%</b> of employed residents in accommodation and food service"),
-        dict(k="lang", t="Mother tongue", kind="val", lo=0, hi=30, stops=RB_RAMP, suffix="%", ticks=[0, 10, 20, 30],
-             h="Mother tongue other than Croatian, 2021 census", tip="<b>{v}%</b> with a mother tongue other than Croatian"),
+        dict(k="born", t="Born abroad", kind="ramp", topic="born", cats=["abroad"], max=30, stops=RB_RAMP,
+             h="Born abroad, 2021 census", tip="born abroad (2021)"),
         dict(k="fert", t="Fertility", kind="val", lo=1.6, hi=2.8, stops=RB_RAMP, ticks=[1.6, 2.0, 2.4, 2.8],
              h="Live-born children per woman aged 45+, 2021 census", tip="<b>{v}</b> live-born children per woman aged 45+"),
-        dict(k="dev", t="Development index", kind="val", lo=80, hi=115, stops=RB_RAMP, ticks=[80, 90, 100, 110],
-             h="Development index 2024 (national average of towns and municipalities = 100)", tip="<b>{v}</b> on the 2024 development index (average = 100)"),
     ]
     def per_station(f, nd=1):
         out = []
@@ -119,9 +113,7 @@ def croatia(key="croatia"):
             out.append(None if x is None else round(x, nd))
         return out
     col = lambda c: (lambda r: num(r.get(c)))
-    vals = dict(sec=per_station(col("edu_secondary_pct")), empl=per_station(col("employment_rate_20_64")),
-                tourism=per_station(col("ind_i_accommodation_food_pct")),
-                lang=per_station(lambda r: None if num(r.get("lang_croatian_pct")) is None else max(0.0, 100 - num(r["lang_croatian_pct"]))),
+    vals = dict(empl=per_station(col("employment_rate_20_64")),
                 fert=per_station(col("children_per_woman_45plus"), 2), dev=per_station(col("dev_index_2024")))
     note = ("Sabor votes (the blocs) and presidential votes (shown for comparison) from the State Electoral Commission (DIP) open data, by 2024 polling station; ethnicity, religion, "
             "education, age, birthplace, employment, industry, mother tongue and fertility from the 2021 census, dialect areas read off a map of Croatian dialects (Croatia/dialect_map.jpeg, georeferenced; Croatia/code/dialect_units.R: the share of each unit of local self-government in each dialect area, a polling station taking its unit&rsquo;s) and the development index from the "
