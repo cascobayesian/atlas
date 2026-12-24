@@ -25,6 +25,31 @@ REL = [["catholic", "Catholic", "#CFCAC0"], ["orthodox", "Orthodox", "#8E3BB8"],
        ["none", "Not religious, agnostic", "#3D7FD0"], ["other", "Other or not declared", "#9A9A9A"]]
 
 
+DIALECTS = [   # the dialect map's classes and colours (Croatia/code/dialect_units.R)
+    ["d1", "Kajkavian: zagorsko-međimurski i goranski", "#9FD156"], ["d2", "Kajkavian: križevačko-podravski i turopoljsko-posavski", "#75B374"],
+    ["d3", "Kajkavian: prigorski i donjosutlanski", "#F3F13F"], ["d4", "Chakavian: sjevernočakavski i buzetski", "#70A5D7"],
+    ["d5", "Chakavian: srednjočakavski", "#1B6AD3"], ["d6", "Chakavian: jugozapadni istarski, južnočakavski i lastovski", "#7867A9"],
+    ["d7", "Shtokavian: novoštokavski ikavski", "#FF3D00"], ["d8", "Shtokavian: novoštokavski ijekavski (s perojskim)", "#FEBD3B"],
+    ["d9", "Shtokavian: novoštokavski ekavski", "#B71C1C"], ["d10", "Shtokavian: slavonski", "#F7A8D0"]]
+
+
+def dialect_shares(ids):
+    """{d1..d10: percent} per unit from Croatia/data/dialect_jms_units.csv (shares of the unit's area by dialect; a unit too
+    small to read takes its nearest class whole); station keys go through Croatia/model/jms_fits/station_to_unit.csv."""
+    rows = {r["unit_id"]: r for r in read_csv(os.path.join(C, "Croatia/data/dialect_jms_units.csv"))}
+    def one(r):
+        sh = {f"d{j}": num(r.get(f"s{j}")) or 0.0 for j in range(1, 11)}
+        if sum(sh.values()) <= 0:
+            k = r.get("dialect_k")
+            if not k or k == "NA": return None
+            sh = {f"d{j}": 100.0 if str(j) == str(int(float(k))) else 0.0 for j in range(1, 11)}
+        t = sum(sh.values()); return {c: 100 * v / t for c, v in sh.items()}
+    unit = {u: one(r) for u, r in rows.items()}
+    if ids and ids[0] in unit: return [unit.get(i) for i in ids]
+    st = {r["place_id"]: r["unit_id"] for r in read_csv(os.path.join(C, "Croatia/model/jms_fits/station_to_unit.csv"))}
+    return [unit.get(st.get(i)) for i in ids]
+
+
 def croatia(key="croatia"):
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     ids = D["units"]["id"]
@@ -38,7 +63,9 @@ def croatia(key="croatia"):
             [("primary", "Primary or less"), ("secondary", "Secondary"), ("tertiary", "Higher education")], ramp(3))]),
         dict(k="age", t="Age, 2021 census", cats=[["under65", "Under 65", "#CFCAC0"], ["over65", "65 and over", "#1D4F91"]]),
         dict(k="born", t="Birthplace, 2021 census", cats=[["hr", "Born in Croatia", "#CFCAC0"], ["abroad", "Born abroad", "#1D4F91"]]),
+        dict(k="dialect", t="Dialect area", cats=DIALECTS),
     ]
+    dia = dialect_shares(ids)
 
     def comp(i):
         r = cv.get(mun[i])
@@ -54,9 +81,12 @@ def croatia(key="croatia"):
                  education=dict(primary=max(0.0, 100 - sec - ter), secondary=sec, tertiary=ter),
                  age=dict(under65=100 - g("age_65_plus_pct"), over65=g("age_65_plus_pct")),
                  born=dict(hr=100 - g("born_abroad_pct"), abroad=g("born_abroad_pct")))
+        if dia[i] is not None: o["dialect"] = dia[i]
         return o
 
-    panels = [   # two rows of three: ethnicity, religion, density; tertiary education, age 65+, born abroad
+    panels = [   # dialect first; then rows of three: ethnicity, religion, density; tertiary education, age 65+, born abroad
+        dict(k="dialect", t="Dialect", kind="mix", topic="dialect", largest=True,
+             h="Largest dialect area"),
         dict(k="ethnicity", t="Ethnic minorities", kind="ramp", topic="ethnicity", cats=["serb", "other", "nd"], max=30, stops=RB_RAMP,
              h="Not declaring Croat ethnicity, 2021 census", tip="not declaring Croat ethnicity"),
         dict(k="religion", t="Not religious", kind="ramp", topic="religion", cats=["none"], max=20, stops=RB_RAMP,
@@ -94,7 +124,7 @@ def croatia(key="croatia"):
                 lang=per_station(lambda r: None if num(r.get("lang_croatian_pct")) is None else max(0.0, 100 - num(r["lang_croatian_pct"]))),
                 fert=per_station(col("children_per_woman_45plus"), 2), dev=per_station(col("dev_index_2024")))
     note = ("Sabor votes (the blocs) and presidential votes (shown for comparison) from the State Electoral Commission (DIP) open data, by 2024 polling station; ethnicity, religion, "
-            "education, age, birthplace, employment, industry, mother tongue and fertility from the 2021 census and the development index from the "
+            "education, age, birthplace, employment, industry, mother tongue and fertility from the 2021 census, dialect areas read off a map of Croatian dialects (Croatia/dialect_map.jpeg, georeferenced; Croatia/code/dialect_units.R: the share of each unit of local self-government in each dialect area, a polling station taking its unit&rsquo;s) and the development index from the "
             "Ministry of Regional Development&rsquo;s 2024 classification (by town and municipality: every station carries its "
             "municipality&rsquo;s figures, so composition does not vary within a municipality), summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too.",
