@@ -7,6 +7,9 @@ from Statistik Austria open data, put on the 2026 map by model/census_gem2026.R 
   population and age groups on 1 January 2026 (OGD_bevstandjbab2002_BevStand_2026);
   foreign citizens, unemployment rate (15+) and highest completed education (15+) from the Abgestimmte Erwerbsstatistik,
   reference date 31 October 2024 (OGDEXT_AEST_GEMTAB_1).
+Religion and everyday language (Volkszählung 2001, the last census to ask them) and employed residents by ÖNACE section
+(Registerzählung 2021) from Statistik Austria's "Ein Blick auf die Gemeinde" sheets, 2001 Gemeinden moved onto the 2026 map
+by model/blick_gem2026.R (data/national/blick_gem2026.csv).
 
     python3 scripts/build_country_us_austria.py [key ...]   (default: austria and every variant whose data/<key>/ exists)
 
@@ -25,6 +28,8 @@ def austria(key):
     ids = D["units"]["id"]
     rows = {r["gkz"]: r for r in read_csv(os.path.join(P, "data/national/census_gem2026.csv"))}
     R = [rows.get(i) for i in ids]
+    bl = {r["gkz"]: r for r in read_csv(os.path.join(P, "data/national/blick_gem2026.csv"))}
+    B = [bl.get(i) for i in ids]
     pop = [p or 0 for p in D["units"]["pop"]]
     vienna = sum(num(r["pop"]) for i, r in zip(ids, R) if r and i.startswith("9"))   # Vienna's districts are one city
 
@@ -38,6 +43,16 @@ def austria(key):
              ("ter", "University, college or academy")], ramp(3))]),
         dict(k="unemp", t="Labour force, 15+ (2024)", cats=[["emp", "Employed", "#CFCAC0"], ["unemp", "Unemployed", "#B2182B"]]),
         dict(k="size", t="Size of municipality", cats=[[c, l, col] for (_, c, l), col in zip(SIZES, ramp(5))]),
+        dict(k="religion", t="Religion (2001 census)", cats=[["rk", "Roman Catholic", "#7B3294"], ["ev", "Protestant", "#E66101"],
+             ["isl", "Muslim", "#1B9E77"], ["oth", "Orthodox, Jewish, other or unknown", "#BDBDBD"], ["none", "No religion", "#4575B4"]]),
+        dict(k="language", t="Everyday language (2001 census)", cats=[["de", "German", "#CFCAC0"],
+             ["minor", "Slovene, Burgenland Croatian, Hungarian or Czech", "#D95F02"],
+             ["migr", "Serbian, Croatian, Bosnian or Turkish", "#1B9E77"], ["oth", "Other or unknown", "#7570B3"]]),
+        dict(k="industry", t="Industry of employed residents (2021)", cats=[[c, l, col] for (c, l), col in zip(
+            [("agri", "Agriculture and forestry"), ("manuf", "Manufacturing, mining and utilities"), ("constr", "Construction"),
+             ("trade", "Trade and transport"), ("hosp", "Hotels and restaurants"), ("know", "Information, finance, property, professional"),
+             ("public", "Education, health, public and personal services")],
+            ["#A6611A", "#1F78B4", "#B15928", "#F2C200", "#E31A1C", "#33A02C", "#C86B98"])]),
     ]
 
     def comp(i):
@@ -51,6 +66,22 @@ def austria(key):
             o["education"] = composition(r, [("comp", lambda r: 100 - f("edu_sec_pct") - f("edu_ter_pct")),
                                              ("sec", lambda r: f("edu_sec_pct")), ("ter", lambda r: f("edu_ter_pct"))])
         if f("unemp_pct") is not None: o["unemp"] = dict(emp=100 - f("unemp_pct"), unemp=f("unemp_pct"))
+        b = B[i]
+        if b is not None:
+            g = lambda c: num(b[c])
+            o["religion"] = composition(b, [("rk", lambda r: g("rel_rk_2001")), ("ev", lambda r: g("rel_ev_2001")), ("isl", lambda r: g("rel_isl_2001")),
+                                            ("oth", lambda r: g("rel_orth_2001") + g("rel_isr_2001") + g("rel_oth_2001") + g("rel_unk_2001")),
+                                            ("none", lambda r: g("rel_none_2001"))])
+            o["language"] = composition(b, [("de", lambda r: g("lang_de_2001")),
+                                            ("minor", lambda r: g("lang_sl_2001") + g("lang_bgkr_2001") + g("lang_hu_2001") + g("lang_cz_2001")),
+                                            ("migr", lambda r: g("lang_sr_2001") + g("lang_kr_2001") + g("lang_bs_2001") + g("lang_tr_2001")),
+                                            ("oth", lambda r: g("lang_oth_2001"))])
+            o["industry"] = composition(b, [("agri", lambda r: g("agri_2021")),
+                                            ("manuf", lambda r: g("manuf_2021") + g("mining_2021") + g("energy_2021") + g("water_2021")),
+                                            ("constr", lambda r: g("constr_2021")), ("trade", lambda r: g("trade_2021") + g("transport_2021")),
+                                            ("hosp", lambda r: g("hospitality_2021")),
+                                            ("know", lambda r: g("ict_2021") + g("finance_2021") + g("realestate_2021") + g("professional_2021")),
+                                            ("public", lambda r: g("public_2021"))])
         s = vienna if ids[i].startswith("9") else f("pop")
         if s:
             j = next(j for j, (lim, _, _) in enumerate(SIZES) if s < lim)
@@ -64,11 +95,22 @@ def austria(key):
              note="Colours mix compulsory schooling, apprenticeship or secondary, and university or college, each weighed against its national share (residents 15+, 2024)."),
         dict(k="foreign", t="Foreign citizens", kind="ramp", topic="citizen", cats=["foreign"], max=40, stops=RB_RAMP,
              h="Residents without Austrian citizenship (31 October 2024)", tip="of residents foreign citizens"),
+        dict(k="religion", t="Religion (2001)", kind="mix", topic="religion", colors=["#7B3294", "#E66101", "#1B9E77", "#BDBDBD", "#4575B4"], relative=1,
+             h="Religion in 2001, against Austria as a whole",
+             note="Colours mix Catholics, Protestants, Muslims, others and those with no religion, each weighed against its national share (Volkszählung 2001, the last census to ask)."),
+        dict(k="minority", t="Minority languages (2001)", kind="ramp", topic="language", cats=["minor"], max=20, stops=RB_RAMP,
+             h="Everyday language Slovene, Burgenland Croatian, Hungarian or Czech (2001)", tip="speak a minority language every day (2001)"),
+        dict(k="industry", t="Industry", kind="mix", topic="industry", colors=["#A6611A", "#1F78B4", "#B15928", "#F2C200", "#E31A1C", "#33A02C", "#C86B98"],
+             largest=True, skip=["public"], h="Largest industry besides education, health &amp; public services",
+             note="Industry of employed residents (Registerzählung 2021): each point takes the colour of the industry most over-represented there against Austria, blended where two stand out about equally."),
+        dict(k="tourism", t="Hotels and restaurants", kind="ramp", topic="industry", cats=["hosp"], max=25, stops=RB_RAMP,
+             h="Employed residents working in hotels and restaurants (2021)", tip="of employed residents in hotels and restaurants"),
         dict(k="fpo", t="FPÖ vote", kind="keep"),
     ]
     note = ("Nationalrat list votes from the BMI&rsquo;s final results by Gemeinde, moved onto the 1 January 2026 Gemeinden (Vienna as its 23 districts); "
             "age and residents from Statistik Austria&rsquo;s population on 1 January 2026; citizenship, education and unemployment from the "
-            "Abgestimmte Erwerbsstatistik (Statistik Austria, 31 October 2024), summed over")
+            "Abgestimmte Erwerbsstatistik (Statistik Austria, 31 October 2024); religion and everyday language from the 2001 census and industry from the "
+            "2021 register census (Statistik Austria, Ein Blick auf die Gemeinde; 2001 Gemeinden merged onto the 2026 map), summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. "
           "Vienna counts as one city of over 50,000 for municipality size. Gray: no data.")
 
