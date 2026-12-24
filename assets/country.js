@@ -22,13 +22,9 @@
   const VARIANTS = { croatia: { to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" },
     croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" },
     portugal: { to: "portugal_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 29, the largest K up to which every bloc holds at least 1% of parishes" },
-    // Norway: the 2025 municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district, 3% (K = 13) and 1% (K = 19);
-    // the earlier fit on all 1,618 polling districts (K = 7) as a second button
-    norway: [{ to: "norway_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19, the largest K whose smallest bloc holds at least 1% of the 534 areas" },
-             { to: "norway_krets", label: "Polling districts", on: false, tip: "Show the earlier fit on the 1,618 polling districts of 2025 (K = 7, 3% rule); most municipalities published no polling-district results in 2013" }],
-    norway_1pct: [{ to: "norway", label: "1%", on: true, tip: "Back to the 3% blocs: K = 13" },
-                  { to: "norway_krets", label: "Polling districts", on: false, tip: "Show the earlier fit on the 1,618 polling districts of 2025 (K = 7, 3% rule)" }],
-    norway_krets: { to: "norway", label: "Polling districts", on: true, tip: "Back to the municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district (K = 13, 3% rule)" },
+    // Norway: the 2025 municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district, 3% (K = 13) and 1% (K = 19)
+    norway: { to: "norway_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19, the largest K whose smallest bloc holds at least 1% of the 534 areas" },
+    norway_1pct: { to: "norway", label: "1%", on: true, tip: "Back to the 3% blocs: K = 13" },
     // Austria: 3% rule K = 8, 1% rule K = 25
     austria: { to: "austria_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 25, the largest K up to which every bloc holds at least 1% of municipalities" },
     austria_1pct: { to: "austria", label: "1%", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of municipalities" },
