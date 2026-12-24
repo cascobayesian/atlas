@@ -97,20 +97,33 @@ def norway(key):
         dict(k="gini", t="Income inequality", kind="val", lo=0.18, hi=0.34, stops=RB_RAMP, ticks=[0.18, 0.22, 0.26, 0.30, 0.34],
              h="Gini coefficient of household equivalent income (EU scale), 2024 (municipality; in the four cities by bydel)",
              tip="Gini <b>{v}</b> (2024)"),
+        # fourth row: industry of employed residents (SSB 13472, by place of residence, 4th quarter 2025, municipality)
+        dict(k="ind_mc", t="Manufacturing and construction", kind="val", lo=10, hi=40, stops=RB_RAMP, suffix="%", ticks=[10, 20, 30, 40],
+             h="Employed residents 15&ndash;74 in mining, manufacturing, energy and construction (SIC 05&ndash;43), % of employed, 2025 (municipality)",
+             tip="<b>{v}%</b> of employed residents in manufacturing, energy and construction (municipality, 2025)"),
+        dict(k="ind_ps", t="Private services", kind="val", lo=15, hi=50, stops=RB_RAMP, suffix="%", ticks=[15, 25, 35, 45],
+             h="Employed residents 15&ndash;74 in trade, transport, hospitality, information, finance, real estate and business services (SIC 45&ndash;82), % of employed, 2025 (municipality)",
+             tip="<b>{v}%</b> of employed residents in private services (municipality, 2025)"),
+        dict(k="ind_pub", t="Public administration, education, health", kind="val", lo=25, hi=50, stops=RB_RAMP, suffix="%", ticks=[25, 30, 35, 40, 45, 50],
+             h="Employed residents 15&ndash;74 in public administration, education, and health and social work (SIC 84&ndash;88), % of employed, 2025 (municipality)",
+             tip="<b>{v}%</b> of employed residents in public administration, education or health (municipality, 2025)"),
     ]
     fv = lambda c: [None if r is None or num(r.get(c)) is None else round(num(r[c]), 2 if c != "inc_loc" else 0) for r in R]
     fv3 = lambda c: [None if r is None or num(r.get(c)) is None else round(num(r[c]), 3) for r in R]
     vals = dict(euuk=fv("imm_euuk"), na=fv("imm_na"), oce=fv("imm_oce"), inc=fv("inc_loc"),
+                ind_mc=fv("ind_indu"), ind_ps=fv("ind_trade"),
+                ind_pub=[None if r is None or None in (num(r.get("ind_pubadm")), num(r.get("ind_educ")), num(r.get("ind_health"))) else
+                         round(num(r["ind_pubadm"]) + num(r["ind_educ"]) + num(r["ind_health"]), 2) for r in R],
                 unemp=fv("unemp"), renter=fv("renter"), lowinc=fv("lowinc"), gini=fv3("gini"))
     note = ("Storting votes from Valgdirektoratet, carried onto the 2025 municipalities (polling districts in Oslo, Bergen, Stavanger and Trondheim); residents from the SSB 250 m "
             "population grid (2025); Church of Norway membership (12025), immigrant background (09817), education (09429) and median "
             "household income after tax (06944) from SSB StatBank by municipality; immigrant background split by country group "
-            "(Nordic, EU/EFTA and UK; USA and Canada; Australia and New Zealand) from the country counts of 09817; registered unemployment (13563), "
+            "(Nordic, EU/EFTA and UK; USA and Canada; Australia and New Zealand) from the country counts of 09817; registered unemployment (13563), employed residents by industry (13472), "
             "tenure (14891), low income (06947) and the Gini coefficient (09114), by bydel and (income) delområde in Oslo, Bergen, Stavanger and Trondheim, "
             "carried onto polling districts through the grunnkretser (SSB 04362 residents, KLASS grunnkrets-bydel key, Geonorge grunnkrets map), each city polling district taking its municipality&rsquo;s value, summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. "
-          "Density is by area (residents per km&sup2; of populated 250 m grid cells); church, immigrant background (all and by country group), education "
-          "and unemployment are municipal values, the same for every polling district of Oslo, Bergen, Stavanger and Trondheim; "
+          "Density is by area (residents per km&sup2; of populated 250 m grid cells); church, immigrant background (all and by country group), education, "
+          "unemployment and industry are municipal values, the same for every polling district of Oslo, Bergen, Stavanger and Trondheim; "
           "income (by delområde), renters, low income and inequality (by bydel) vary within those cities, averaged over the grunnkretser of each polling district. Gray: no data.", vals=vals)
 
 
