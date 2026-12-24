@@ -155,9 +155,9 @@ const FITTED = [
       ["pca.gif", "Rotating principal coordinates (Jensen-Shannon distance) of the Gemeinden's 2017, 2019 and 2024 vote shares, coloured by the K = 8 blocs."],
       ["vienna_map.png", "Vienna: joint K = 10 bloc map of the 1,504 polling districts (Gemeinderat and Nationalrat elections fitted together). Legend: bloc, polling districts, and the fitted shares of its top two parties in the 2025 Gemeinderat and 2024 Nationalrat elections."],
       ["vienna_pca.gif", "Vienna: rotating principal coordinates (Jensen-Shannon distance) of the polling districts, Gemeinderat elections on the left and Nationalrat elections on the right, both coloured by the joint K = 10 blocs."]] },
-  { name: "Bosnia and Herz.", key: "bosnia", title: "Bosnia and Herzegovina", k: 11, grey: true, k4: "assets/world_k4/bosnia.json", model: "Dirichlet-multinomial mixture",
+  { name: "Bosnia and Herz.", key: "bosnia", title: "Bosnia and Herzegovina", k: 11, k4: "assets/world_k4/bosnia.json", kShade: 5, model: "Dirichlet-multinomial mixture",
     data: "4,857 polling stations (2026; 2010–2022 stations linked by code), House of Representatives elections 2010–2026, votes by party family; no station boundaries exist, so the maps draw each station as a Voronoi cell around its approximate location",
-    why: "K = 11, the largest K up to which every bloc holds at least 3% of stations (K = 2–20, 10 starts each); the globe shades the station K = 4 blocs",
+    why: "K = 11, the largest K up to which every bloc holds at least 3% of stations (K = 2–20, 10 starts each; smallest bloc 191, 3.9%; at K = 12 it falls to 101, 2.1%). The 1% rule gives K = 16 (the 1% option, bosnia_1pct; at K = 17 the smallest bloc falls to 0.95%). Draft bloc names; the globe shades the station K = 5 blocs",
     figs: [
       ["map.png", "Polling-station blocs, K = 11, as Voronoi cells around approximate station locations within each municipality (synthetic areas: BiH publishes no station boundaries). Reds Bosniak/civic, greens Croat, blues Serb; black line the entity boundary."],
       ["pca.png", "Polling stations on their first three Jensen-Shannon principal coordinates, coloured by the K = 11 blocs."]], pca: true },

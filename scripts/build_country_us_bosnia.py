@@ -5,9 +5,13 @@ state panels; see build_country_us.py (canada(), germany()) for the format.  Rea
 (2013 census by municipality: BHAS final results, and BHAS Book 8 for migration; built by scripts/09_census_2013.py and
 model/census_covariates.R).  The 2013 census used the same 142 municipalities as the units, so the match is one-to-one.
 
-    python3 scripts/build_country_us_bosnia.py
+    python3 scripts/build_country_us_bosnia.py               (bosnia, and bosnia_1pct when data/bosnia_1pct exists)
+    python3 scripts/build_country_us_bosnia.py bosnia_1pct
+
+Variants (assets/country.js VARIANTS; records written here, not on the globe): bosnia_1pct = the 1% rule (K = 16),
+exported by K=16 ATLAS_KEY=bosnia_1pct Rscript model/atlas_export_stations.R.
 """
-import json, os
+import json, os, sys
 from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
 
 
@@ -87,5 +91,24 @@ def bosnia(key="bosnia", stations=True):
           "with fewer residents and, in some municipalities, a lower Bosniak share.")
 
 
+VARIANTS = {
+    "bosnia_1pct": (16, "K = 16 by the 1% rule on the K = 2–20 sweep (ten starts each): every K up to 16 keeps all blocs at 1% of "
+                        "stations or more (smallest 101, 2.1%: Zenica); at K = 17 the smallest bloc falls to 46 (0.95%). Only one of the "
+                        "K = 16 starts reaches the best fit, so the bloc boundaries are provisional. Draft bloc names"),
+}
+
+
+def page(key):
+    """Variant record (as austria_1pct.json): the Bosnia record's model and data, this fit's K and why."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "bosnia.json"), encoding="utf-8"))
+    k, why = VARIANTS[key]
+    r = dict(key=key, title=c["title"], k=k, kShade=c.get("kShade", 5), model=c["model"], data=c["data"], why=why,
+             unit="polling stations", panels=True)
+    json.dump(r, open(os.path.join(REPO, "assets", "countries", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
-    bosnia()
+    keys = sys.argv[1:] or ["bosnia"] + [k for k in VARIANTS if os.path.exists(os.path.join(REPO, "data", k, "data.json"))]
+    for key in keys:
+        bosnia(key)
+        if key in VARIANTS: page(key)
