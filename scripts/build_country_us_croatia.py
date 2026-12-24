@@ -25,12 +25,17 @@ REL = [["catholic", "Catholic", "#CFCAC0"], ["orthodox", "Orthodox", "#8E3BB8"],
        ["none", "Not religious, agnostic", "#3D7FD0"], ["other", "Other or not declared", "#9A9A9A"]]
 
 
-DIALECTS = [   # the dialect map's classes and colours (Croatia/code/dialect_units.R)
-    ["d1", "Kajkavian: zagorsko-međimurski i goranski", "#9FD156"], ["d2", "Kajkavian: križevačko-podravski i turopoljsko-posavski", "#75B374"],
-    ["d3", "Kajkavian: prigorski i donjosutlanski", "#F3F13F"], ["d4", "Chakavian: sjevernočakavski i buzetski", "#70A5D7"],
-    ["d5", "Chakavian: srednjočakavski", "#1B6AD3"], ["d6", "Chakavian: jugozapadni istarski, južnočakavski i lastovski", "#7867A9"],
-    ["d7", "Shtokavian: novoštokavski ikavski", "#FF3D00"], ["d8", "Shtokavian: novoštokavski ijekavski (s perojskim)", "#FEBD3B"],
-    ["d9", "Shtokavian: novoštokavski ekavski", "#B71C1C"], ["d10", "Shtokavian: slavonski", "#F7A8D0"]]
+DIALECTS = [   # the dialect map's classes and colours (Croatia/code/dialect_units.R), names in English (map: Croatian names in the comments)
+    ["d1", "Kajkavian: Zagorje–Međimurje and Gorski kotar", "#9FD156"],              # zagorsko-međimurski i goranski
+    ["d2", "Kajkavian: Križevci–Podravina and Turopolje–Posavina", "#75B374"],        # križevačko-podravski i turopoljsko-posavski
+    ["d3", "Kajkavian: Prigorje and Lower Sutla", "#F3F13F"],                           # prigorski i donjosutlanski
+    ["d4", "Chakavian: Northern Chakavian and Buzet", "#70A5D7"],                       # sjevernočakavski i buzetski
+    ["d5", "Chakavian: Central Chakavian", "#1B6AD3"],                                   # srednjočakavski
+    ["d6", "Chakavian: Southwest Istrian, Southern Chakavian and Lastovo", "#7867A9"],  # jugozapadni istarski, južnočakavski i lastovski
+    ["d7", "Shtokavian: Neo-Shtokavian Ikavian", "#FF3D00"],                             # novoštokavski ikavski
+    ["d8", "Shtokavian: Neo-Shtokavian Ijekavian (with Peroj)", "#FEBD3B"],              # novoštokavski ijekavski s perojskim govorom
+    ["d9", "Shtokavian: Neo-Shtokavian Ekavian", "#B71C1C"],                             # novoštokavski ekavski
+    ["d10", "Shtokavian: Slavonian (with the Virovitica and Kostajnica East Bosnian dialects)", "#F7A8D0"]]  # slavonski s virovitičkim i kostajničkim istočnobosanskim govorima
 
 
 def dialect_shares(ids):
