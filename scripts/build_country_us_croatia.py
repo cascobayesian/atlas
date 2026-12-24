@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Croatia census overlay for the country page: assets/countries/croatia_us.json (see build_country_us.py).
 
-Units are the 6,793 polling stations of 2024 in data/croatia/data.json (units.mun = each station's municipality). Each
+Since 2026-12-24 the default page (key croatia) is the fit on 3,059 JMS units (Croatia/model/atlas_export_jms.R); the
+polling-station fit moved to key croatia_ps (its 1% fit stays croatia_1pct). Units here are the rows of data/<key>/data.json
+(units.mun = each unit's municipality). Each
 station carries its municipality's 2021 census composition; residents are the municipal population shared out by 2024
 registered voters (Croatia/model/atlas_export_stations.R). Measures from the 2021 census
 (DZS, by town/municipality) in Croatia/data/municipal_covariates_2021.csv (Croatia/code/covariates_build.R): ethnicity,
@@ -102,7 +104,7 @@ def croatia(key="croatia"):
 def variant_page():
     """assets/countries/croatia_1pct.json: the page record of the 1% fit (K = 24, Sabor-only), reached by the "1%" button on Croatia's page
     (assets/country.js VARIANTS); the same as croatia.json (scripts/build_country_pages.py) but for its key, K and rule."""
-    c = json.load(open(os.path.join(REPO, "assets", "countries", "croatia.json"), encoding="utf-8"))
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "croatia_ps.json"), encoding="utf-8"))
     c = dict(key="croatia_1pct", title=c["title"], k=24, kShade=c.get("kShade", 4), model=c["model"], data=c["data"],
              why="K = 24, the 1% rule taken strictly (every K up to 24 has all blocs at 1% of stations or more; only 1 of 10 starts reaches the best fit)",
              unit=c["unit"], panels=True)
@@ -110,12 +112,13 @@ def variant_page():
 
 
 def jms_page():
-    """assets/countries/croatia_jms.json: the page record of the fit on JMS units (Croatia/model/atlas_export_jms.R), reached by the
-    "JMS" button on Croatia's page (assets/country.js VARIANTS)."""
-    c = json.load(open(os.path.join(REPO, "assets", "countries", "croatia.json"), encoding="utf-8"))
-    D = json.load(open(os.path.join(REPO, "data", "croatia_jms", "data.json"), encoding="utf-8"))
+    """assets/countries/croatia.json: the default page, the fit on JMS units (Croatia/model/atlas_export_jms.R with
+    ATLAS_KEY=croatia). Run after scripts/build_country_pages.py, which would otherwise leave a polling-station record there.
+    The polling-station page (croatia_ps.json) is a frozen copy of the earlier croatia.json."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "croatia_ps.json"), encoding="utf-8"))
+    D = json.load(open(os.path.join(REPO, "data", "croatia", "data.json"), encoding="utf-8"))
     n = len(D["units"]["id"]); k = len(D["blocs"]); mn = min(b["n"] for b in D["blocs"])
-    c = dict(key="croatia_jms", title=c["title"], k=k, kShade=c.get("kShade", 4), model=c["model"],
+    c = dict(key="croatia", title=c["title"], k=k, kShade=c.get("kShade", 4), model=c["model"],
              data=(f"{n:,} units of local self-government (JMS register, 2021: mjesni odbori, gradski kotari and gradske četvrti; "
                    "units without a polling station merged into a neighbour; municipalities without JMS units whole), votes summed over "
                    "their 2024 polling stations; Sabor elections 2015, 2016, 2020 and 2024 (IDS counted in Other); the presidential rounds "
@@ -123,12 +126,12 @@ def jms_page():
              why=(f"K = {k}, the 3% rule taken strictly (every K up to {k} has all blocs at 3% of units or more; K = 2–40, 10 starts "
                   f"each); the smallest bloc holds {mn} units ({100 * mn / n:.1f}%). The 1% rule, taken the same way, gives K = 26"),
              unit="local units", panels=True)
-    json.dump(c, open(os.path.join(REPO, "assets", "countries", "croatia_jms.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(c, open(os.path.join(REPO, "assets", "countries", "croatia.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    keys = sys.argv[1:] or ["croatia", "croatia_1pct", "croatia_jms"]
+    keys = sys.argv[1:] or ["croatia", "croatia_ps", "croatia_1pct"]
     for k in keys:
         croatia(k)
     if "croatia_1pct" in keys: variant_page()
-    if "croatia_jms" in keys: jms_page()
+    if "croatia" in keys: jms_page()

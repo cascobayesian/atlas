@@ -19,11 +19,12 @@
   const loadCSS = href => new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = ok; l.onerror = ok; document.head.appendChild(l); });
   const loadJS = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = () => no(new Error(src)); document.body.appendChild(t); });
   // pages with a second fit: a button beside Hi-contrast switches between them (pressed on the alternative)
-  // Croatia: polling stations, 3% (K = 12) and 1% (K = 24); and the same Sabor elections on JMS units (mjesni odbori etc., K = 13)
-  const HR_JMS = { to: "croatia_jms", label: "JMS", on: false, tip: "Show the blocs of the units of local self-government (mjesni odbori, gradski kotari, gradske četvrti; 3,059 units, K = 13, 3% rule)" };
-  const VARIANTS = { croatia: [{ to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" }, HR_JMS],
-    croatia_1pct: [{ to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" }, HR_JMS],
-    croatia_jms: { to: "croatia", label: "JMS", on: true, tip: "Back to the polling stations (K = 12, 3% rule)" },
+  // Croatia: the default page is the fit on JMS units (mjesni odbori etc., K = 13); polling stations at 3% (K = 12, croatia_ps) and 1% (K = 24)
+  const HR_PS = { to: "croatia_ps", label: "Stations", on: false, tip: "Show the polling-station blocs (6,793 stations, K = 12, 3% rule)" };
+  const HR_BACK = { to: "croatia", label: "Stations", on: true, tip: "Back to the units of local self-government (3,059 units, K = 13, 3% rule)" };
+  const VARIANTS = { croatia: HR_PS,
+    croatia_ps: [{ to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" }, HR_BACK],
+    croatia_1pct: [{ to: "croatia_ps", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" }, HR_BACK],
     portugal: { to: "portugal_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 29, the largest K up to which every bloc holds at least 1% of parishes" },
     // Norway: the 2025 municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district, 3% (K = 13) and 1% (K = 19)
     norway: { to: "norway_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19, the largest K whose smallest bloc holds at least 1% of the 534 areas" },
@@ -56,7 +57,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=69";
+    const V = "?v=70";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
