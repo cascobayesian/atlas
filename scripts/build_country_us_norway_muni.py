@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Norway, mixed units (variant pages norway_muni = 3% rule K = 13 and norway_muni_1pct = 1% rule K = 19): census overlays
-assets/countries/<key>_us.json and the variant page records assets/countries/<key>.json. Copy of build_country_us_norway.py.
+"""Norway, mixed units (the Norway page, norway = 3% rule K = 13, and its variant norway_1pct = 1% rule K = 19): census overlays
+assets/countries/<key>_us.json and the page records assets/countries/<key>.json. Copy of build_country_us_norway.py.
+The earlier polling-district fit (K = 7) stays as the variant norway_krets (records copied from the old norway.json / norway_us.json).
 
 Units: the 2025 municipalities, except Oslo, Bergen, Stavanger and Trondheim, split into their 2025 polling districts
-(534 areas; Countries/Norway/muni, data/norway_muni*/data.json). Measures as below, from Countries/Norway/muni/data/demog_units.csv.
+(534 areas; Countries/Norway/muni, data/norway*/data.json). Measures as below, from Countries/Norway/muni/data/demog_units.csv.
 
     python3 scripts/build_country_us_norway_muni.py
 
@@ -86,22 +87,25 @@ DATA = ("534 areas of 2025: each municipality whole, except Oslo, Bergen, Stavan
         "cities published polling-district results in every election, so elsewhere the municipality is the unit and 2013 is no longer missing; an area is "
         "missing for an election only where an earlier municipality's total was split between 2025 areas (7 areas in 2013, 4 in 2017)")
 MODEL = "Dirichlet-multinomial mixture (coarsened likelihood, zeta = 0.5)"
-WHY = {"norway_muni": "K = 13 by the 3% rule on the coarsened (zeta = 0.5) sweep, K = 2–20 with ten starts each: the largest K whose smallest bloc "
+WHY = {"norway": "K = 13 by the 3% rule on the coarsened (zeta = 0.5) sweep, K = 2–20 with ten starts each: the largest K whose smallest bloc "
                       "holds at least 3% of the 534 areas (19 areas, 3.6%; K = 14 drops to 2.996%); two of ten starts reach the best fit, so the bloc "
-                      "boundaries are provisional. Bloc names are drafts",
-       "norway_muni_1pct": "K = 19 by the 1% rule on the coarsened (zeta = 0.5) sweep: the largest K whose smallest bloc holds at least 1% of the 534 areas "
+                      "boundaries are provisional. Bloc names are drafts; the globe still shades the K = 5 blocs of the first polling-district pass",
+       "norway_1pct": "K = 19 by the 1% rule on the coarsened (zeta = 0.5) sweep: the largest K whose smallest bloc holds at least 1% of the 534 areas "
                            "(12 areas, 2.2%; K = 20 drops to 0.4%); only one of ten starts reaches the best fit, so the bloc boundaries are provisional. "
                            "Bloc names are drafts"}
 
 
 def page(key, k):
-    """Variant page record (as croatia_1pct.json): reached by the buttons in assets/country.js VARIANTS, not on the globe."""
-    c = json.load(open(os.path.join(REPO, "assets", "countries", "norway.json"), encoding="utf-8"))
-    c = dict(key=key, title="Norway", k=k, kShade=c.get("kShade", 5), model=MODEL, data=DATA, why=WHY[key], unit="areas", panels=True)
+    """Page record. norway: the existing record (globe fields, figures) with the fit's K, data and why replaced;
+    norway_1pct: a variant record (as croatia_1pct.json), reached by the buttons in assets/country.js VARIANTS, not on the globe."""
+    p = os.path.join(REPO, "assets", "countries", "norway.json")
+    c = json.load(open(p, encoding="utf-8"))
+    if key == "norway": c.update(k=k, model=MODEL, data=DATA, why=WHY[key], unit="areas", panels=True)
+    else: c = dict(key=key, title="Norway", k=k, kShade=c.get("kShade", 5), model=MODEL, data=DATA, why=WHY[key], unit="areas", panels=True)
     json.dump(c, open(os.path.join(REPO, "assets", "countries", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    for key, k in (("norway_muni", 13), ("norway_muni_1pct", 19)):
+    for key, k in (("norway", 13), ("norway_1pct", 19)):
         norway(key)
         page(key, k)

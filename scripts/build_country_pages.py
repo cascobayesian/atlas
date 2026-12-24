@@ -30,7 +30,7 @@ CONFIG = {
     "peru": dict(panels=True, bundle=True, unit="districts"),
     "denmark": dict(panels=True, bundle=True, unit="polling districts"),
     "new_zealand": dict(panels=True, bundle=True, unit="statistical areas (SA2)"),
-    "norway": dict(panels=True, bundle=True, unit="polling districts"),
+    "norway": dict(panels=True, bundle=True, unit="areas"),
     "puerto_rico": dict(panels=True, bundle=True, unit="precincts"),
     "georgia": dict(panels=True, bundle=True, unit="polling locations"),
     "finland": dict(panels=True, bundle=True, unit="municipalities"),
