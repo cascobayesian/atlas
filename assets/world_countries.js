@@ -167,9 +167,10 @@ const FITTED = [
     figs: [
       ["map.png", "Bloc map, K = 15: the Voronoi catchments of the 2026 polling places, clipped to the state outlines, filled with their bloc's colour. Blocs numbered by 2026 PT minus PL share, most PT first; the names are drafts."],
       ["pca.gif", "Rotating Jensen–Shannon principal coordinates (landmark MDS) of the polling places' first-round vote shares 2018–2026, coloured by the K = 15 blocs. PC1 (71%) runs from PT to PL; PC2 (9%) is the Missão vote of 2026; PC3 (3%) blank votes."]] },
-  { name: "Bulgaria", key: "bulgaria", title: "Bulgaria", k: 10, k4: "assets/world_k4/bulgaria.json", model: "Dirichlet-multinomial mixture",
-    data: "265 municipalities, 11 parliamentary elections 2013–2026",
-    why: "K = 10 has the best BIC of K = 2–10 and passes the 3% rule (BIC still falling)", pca: false },
+  { name: "Bulgaria", key: "bulgaria", title: "Bulgaria", k: 11, k4: "assets/world_k4/bulgaria.json", kShade: 4, model: "Dirichlet-multinomial mixture",
+    data: "265 municipalities, National Assembly elections 2013, 2014, 2017, April, July and November 2021, 2022, 2023, June and October 2024 and 2026, from the Central Election Commission's (CIK) section results summed to the municipalities (domestic sections only); lists under 1% nationally in Other. No census data yet",
+    why: "K = 11 by both the 3% and the 1% rule taken strictly, on a K = 2–30 sweep at zeta = 1 (ten starts each): every K up to 11 keeps all blocs at 3% of municipalities or more (smallest 17, 6.4%); at K = 12 one bloc holds a single municipality, so the 1% rule stops at 11 too. Only one of the ten K = 11 starts reaches the best fit (the others agree with it at ARI 0.48–0.60), so the boundaries between neighbouring blocs are provisional. Draft bloc names; the globe shades the K = 4 blocs", pca: false,
+    figs: [["map.png", "Bloc map, K = 11 (draft names), blocs numbered by 2026 Progressive Bulgaria share, highest first."]] },
   { name: "Colombia", key: "colombia", title: "Colombia", k: 19, k4: "assets/world_k4/colombia.json", model: "Dirichlet-multinomial mixture",
     data: "municipalities, Senate national-constituency votes 2018–2026",
     why: "K = 19, the fit carried through to profiles and PCA (BIC still falling at K = 30)", pca: true },

@@ -111,7 +111,7 @@
       const vote = (PF.topics || []).find(T => T.k === OV.vote);
       // every election, for the heatmap's unit readout: profile.json "ballots" when a page lists them one by one (Switzerland's
       // referendums, several a year), otherwise its v<year> topics
-      PF.votes = PF.ballots || (PF.topics || []).filter(T => /^v\d{4}(p\d|[ab])?$/.test(T.k));   // v2019a / v2019b: two elections in a year (Israel)
+      PF.votes = PF.ballots || (PF.topics || []).filter(T => /^v\d{4}(p\d|[a-z])?$/.test(T.k));   // v2019a / v2019b: two elections in a year (Israel); v2021a-c: three (Bulgaria)
       PF.topics = OV.topics.concat(vote ? [vote] : []);
       G.shares = Object.assign(G.shares || {}, OV.shares);
       Object.assign(PF.place, OV.place); Object.entries(OV.blocs).forEach(([b, x]) => Object.assign(PF.blocs[b], x));

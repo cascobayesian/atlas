@@ -59,6 +59,7 @@ CONFIG = {
     "slovakia": dict(blocs="Slovakia/model/fits/nrsr/blocs_K10.csv", profiles="Slovakia/model/fits/nrsr/bloc_profiles_K10.csv", unit="units"),
     "switzerland": dict(panels=True, bundle=True, unit="communes"),
     "canada":   dict(panels=True, bundle=True, unit="polling divisions"),
+    "bulgaria": dict(panels=True, bundle=True, unit="municipalities"),
     "germany":  dict(panels=True, bundle=True, unit="municipalities"),
 }
 PRETTY = {"Other": "Other", "pirati": "Piráti", "kscm": "KSČM", "cssd": "ČSSD", "kdu": "KDU-ČSL", "kducsl": "KDU-ČSL", "top09": "TOP 09",
