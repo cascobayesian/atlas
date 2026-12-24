@@ -45,7 +45,7 @@ def norway(key):
             ["none", "No immigrant background", "#CFCAC0"], ["west", "Immigrant background: EU/EFTA, UK, N. America, Oceania", "#4A8CC2"],
             ["other", "Immigrant background: elsewhere", "#B2182B"]]),
         dict(k="edu", t="Education, persons 16+ (municipality, 2025)", cats=[["low", "No higher education", "#CFCAC0"], ["high", "Higher education", "#1D4F91"]]),
-        dict(k="income", t="Median household income after tax (municipality, 2024)", cats=[[c, l, col] for (_, c, l), col in zip(INC, ramp(5))]),
+        dict(k="income", t="Median household income after tax (2024; municipality, in the four cities delområde)", cats=[[c, l, col] for (_, c, l), col in zip(INC, ramp(5))]),
     ]
 
     def comp(i):
@@ -58,7 +58,7 @@ def norway(key):
             o["origin"] = composition(r, [("none", lambda r: 100 - f("immig")), ("west", lambda r: f("immig") - f("immig_ive")),
                                           ("other", lambda r: f("immig_ive"))])
         if f("higher") is not None: o["edu"] = dict(low=100 - f("higher"), high=f("higher"))
-        x = f("income")
+        x = f("inc_loc")
         if x is not None:
             j = next(j for j, (lim, _, _) in enumerate(INC) if x < lim)
             o["income"] = {c: (100 if q == j else 0) for q, (_, c, _) in enumerate(INC)}
@@ -83,18 +83,35 @@ def norway(key):
              h="Immigrants and Norwegian-born to immigrant parents with a background in Australia or New Zealand, % of residents (municipality, 2025); "
                "in most municipalities only a handful of people, so the map is noisy",
              tip="<b>{v}%</b> of residents with an Australian or New Zealand background (municipality)"),
-        dict(k="inc", t="Median household income", kind="val", lo=550000, hi=800000, stops=RB_RAMP, ticks=[550000, 650000, 750000],
-             h="Median household income after tax, NOK (municipality, 2024)", tip="NOK <b>{v}</b> median household income after tax (municipality, 2024)"),
+        dict(k="inc", t="Median household income", kind="val", lo=500000, hi=900000, stops=RB_RAMP, ticks=[500000, 700000, 900000],
+             h="Median household income after tax, NOK, 2024 (municipality; in the four cities by delområde)",
+             tip="NOK <b>{v}</b> median household income after tax (2024)"),
+        # third row: labour market and income distribution (SSB; bydel in the four cities except unemployment)
+        dict(k="unemp", t="Unemployment", kind="val", lo=0, hi=3, stops=RB_RAMP, suffix="%", ticks=[0, 1, 2, 3],
+             h="Registered unemployed, % of the labour force 15&ndash;74, 2025 (municipality)", tip="<b>{v}%</b> of the labour force registered unemployed (municipality, 2025)"),
+        dict(k="renter", t="Renters", kind="val", lo=10, hi=50, stops=RB_RAMP, suffix="%", ticks=[10, 20, 30, 40, 50],
+             h="Tenant households, % of households, 2025 (municipality; in the four cities by bydel)", tip="<b>{v}%</b> of households renting (2025)"),
+        dict(k="lowinc", t="Low income", kind="val", lo=5, hi=20, stops=RB_RAMP, suffix="%", ticks=[5, 10, 15, 20],
+             h="Persons in households below 60% of the national median income (EU scale), %, 2024 (municipality; in the four cities by bydel)",
+             tip="<b>{v}%</b> of persons in low-income households (2024)"),
+        dict(k="gini", t="Income inequality", kind="val", lo=0.18, hi=0.34, stops=RB_RAMP, ticks=[0.18, 0.22, 0.26, 0.30, 0.34],
+             h="Gini coefficient of household equivalent income (EU scale), 2024 (municipality; in the four cities by bydel)",
+             tip="Gini <b>{v}</b> (2024)"),
     ]
-    fv = lambda c: [None if r is None or num(r.get(c)) is None else round(num(r[c]), 2 if c != "income" else 0) for r in R]
-    vals = dict(euuk=fv("imm_euuk"), na=fv("imm_na"), oce=fv("imm_oce"), inc=fv("income"))
+    fv = lambda c: [None if r is None or num(r.get(c)) is None else round(num(r[c]), 2 if c != "inc_loc" else 0) for r in R]
+    fv3 = lambda c: [None if r is None or num(r.get(c)) is None else round(num(r[c]), 3) for r in R]
+    vals = dict(euuk=fv("imm_euuk"), na=fv("imm_na"), oce=fv("imm_oce"), inc=fv("inc_loc"),
+                unemp=fv("unemp"), renter=fv("renter"), lowinc=fv("lowinc"), gini=fv3("gini"))
     note = ("Storting votes from Valgdirektoratet, carried onto the 2025 municipalities (polling districts in Oslo, Bergen, Stavanger and Trondheim); residents from the SSB 250 m "
             "population grid (2025); Church of Norway membership (12025), immigrant background (09817), education (09429) and median "
             "household income after tax (06944) from SSB StatBank by municipality; immigrant background split by country group "
-            "(Nordic, EU/EFTA and UK; USA and Canada; Australia and New Zealand) from the country counts of 09817, each city polling district taking its municipality&rsquo;s value, summed over")
+            "(Nordic, EU/EFTA and UK; USA and Canada; Australia and New Zealand) from the country counts of 09817; registered unemployment (13563), "
+            "tenure (14891), low income (06947) and the Gini coefficient (09114), by bydel and (income) delområde in Oslo, Bergen, Stavanger and Trondheim, "
+            "carried onto polling districts through the grunnkretser (SSB 04362 residents, KLASS grunnkrets-bydel key, Geonorge grunnkrets map), each city polling district taking its municipality&rsquo;s value, summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. "
-          "Density is by area (residents per km&sup2; of populated 250 m grid cells); church, immigrant background and education "
-          "and the panels of the second row are municipal values, the same for every polling district of Oslo, Bergen, Stavanger and Trondheim. Gray: no data.", vals=vals)
+          "Density is by area (residents per km&sup2; of populated 250 m grid cells); church, immigrant background (all and by country group), education "
+          "and unemployment are municipal values, the same for every polling district of Oslo, Bergen, Stavanger and Trondheim; "
+          "income (by delområde), renters, low income and inequality (by bydel) vary within those cities, averaged over the grunnkretser of each polling district. Gray: no data.", vals=vals)
 
 
 DATA = ("534 areas of 2025: each municipality whole, except Oslo, Bergen, Stavanger and Trondheim, split into their 181 polling districts "
