@@ -109,7 +109,26 @@ def variant_page():
     json.dump(c, open(os.path.join(REPO, "assets", "countries", "croatia_1pct.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+def jms_page():
+    """assets/countries/croatia_jms.json: the page record of the fit on JMS units (Croatia/model/atlas_export_jms.R), reached by the
+    "JMS" button on Croatia's page (assets/country.js VARIANTS)."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "croatia.json"), encoding="utf-8"))
+    D = json.load(open(os.path.join(REPO, "data", "croatia_jms", "data.json"), encoding="utf-8"))
+    n = len(D["units"]["id"]); k = len(D["blocs"]); mn = min(b["n"] for b in D["blocs"])
+    c = dict(key="croatia_jms", title=c["title"], k=k, kShade=c.get("kShade", 4), model=c["model"],
+             data=(f"{n:,} units of local self-government (JMS register, 2021: mjesni odbori, gradski kotari and gradske četvrti; "
+                   "units without a polling station merged into a neighbour; municipalities without JMS units whole), votes summed over "
+                   "their 2024 polling stations; Sabor elections 2015, 2016, 2020 and 2024 (IDS counted in Other); the presidential rounds "
+                   "of 2014, 2019 and 2024 are shown beside them but not fitted"),
+             why=(f"K = {k}, the 3% rule taken strictly (every K up to {k} has all blocs at 3% of units or more; K = 2–40, 10 starts "
+                  f"each); the smallest bloc holds {mn} units ({100 * mn / n:.1f}%). The 1% rule, taken the same way, gives K = 26"),
+             unit="local units", panels=True)
+    json.dump(c, open(os.path.join(REPO, "assets", "countries", "croatia_jms.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
-    croatia()
-    croatia("croatia_1pct")
-    variant_page()
+    keys = sys.argv[1:] or ["croatia", "croatia_1pct", "croatia_jms"]
+    for k in keys:
+        croatia(k)
+    if "croatia_1pct" in keys: variant_page()
+    if "croatia_jms" in keys: jms_page()
