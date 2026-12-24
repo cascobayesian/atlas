@@ -29,6 +29,9 @@
     norway_1pct: [{ to: "norway", label: "1%", on: true, tip: "Back to the 3% blocs: K = 13" },
                   { to: "norway_krets", label: "Polling districts", on: false, tip: "Show the earlier fit on the 1,618 polling districts of 2025 (K = 7, 3% rule)" }],
     norway_krets: { to: "norway", label: "Polling districts", on: true, tip: "Back to the municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district (K = 13, 3% rule)" },
+    // Austria: 3% rule K = 8; the earlier hand-picked K = 10 as a second fit (the 1% fit follows once the K > 20 sweep settles it)
+    austria: { to: "austria_k10", label: "K = 10", on: false, tip: "Show the earlier hand-picked fit, K = 10 (its big-cities bloc merges into the western towns at K = 8)" },
+    austria_k10: { to: "austria", label: "K = 10", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of municipalities" },
     portugal_1pct: { to: "portugal", label: "1%", on: true, tip: "Back to the 3% blocs: K = 10, the largest K up to which every bloc holds at least 3% of parishes" },
     // Israel: two buttons, the 1% rule and the 2006–2026 elections, each pressed on the pages it shows
     israel: [{ to: "israel_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19 on the 2019–2022 elections" },

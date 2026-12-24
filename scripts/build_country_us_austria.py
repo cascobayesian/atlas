@@ -8,7 +8,10 @@ from Statistik Austria open data, put on the 2026 map by model/census_gem2026.R 
   foreign citizens, unemployment rate (15+) and highest completed education (15+) from the Abgestimmte Erwerbsstatistik,
   reference date 31 October 2024 (OGDEXT_AEST_GEMTAB_1).
 
-    python3 scripts/build_country_us_austria.py
+    python3 scripts/build_country_us_austria.py [key ...]   (default: austria and every variant whose data/<key>/ exists)
+
+Variants (assets/country.js VARIANTS; records written here, not on the globe): austria_k10 = the earlier hand-picked K = 10,
+austria_1pct = the 1% rule (once the extended sweep has settled it).
 """
 import json, os, sys
 
@@ -18,8 +21,7 @@ from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_cs
 P = os.path.join(C, "Austria")
 
 
-def austria():
-    key = "austria"
+def austria(key):
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     ids = D["units"]["id"]
     rows = {r["gkz"]: r for r in read_csv(os.path.join(P, "data/national/census_gem2026.csv"))}
@@ -72,5 +74,22 @@ def austria():
           "Vienna counts as one city of over 50,000 for municipality size. Gray: no data.")
 
 
+VARIANTS = {
+    "austria_k10": (10, "K = 10, the earlier hand-picked fit (from fits at K = 5, 10 and 15; ten starts each), kept beside the 3% rule's K = 8: "
+                        "its 30-unit big-cities bloc merges into the western-towns bloc at K = 8 (ARI 0.64). Draft bloc names"),
+}
+
+
+def page(key):
+    """Variant record (as norway_1pct.json): the Austria record's model and data, this fit's K and why."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "austria.json"), encoding="utf-8"))
+    k, why = VARIANTS[key]
+    r = dict(key=key, title="Austria", k=k, kShade=c.get("kShade", 5), model=c["model"], data=c["data"], why=why, unit="municipalities", panels=True)
+    json.dump(r, open(os.path.join(REPO, "assets", "countries", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
-    austria()
+    keys = sys.argv[1:] or ["austria"] + [k for k in VARIANTS if os.path.exists(os.path.join(REPO, "data", k, "data.json"))]
+    for key in keys:
+        austria(key)
+        if key in VARIANTS: page(key)
