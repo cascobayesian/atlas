@@ -72,13 +72,29 @@ def norway(key):
              h="Immigrants and Norwegian-born to immigrant parents (municipality, 2025)", tip="of residents with an immigrant background (municipality)"),
         dict(k="edu", t="Higher education", kind="ramp", topic="edu", cats=["high"], max=60, stops=RB_RAMP,
              h="Higher education, persons 16+ (municipality, 2025)", tip="of persons 16+ with higher education (municipality)"),
+        # second row: immigrant background by country group and income, as values (kind "val"; shares too small for whole percents)
+        dict(k="euuk", t="Background: Nordics, EU/EFTA, UK", kind="val", lo=0, hi=15, stops=RB_RAMP, suffix="%", ticks=[0, 5, 10, 15],
+             h="Immigrants and Norwegian-born to immigrant parents with a background in the Nordic countries, EU/EFTA or the UK, % of residents (municipality, 2025)",
+             tip="<b>{v}%</b> of residents with a Nordic, EU/EFTA or UK background (municipality)"),
+        dict(k="na", t="Background: North America", kind="val", lo=0, hi=0.6, stops=RB_RAMP, suffix="%", ticks=[0, 0.2, 0.4, 0.6],
+             h="Immigrants and Norwegian-born to immigrant parents with a background in the USA or Canada, % of residents (municipality, 2025)",
+             tip="<b>{v}%</b> of residents with a US or Canadian background (municipality)"),
+        dict(k="oce", t="Background: Oceania", kind="val", lo=0, hi=0.2, stops=RB_RAMP, suffix="%", ticks=[0, 0.1, 0.2],
+             h="Immigrants and Norwegian-born to immigrant parents with a background in Australia or New Zealand, % of residents (municipality, 2025); "
+               "in most municipalities only a handful of people, so the map is noisy",
+             tip="<b>{v}%</b> of residents with an Australian or New Zealand background (municipality)"),
+        dict(k="inc", t="Median household income", kind="val", lo=550000, hi=800000, stops=RB_RAMP, ticks=[550000, 650000, 750000],
+             h="Median household income after tax, NOK (municipality, 2024)", tip="NOK <b>{v}</b> median household income after tax (municipality, 2024)"),
     ]
+    fv = lambda c: [None if r is None or num(r.get(c)) is None else round(num(r[c]), 2 if c != "income" else 0) for r in R]
+    vals = dict(euuk=fv("imm_euuk"), na=fv("imm_na"), oce=fv("imm_oce"), inc=fv("income"))
     note = ("Storting votes from Valgdirektoratet, carried onto the 2025 municipalities (polling districts in Oslo, Bergen, Stavanger and Trondheim); residents from the SSB 250 m "
             "population grid (2025); Church of Norway membership (12025), immigrant background (09817), education (09429) and median "
-            "household income after tax (06944) from SSB StatBank by municipality, each city polling district taking its municipality&rsquo;s value, summed over")
+            "household income after tax (06944) from SSB StatBank by municipality; immigrant background split by country group "
+            "(Nordic, EU/EFTA and UK; USA and Canada; Australia and New Zealand) from the country counts of 09817, each city polling district taking its municipality&rsquo;s value, summed over")
     build(key, ids, pop, topics, comp, panels, note, "The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. "
           "Density is by area (residents per km&sup2; of populated 250 m grid cells); church, immigrant background and education "
-          "are municipal values, the same for every polling district of Oslo, Bergen, Stavanger and Trondheim. Gray: no data.")
+          "and the panels of the second row are municipal values, the same for every polling district of Oslo, Bergen, Stavanger and Trondheim. Gray: no data.", vals=vals)
 
 
 DATA = ("534 areas of 2025: each municipality whole, except Oslo, Bergen, Stavanger and Trondheim, split into their 181 polling districts "
