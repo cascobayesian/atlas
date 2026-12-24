@@ -243,6 +243,11 @@ const FITTED = [
     figs: [
       ["map.png", "Bloc map, K = 10, on the 2,999 RPE polling areas, with Ljubljana and Maribor insets. Blocs numbered by 2026 SDS share, highest first; legend gives areas, 2026 voters, the municipality with most voters and the bloc's mean 2026 shares of its three largest lists. Names are drafts."],
       ["pca.gif", "Rotating Jensen–Shannon principal coordinates of the polling areas' 2011–2026 list shares, coloured by the K = 10 blocs. PC1 (28%) runs from Svoboda and Positive Slovenia to SDS; PC2 (8%) is the NSi vote against SLS, SD and DeSUS."]] },
+  { name: "Thailand", key: "thailand", title: "Thailand", k: 7, model: "Dirichlet-multinomial mixture",
+    data: "400 House of Representatives constituencies (2023 map), the 2019 constituency vote (single ballot) moved onto the 2023 constituencies with WorldPop population calibrated to registered voters, and the 2023 party-list vote by constituency (ECT live-report snapshot; 8 incomplete constituencies left out of 2023); parties under 1% nationally in an election as Other",
+    why: "K = 7 by the 3% rule: the largest K whose smallest bloc holds at least 3% of constituencies (13 of 400, 3.2%; K = 8 has a bloc of 7), on a sweep of K = 2–20 with ten starts each. Only one of the ten K = 7 starts reaches the best fit, but 6 of 40 further random starts reproduce it exactly and none does better. No census data are matched to the constituencies. Bloc names are drafts.",
+    figs: [
+      ["map.png", "Bloc map, K = 7, with a Bangkok-region inset. Blocs numbered by mean 2023 Move Forward share, highest first: the Bangkok core, the Central plains and Eastern Seaboard, Bhumjaithai's lower Isan, the Pheu Thai heartland of upper Isan and the North, the Democrat–United Thai Nation upper South, an Isan Pheu Thai–Bhumjaithai belt, and the Prachachat Deep South. The names are drafts."]] },
   { name: "Switzerland", key: "switzerland", title: "Switzerland", k: 15, k4: "assets/world_k4/switzerland.json", model: "beta-binomial mixture",
     data: "communes, national referendums 2012–2025", why: "K = 15 at ζ = 1, every bloc at least 3% of communes", pca: true }
 ];

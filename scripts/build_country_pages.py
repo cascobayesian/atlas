@@ -35,6 +35,7 @@ CONFIG = {
     "georgia": dict(panels=True, bundle=True, unit="polling locations"),
     "finland": dict(panels=True, bundle=True, unit="municipalities"),
     "ghana": dict(panels=True, bundle=True, unit="constituencies"),
+    "thailand": dict(panels=True, bundle=True, unit="constituencies"),                          # 2026-12-24, DMM K = 7 (3% rule)
     "hong_kong": dict(panels=True, bundle=True, unit="District Council constituency areas"),
     "jamaica": dict(panels=True, bundle=True, unit="polling divisions"),
     "austria":  dict(panels=True, bundle=True, unit="municipalities"),
