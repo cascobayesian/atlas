@@ -22,6 +22,12 @@
   const VARIANTS = { croatia: { to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" },
     croatia_1pct: { to: "croatia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" },
     portugal: { to: "portugal_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 29, the largest K up to which every bloc holds at least 1% of parishes" },
+    // Norway: the mixed-unit fit (2025 municipalities; Oslo, Bergen, Stavanger, Trondheim by polling district), 3% (K = 13) and 1% (K = 19)
+    norway: { to: "norway_muni", label: "Municipalities", on: false, tip: "Show the blocs of the 2025 municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district (K = 13, 3% rule): 2013 is no longer mostly missing" },
+    norway_muni: [{ to: "norway_muni_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19, the largest K whose smallest bloc holds at least 1% of the 534 areas" },
+                  { to: "norway", label: "Municipalities", on: true, tip: "Back to the 1,618 polling districts of 2025 (K = 7, 3% rule)" }],
+    norway_muni_1pct: [{ to: "norway_muni", label: "1%", on: true, tip: "Back to the 3% blocs: K = 13" },
+                       { to: "norway", label: "Municipalities", on: true, tip: "Back to the 1,618 polling districts of 2025 (K = 7, 3% rule)" }],
     portugal_1pct: { to: "portugal", label: "1%", on: true, tip: "Back to the 3% blocs: K = 10, the largest K up to which every bloc holds at least 3% of parishes" },
     // Israel: two buttons, the 1% rule and the 2006–2026 elections, each pressed on the pages it shows
     israel: [{ to: "israel_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19 on the 2019–2022 elections" },
@@ -47,7 +53,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=60";
+    const V = "?v=61";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
