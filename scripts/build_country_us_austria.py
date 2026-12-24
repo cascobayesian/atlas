@@ -11,7 +11,7 @@ from Statistik Austria open data, put on the 2026 map by model/census_gem2026.R 
     python3 scripts/build_country_us_austria.py [key ...]   (default: austria and every variant whose data/<key>/ exists)
 
 Variants (assets/country.js VARIANTS; records written here, not on the globe): austria_k10 = the earlier hand-picked K = 10,
-austria_1pct = the 1% rule (once the extended sweep has settled it).
+austria_1pct = the 1% rule (K = 25).
 """
 import json, os, sys
 
@@ -77,6 +77,10 @@ def austria(key):
 VARIANTS = {
     "austria_k10": (10, "K = 10, the earlier hand-picked fit (from fits at K = 5, 10 and 15; ten starts each), kept beside the 3% rule's K = 8: "
                         "its 30-unit big-cities bloc merges into the western-towns bloc at K = 8 (ARI 0.64). Draft bloc names"),
+    "austria_1pct": (25, "K = 25 by the 1% rule on a K = 2–35 sweep (ten starts each; K = 21–35 on moosehead, the better of the two sweeps at each K): "
+                         "every K up to 25 keeps all blocs at 1% of Gemeinden or more (smallest 23, 1.1%: the big cities, inner Vienna with Graz, "
+                         "Linz and Innsbruck, holds at 22–23 Gemeinden from K = 19 on); at K = 26 the smallest bloc falls to 16 (0.8%). Only one of "
+                         "the ten K = 25 starts reaches the best fit, so the bloc boundaries are provisional. Draft bloc names"),
 }
 
 
