@@ -244,6 +244,16 @@ const FITTED = [
     figs: [
       ["map.png", "Bloc map, K = 10, on the 2,999 RPE polling areas, with Ljubljana and Maribor insets. Blocs numbered by 2026 SDS share, highest first; legend gives areas, 2026 voters, the municipality with most voters and the bloc's mean 2026 shares of its three largest lists. Names are drafts."],
       ["pca.gif", "Rotating Jensen–Shannon principal coordinates of the polling areas' 2011–2026 list shares, coloured by the K = 10 blocs. PC1 (28%) runs from Svoboda and Positive Slovenia to SDS; PC2 (8%) is the NSi vote against SLS, SD and DeSUS."]] },
+  { name: "Spain", key: "spain", title: "Spain", k: 14, grey: true, model: "Dirichlet-multinomial mixture",
+    data: "36,459 secciones censales (the units of the July 2023 election, INE 2023 maps), Congreso general elections 2011, 2015, 2016, April 2019, November 2019 and 2023; earlier secciones carried onto the 2023 map by area weighted by 2023 electors; lists with at least 1% nationally, plus regional lists with at least 15% in a province, the rest as Other; blank, null and CERA votes left out",
+    why: "K = 14 by the 3% rule: the largest K whose smallest bloc holds at least 3% of secciones (3.2%; zeta = 0.5 gives K = 15), on a sweep of K = 2–30 with ten starts each; the 1% rule is not reached by K = 30 (smallest bloc 1.2%), and K = 31–40 are being fitted. For K of 10 and above the best fit is found by only one start. Bloc names are drafts.",
+    figs: [
+      ["map_final.png", "The 23 July 2023 Congreso election by sección: colour = leading list, lightness = diversity (effective number of lists)."],
+      ["map.png", "Bloc map, K = 14 (3% rule). Draft names: affluent PP heartland; prosperous PP–VOX suburbs; rural Castile PP–PSOE; Galicia and Canarias PP; provincial towns PP–PSOE; young urban middle class; Valencia, Canarias and Balearic cities; working-class Madrid and Zaragoza; rural Andalusia and Extremadura PSOE; metropolitan working-class left; Basque cities and Catalan mix; Barcelona metro left; Catalan independentist; Basque and Girona nationalist."],
+      ["map_k10.png", "Bloc map, K = 10 (first pass)."],
+      ["map_k5.png", "Bloc map, K = 5."],
+      ["pca.gif", "Rotating Jensen–Shannon principal coordinates of the secciones' list shares 2011–2023, coloured by the K = 14 blocs. PC1 explains 37% and PC2 16%.",
+        { open: "demog.gif", cap: "Demographics: the same turning PCA coloured by census measures." }]] },
   { name: "Ireland", key: "ireland", title: "Ireland", k: 5, grey: true, kShade: 5, model: "Dirichlet-multinomial mixture (coarsened likelihood, ζ = 0.5)",
     data: "43 Dáil constituencies (2023 boundaries), first-preference votes at the 2016, 2020 and 2024 general elections (Department of Housing results); 2016 (2013 map, 40 constituencies) and 2020 (2017 map, 39) interpolated onto the 2023 constituencies by the adults of the 18,919 Census 2022 Small Areas; non-party candidates as one option (Independents), parties under 1% nationally in an election as Other",
     why: "K = 5 by the 3% rule: the largest K whose smallest bloc holds at least 3% of constituencies (two or more), on a coarsened (ζ = 0.5) sweep of K = 2–20 with ten starts each (smallest bloc 3 constituencies, 7.0%; from K = 6 a bloc holds a single constituency). Only one of the ten K = 5 starts reaches the best fit, so the partition may not be unique. With 43 large units the blocs are few and broad. Bloc names are drafts.",
@@ -272,7 +282,6 @@ const STARTED = [
   { name: "South Africa", note: "work begun" },
   { name: "Kenya", note: "work begun" },
   { name: "Nigeria", note: "work begun" },
-  { name: "Spain", note: "work begun" },
   { name: "Macedonia", note: "work begun" }
 ];
 const CANADA = { name: "Canada", key: "canada", title: "Canada", k: 15, k4: "assets/world_k4/canada.json", model: "Dirichlet-multinomial mixture",
