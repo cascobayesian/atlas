@@ -35,6 +35,9 @@
     // Bosnia and Herzegovina: polling stations, 3% rule K = 11, 1% rule K = 16
     bosnia: { to: "bosnia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 16, the largest K up to which every bloc holds at least 1% of stations" },
     bosnia_1pct: { to: "bosnia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 11, the largest K up to which every bloc holds at least 3% of stations" },
+    // Italy: comuni, 3% rule K = 3, 1% rule K = 17
+    italy: { to: "italy_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 17, the largest K up to which every bloc holds at least 1% of comuni" },
+    italy_1pct: { to: "italy", label: "1%", on: true, tip: "Back to the 3% blocs: K = 3, the largest K up to which every bloc holds at least 3% of comuni" },
     // Austria: 3% rule K = 8, 1% rule K = 25
     austria: { to: "austria_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 25, the largest K up to which every bloc holds at least 1% of municipalities" },
     austria_1pct: { to: "austria", label: "1%", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of municipalities" },

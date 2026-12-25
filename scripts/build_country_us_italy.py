@@ -5,14 +5,17 @@ Italy/code/atlas_export_italy.R) and Italy/data/demog_2022.csv (Italy/code/04_de
 residents 1 Jan 2022; 2011 census sections aggregated to the 2022 comuni for tertiary degree and unemployment; MEF IRPEF
 taxable income, tax year 2022).  Italy's census collects no religion or ethnicity.
 
-    python3 scripts/build_country_us_italy.py
+    python3 scripts/build_country_us_italy.py               (italy, and italy_1pct when data/italy_1pct exists)
+    python3 scripts/build_country_us_italy.py italy_1pct
+
+Variants (assets/country.js VARIANTS; records written here, not on the globe): italy_1pct = the 1% rule (K = 17),
+exported by K=17 ATLAS_KEY=italy_1pct Rscript code/atlas_export_italy.R.  The main page (italy) is the 3% rule, K = 3.
 """
-import json, os
+import json, os, sys
 from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
 
 
-def italy():
-    key = "italy"
+def italy(key="italy"):
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     G = json.load(open(os.path.join(REPO, "data", key, "demog.json"), encoding="utf-8"))
     ids = D["units"]["id"]
@@ -65,5 +68,24 @@ def italy():
           "not per household. Italy collects no religion or ethnicity.", vals=dict(income=inc))
 
 
+VARIANTS = {
+    "italy_1pct": (17, "K = 17 by the 1% rule on the K = 2–20 sweep (ten starts each, on moosehead): every K up to 17 keeps all blocs at 1% of "
+                       "comuni or more (smallest 155, 2.0%: the Alpine autonomists of South Tyrol and Valle d&rsquo;Aosta); at K = 18 the smallest bloc "
+                       "falls to 78 (0.99%). Only one of the ten K = 17 starts reaches the best fit, so the finer splits are provisional. Draft bloc names"),
+}
+
+
+def page(key):
+    """Variant record (as bosnia_1pct.json): the Italy record's model and data, this fit's K and why."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "italy.json"), encoding="utf-8"))
+    k, why = VARIANTS[key]
+    r = dict(key=key, title=c["title"], k=k, kShade=c.get("kShade", 5), model=c["model"], data=c["data"], why=why,
+             unit="comuni", panels=True)
+    json.dump(r, open(os.path.join(REPO, "assets", "countries", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
-    italy()
+    keys = sys.argv[1:] or ["italy"] + [k for k in VARIANTS if os.path.exists(os.path.join(REPO, "data", k, "data.json"))]
+    for key in keys:
+        italy(key)
+        if key in VARIANTS: page(key)
