@@ -92,7 +92,7 @@
 <script src="assets/atlas.js?v=51"></script>
 <script src="assets/world.js?v=2"></script>
 <script src="assets/world_heat.js"></script>
-<script src="assets/world_countries.js?v=34"></script>
+<script src="assets/world_countries.js?v=35"></script>
 <script>
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // one location at a time: opening a country closes the panels of a place opened before it (e.g. Canada's ?place=)
@@ -166,7 +166,7 @@ function fillPage(Q) {
 }
 
 document.getElementById("wm-big").addEventListener("click", e => { if (e.target.id === "wm-big") e.target.close(); });
-fetch("assets/world_quality.json?v=2").then(r => r.json()).catch(() => ({})).then(QUALITY => {
+fetch("assets/world_quality.json?v=3").then(r => r.json()).catch(() => ({})).then(QUALITY => {
   fillPage(QUALITY);
   return drawWorld(document.getElementById("world"), { hover: true, tip: document.getElementById("wm-tip"),
     fitted: FITTED.concat(PANELS), onFit: showCountry, started: STARTED.map(c => c.name),

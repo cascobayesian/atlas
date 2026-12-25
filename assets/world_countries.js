@@ -244,6 +244,12 @@ const FITTED = [
     figs: [
       ["map.png", "Bloc map, K = 10, on the 2,999 RPE polling areas, with Ljubljana and Maribor insets. Blocs numbered by 2026 SDS share, highest first; legend gives areas, 2026 voters, the municipality with most voters and the bloc's mean 2026 shares of its three largest lists. Names are drafts."],
       ["pca.gif", "Rotating Jensen–Shannon principal coordinates of the polling areas' 2011–2026 list shares, coloured by the K = 10 blocs. PC1 (28%) runs from Svoboda and Positive Slovenia to SDS; PC2 (8%) is the NSi vote against SLS, SD and DeSUS."]] },
+  { name: "Ireland", key: "ireland", title: "Ireland", k: 5, grey: true, kShade: 5, model: "Dirichlet-multinomial mixture (coarsened likelihood, ζ = 0.5)",
+    data: "43 Dáil constituencies (2023 boundaries), first-preference votes at the 2016, 2020 and 2024 general elections (Department of Housing results); 2016 (2013 map, 40 constituencies) and 2020 (2017 map, 39) interpolated onto the 2023 constituencies by the adults of the 18,919 Census 2022 Small Areas; non-party candidates as one option (Independents), parties under 1% nationally in an election as Other",
+    why: "K = 5 by the 3% rule: the largest K whose smallest bloc holds at least 3% of constituencies (two or more), on a coarsened (ζ = 0.5) sweep of K = 2–20 with ten starts each (smallest bloc 3 constituencies, 7.0%; from K = 6 a bloc holds a single constituency). Only one of the ten K = 5 starts reaches the best fit, so the partition may not be unique. With 43 large units the blocs are few and broad. Bloc names are drafts.",
+    figs: [
+      ["map_final.png", "The 29 November 2024 general election by constituency: party with the most first preferences, paler where the vote is more fragmented (effective number of parties, constituency quintiles); Dublin and Cork insets. Fianna Fáil leads 12 constituencies, Sinn Féin 12, Fine Gael 11, independents (combined) 7, Independent Ireland 1."],
+      ["map.png", "Bloc map, K = 5 (coarsened DMM, ζ = 0.5, 3% rule), with Dublin and Cork insets: a midland Fianna Fáil and independents belt, the rural Fianna Fáil–Fine Gael west and border with Aontú and Independent Ireland, provincial cities and outer suburbs, the Kerry–Tipperary independents, and Dublin's Sinn Féin and left constituencies. Blocs numbered by mean 2024 Fianna Fáil share, highest first."]] },
   { name: "Thailand", key: "thailand", title: "Thailand", k: 7, model: "Dirichlet-multinomial mixture",
     data: "400 House of Representatives constituencies (2023 map), the 2019 constituency vote (single ballot) moved onto the 2023 constituencies with WorldPop population calibrated to registered voters, and the 2023 party-list vote by constituency (ECT live-report snapshot; 8 incomplete constituencies left out of 2023); parties under 1% nationally in an election as Other",
     why: "K = 7 by the 3% rule: the largest K whose smallest bloc holds at least 3% of constituencies (13 of 400, 3.2%; K = 8 has a bloc of 7), on a sweep of K = 2–20 with ten starts each. Only one of the ten K = 7 starts reaches the best fit, but 6 of 40 further random starts reproduce it exactly and none does better. No census data are matched to the constituencies. Bloc names are drafts.",
@@ -265,7 +271,9 @@ const STARTED = [
   { name: "Turkey", note: "work begun" },
   { name: "South Africa", note: "work begun" },
   { name: "Kenya", note: "work begun" },
-  { name: "Nigeria", note: "work begun" }
+  { name: "Nigeria", note: "work begun" },
+  { name: "Spain", note: "work begun" },
+  { name: "Macedonia", note: "work begun" }
 ];
 const CANADA = { name: "Canada", key: "canada", title: "Canada", k: 15, k4: "assets/world_k4/canada.json", model: "Dirichlet-multinomial mixture",
   data: "70,644 polling divisions, federal elections 2015–2025; full interactive panels",
