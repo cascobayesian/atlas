@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Census overlay for the DRAFT Bulgaria polling-section page (assets/countries/bulgaria_sec_us.json), in the design of the US
-state panels; see build_country_us.py for the format.  Reads data/bulgaria_sec/{data,demog,profile}.json (written by
+"""Census overlay for the Bulgaria polling-section page (assets/countries/bulgaria_us.json), in the design of the US
+state panels; see build_country_us.py for the format.  Reads data/bulgaria/{data,demog,profile}.json (written by
 Bulgaria/model/atlas_export_sections.R), Bulgaria/data/parliament_section_2021_2026.csv (section -> municipality) and
 Bulgaria/data/census2021_municipality.csv (NSI 2021 census, Infostat; code/census_2021.py).
 
@@ -10,7 +10,7 @@ are shares of the residents who answered the (voluntary) question with a group; 
 are in school (children not yet at school excluded).  Density (demog.json dens) is the municipality's residents per km2.
 Weights: 2026 valid votes.
 
-    python3 scripts/build_country_us_bulgaria_sec.py [key]      (default bulgaria_sec)
+    python3 scripts/build_country_us_bulgaria.py [key]      (default bulgaria)
 """
 import json, os, sys
 from build_country_us import build, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
@@ -18,7 +18,7 @@ from build_country_us import build, composition, RB_RAMP, NC_RAMP, read_csv, num
 B = os.path.join(C, "Bulgaria")
 
 
-def bulgaria_sec(key="bulgaria_sec"):
+def bulgaria_sec(key="bulgaria"):
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     G = json.load(open(os.path.join(REPO, "data", key, "demog.json"), encoding="utf-8"))
     ids = D["units"]["id"]
