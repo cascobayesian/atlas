@@ -6,14 +6,15 @@ municipality).  The units are polling stations; the finest public census level i
 takes its municipality's values.  Kosovo was not enumerated: its 60 stations have no census data.  Weights are the
 stations' 2026 registered voters.
 
-    python3 scripts/build_country_us_serbia.py
+    python3 scripts/build_country_us_serbia.py [key ...]
+
+Variants (assets/country.js VARIANTS; records written here, not on the globe): serbia_1pct = the 1% rule (K = 22).
 """
-import json, os
+import json, os, sys
 from build_country_us import build, ramp, composition, RB_RAMP, NC_RAMP, read_csv, num, REPO, C
 
 
-def serbia():
-    key = "serbia"
+def serbia(key="serbia"):
     D = json.load(open(os.path.join(REPO, "data", key, "data.json"), encoding="utf-8"))
     G = json.load(open(os.path.join(REPO, "data", key, "demog.json"), encoding="utf-8"))
     ids = D["units"]["id"]
@@ -71,5 +72,24 @@ def serbia():
           "Gray: Kosovo&rsquo;s stations (not enumerated in 2022).")
 
 
+VARIANTS = {
+    "serbia_1pct": (22, "K = 22 by the strict 1% rule on a K = 2&ndash;35 sweep (ten starts each, zeta = 1; K = 21&ndash;35 on moosehead): "
+                        "every K up to 22 keeps all blocs at 1% of the 8,270 stations or more (smallest 123, 1.5%); at K = 23 the smallest bloc "
+                        "falls to 67 (0.8%) and no K from 23 to 35 passes again. Only one of the ten K = 22 starts reaches the best fit (the others "
+                        "agree with it at adjusted Rand 0.47&ndash;0.85), so the bloc boundaries are provisional. Draft bloc names"),
+}
+
+
+def page(key):
+    """Variant record (as austria_1pct.json): the Serbia record's model and data, this fit's K and why."""
+    c = json.load(open(os.path.join(REPO, "assets", "countries", "serbia.json"), encoding="utf-8"))
+    k, why = VARIANTS[key]
+    r = dict(key=key, title="Serbia", k=k, kShade=c.get("kShade", 5), model=c["model"], data=c["data"], why=why, unit="polling stations", panels=True)
+    json.dump(r, open(os.path.join(REPO, "assets", "countries", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
-    serbia()
+    keys = sys.argv[1:] or ["serbia"] + [k for k in VARIANTS if os.path.exists(os.path.join(REPO, "data", k, "data.json"))]
+    for key in keys:
+        serbia(key)
+        if key in VARIANTS: page(key)

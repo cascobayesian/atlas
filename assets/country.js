@@ -35,6 +35,9 @@
     // Austria: 3% rule K = 8, 1% rule K = 25
     austria: { to: "austria_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 25, the largest K up to which every bloc holds at least 1% of municipalities" },
     austria_1pct: { to: "austria", label: "1%", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of municipalities" },
+    // Serbia: polling stations, 3% rule K = 8, 1% rule K = 22 (strict readings)
+    serbia: { to: "serbia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 22, the largest K up to which every bloc holds at least 1% of stations" },
+    serbia_1pct: { to: "serbia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of stations" },
     portugal_1pct: { to: "portugal", label: "1%", on: true, tip: "Back to the 3% blocs: K = 10, the largest K up to which every bloc holds at least 3% of parishes" },
     // Israel: two buttons, the 1% rule and the 2006–2026 elections, each pressed on the pages it shows
     israel: [{ to: "israel_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 19 on the 2019–2022 elections" },
@@ -60,7 +63,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=74";
+    const V = "?v=75";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
