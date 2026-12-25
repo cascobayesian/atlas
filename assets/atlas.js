@@ -872,7 +872,8 @@
             `<div class="ap-ticks">${[0, 25, 50, 75, 100].map(x => `<span style="left:${x}%">${x}%</span>`).join("")}</div>` +
             `<p>Two-candidate share (Democrat against Republican). ${esc(D.title)} overall: ${PRES_PLACE == null ? "&ndash;" : Math.round(PRES_PLACE) + "%"}. Gray: no returns.</p>` } ];
       if (!G.panels && !biden.some(v => v != null)) K.splice(K.findIndex(x => x.k === "dem"), 1);   // no presidential returns for this place
-      host.innerHTML = `<div class="ap-demog-grid">${K.map(x => `<figure><div class="ap-title">${x.t}${ENLARGE(x.k, x.t)}</div>` +
+      host.innerHTML = (OV && OV.banner ? `<p class="ap-note" role="note" style="border:1px solid #d9b44a;background:#fff8e1;border-radius:4px;padding:.55rem .75rem;margin:0 0 .8rem">${OV.banner}</p>` : "") +   // a page's notice on its census panels (e.g. municipal values on a section page)
+        `<div class="ap-demog-grid">${K.map(x => `<figure><div class="ap-title">${x.t}${ENLARGE(x.k, x.t)}</div>` +
           `<div data-slot="${x.k}"><div class="ap-pca ap-pca-sm" id="ap-pca-${x.k}"></div></div><figcaption>${x.key}</figcaption></figure>`).join("")}</div>` +
         (G.note === "" ? "" : G.note ? `<p class="ap-note">${G.note}</p>` : `<p class="ap-note">The same points and the same turning view as the PCA above. Hover a bloc in the list to bring it forward here too. ` +
         `PC1 accounts for ${Math.round(100 * lg.r2_pc1_logdens)}% of the variation in log density, ${Math.round(100 * lg.r2_pc1_white)}% in white share and ` +

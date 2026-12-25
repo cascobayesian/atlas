@@ -23,6 +23,9 @@
   const HR_PS = { to: "croatia_ps", label: "Stations", on: false, tip: "Show the polling-station blocs (6,793 stations, K = 12, 3% rule)" };
   const HR_BACK = { to: "croatia", label: "Stations", on: true, tip: "Back to the units of local self-government (3,059 units, K = 13, 3% rule)" };
   const VARIANTS = { croatia: HR_PS,
+    // Bulgaria: the default page is the 265 municipalities (K = 11); polling sections of April 2026, 2021–2026 elections (provisional K = 10)
+    bulgaria: { to: "bulgaria_sec", label: "Sections", on: false, tip: "Show the polling-section blocs (12,228 sections, 2021–2026 elections, provisional K = 10)" },
+    bulgaria_sec: { to: "bulgaria", label: "Sections", on: true, tip: "Back to the municipalities (265 municipalities, 2013–2026 elections, K = 11)" },
     croatia_ps: [{ to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" }, HR_BACK],
     croatia_1pct: [{ to: "croatia_ps", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" }, HR_BACK],
     portugal: { to: "portugal_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 29, the largest K up to which every bloc holds at least 1% of parishes" },
@@ -63,7 +66,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=75";
+    const V = "?v=76";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
