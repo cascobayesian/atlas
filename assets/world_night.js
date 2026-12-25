@@ -15,7 +15,7 @@
   // one hue per fitted country (HCL degrees), chosen by hand so that neighbouring fitted countries contrast; a country
   // added later without an entry gets a golden-angle hue
   const HUE_FIX = { "Austria": 10, "Germany": 255, "Czechia": 135, "Poland": 45, "Slovakia": 315, "Hungary": 95, "Switzerland": 175,
-    "Netherlands": 30, "Croatia": 205, "Bosnia and Herz.": 340, "Serbia": 60, "Romania": 280, "Bulgaria": 160, "Israel": 225,
+    "Netherlands": 30, "Croatia": 205, "Bosnia and Herz.": 340, "Serbia": 60, "Macedonia": 300, "Romania": 280, "Bulgaria": 160, "Israel": 225,
     "India": 120, "Japan": 0, "Colombia": 300, "Canada": 50, [US_NAME]: 330 };
   const HUE = new Map(ALL.map((c, i) => [c.name, HUE_FIX[c.name] ?? (20 + i * 137.508) % 360]));
   HUE.set(US_NAME, HUE_FIX[US_NAME]);

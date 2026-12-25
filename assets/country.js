@@ -27,6 +27,9 @@
     bulgaria: { to: "bulgaria_muni", label: "Municipalities", on: false, tip: "Show the municipal blocs (265 municipalities, 2013–2026 elections, K = 11)" },
     bulgaria_muni: { to: "bulgaria", label: "Municipalities", on: true, tip: "Back to the polling-section blocs (12,228 sections, 2021–2026 elections, provisional K = 10)" },
     croatia_ps: [{ to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" }, HR_BACK],
+    // North Macedonia (DRAFT): polling stations, 3% rule K = 9 and strict 1% rule K = 14
+    macedonia: { to: "macedonia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 14, the largest K before the first K whose smallest bloc falls under 1% of stations" },
+    macedonia_1pct: { to: "macedonia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 9, the largest K up to which every bloc holds at least 3% of stations" },
     croatia_1pct: [{ to: "croatia_ps", label: "1%", on: true, tip: "Back to the 3% blocs: K = 12, the largest K up to which every bloc holds at least 3% of stations" }, HR_BACK],
     portugal: { to: "portugal_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 29, the largest K up to which every bloc holds at least 1% of parishes" },
     // Norway: the 2025 municipalities, with Oslo, Bergen, Stavanger and Trondheim by polling district, 3% (K = 13) and 1% (K = 19)

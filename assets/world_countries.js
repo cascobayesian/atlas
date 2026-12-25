@@ -245,6 +245,9 @@ const FITTED = [
     figs: [
       ["map.png", "Bloc map, K = 10, on the 2,999 RPE polling areas, with Ljubljana and Maribor insets. Blocs numbered by 2026 SDS share, highest first; legend gives areas, 2026 voters, the municipality with most voters and the bloc's mean 2026 shares of its three largest lists. Names are drafts."],
       ["pca.gif", "Rotating Jensen–Shannon principal coordinates of the polling areas' 2011–2026 list shares, coloured by the K = 10 blocs. PC1 (28%) runs from Svoboda and Positive Slovenia to SDS; PC2 (8%) is the NSi vote against SLS, SD and DeSUS."]] },
+  { name: "Macedonia", key: "macedonia", title: "North Macedonia", k: 9, k4: "assets/world_k4/macedonia.json", kShade: 5, model: "Dirichlet-multinomial mixture",
+    data: "3,463 polling stations of 2024, parliamentary elections 2016 and 2024 (2016 stations linked to 2024 by number, then settlement; 97% of 2016 votes by number); lists with at least 1% nationally plus Other; no station boundaries are published, so the maps draw each station as a Voronoi cell around its polling place",
+    why: "DRAFT. K = 9 by the 3% rule on a K = 2–35 sweep (ten starts each): every K up to 9 keeps all blocs at 3% of stations or more (smallest 173, 5.0%); at K = 10 the smallest bloc (Kumanovo, ZNAM) falls to 82 (2.4%). Five of the ten K = 9 starts reach the best fit. The strict 1% rule gives K = 14 (smallest 38 stations, 1.1%; 0.98% at K = 15; one start of ten at the best fit): the 1% button. Draft bloc names; the globe shades the K = 5 blocs (VMRO core, Macedonian cities, mixed Macedonian-led, mixed Albanian-plurality, Albanian heartland)" },
   { name: "Spain", key: "spain", title: "Spain", k: 14, grey: true, model: "Dirichlet-multinomial mixture",
     data: "36,459 secciones censales (the units of the July 2023 election, INE 2023 maps), Congreso general elections 2011, 2015, 2016, April 2019, November 2019 and 2023; earlier secciones carried onto the 2023 map by area weighted by 2023 electors; lists with at least 1% nationally, plus regional lists with at least 15% in a province, the rest as Other; blank, null and CERA votes left out",
     why: "K = 14 by the 3% rule: the largest K whose smallest bloc holds at least 3% of secciones (3.2%; zeta = 0.5 gives K = 15), on a sweep of K = 2–30 with ten starts each; the 1% rule is not reached by K = 30 (smallest bloc 1.2%), and K = 31–40 are being fitted. For K of 10 and above the best fit is found by only one start. Bloc names are drafts.",
@@ -282,8 +285,7 @@ const STARTED = [
   { name: "Turkey", note: "work begun" },
   { name: "South Africa", note: "work begun" },
   { name: "Kenya", note: "work begun" },
-  { name: "Nigeria", note: "work begun" },
-  { name: "Macedonia", note: "work begun" }
+  { name: "Nigeria", note: "work begun" }
 ];
 const CANADA = { name: "Canada", key: "canada", title: "Canada", k: 15, k4: "assets/world_k4/canada.json", model: "Dirichlet-multinomial mixture",
   data: "70,644 polling divisions, federal elections 2015–2025; full interactive panels",
