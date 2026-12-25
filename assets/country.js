@@ -38,6 +38,9 @@
     // Austria: 3% rule K = 8, 1% rule K = 25
     austria: { to: "austria_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 25, the largest K up to which every bloc holds at least 1% of municipalities" },
     austria_1pct: { to: "austria", label: "1%", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of municipalities" },
+    // Hungary: settlements, 3% rule K = 9, 1% rule K = 24 (strict readings, K = 2–35 sweep)
+    hungary: { to: "hungary_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of settlements" },
+    hungary_1pct: { to: "hungary", label: "1%", on: true, tip: "Back to the 3% blocs: K = 9, the largest K up to which every bloc holds at least 3% of settlements" },
     // Serbia: polling stations, 3% rule K = 8, 1% rule K = 22 (strict readings)
     serbia: { to: "serbia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 22, the largest K up to which every bloc holds at least 1% of stations" },
     serbia_1pct: { to: "serbia", label: "1%", on: true, tip: "Back to the 3% blocs: K = 8, the largest K up to which every bloc holds at least 3% of stations" },
