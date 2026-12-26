@@ -168,9 +168,9 @@ const FITTED = [
     figs: [
       ["map.png", "Bloc map, K = 15: the Voronoi catchments of the 2026 polling places, clipped to the state outlines, filled with their bloc's colour. Blocs numbered by 2026 PT minus PL share, most PT first; the names are drafts."],
       ["pca.gif", "Rotating Jensen–Shannon principal coordinates (landmark MDS) of the polling places' first-round vote shares 2018–2026, coloured by the K = 15 blocs. PC1 (71%) runs from PT to PL; PC2 (9%) is the Missão vote of 2026; PC3 (3%) blank votes."]] },
-  { name: "Bulgaria", key: "bulgaria", title: "Bulgaria", k: 10, k4: "assets/world_k4/bulgaria.json", kShade: 4, model: "Dirichlet-multinomial mixture",
+  { name: "Bulgaria", key: "bulgaria", title: "Bulgaria", k: 14, k4: "assets/world_k4/bulgaria.json", kShade: 4, model: "Dirichlet-multinomial mixture",
     data: "12,228 domestic polling sections of April 2026, National Assembly elections April 2021 – April 2026 (8 elections) re-expressed on the 2026 sections; each election's lists with at least 1% nationally plus Other",
-    why: "Provisional fit at K = 10 (ten starts, zeta = 1; 9 of 10 reach the best fit; smallest bloc 775 sections, 6.3%). The K = 2–30 sweep for the 3% and 1% rules is under way; the bloc names are drafts; the globe shades the K = 4 blocs of the municipal fit (265 municipalities, 2013–2026, K = 11), which has its own page", pca: false,
+    why: "K = 14 by the 3% rule taken strictly, on a K = 2–45 sweep at zeta = 1 (ten starts each): every K up to 14 keeps all blocs at 3% of the sections or more (K = 14: smallest bloc 525 sections, 4.3%); at K = 15 the smallest falls to 302 (2.5%). Four of the ten K = 14 starts reach the best fit. Draft bloc names; the globe shades the K = 4 blocs of the municipal fit (265 municipalities, 2013–2026, K = 11), which has its own page", pca: false,
     figs: [["map.png", "Bloc map of the municipal fit, K = 11 (draft names), blocs numbered by 2026 Progressive Bulgaria share, highest first."]] },
   { name: "Colombia", key: "colombia", title: "Colombia", k: 19, k4: "assets/world_k4/colombia.json", model: "Dirichlet-multinomial mixture",
     data: "municipalities, Senate national-constituency votes 2018–2026",

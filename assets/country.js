@@ -23,9 +23,10 @@
   const HR_PS = { to: "croatia_ps", label: "Stations", on: false, tip: "Show the polling-station blocs (6,793 stations, K = 12, 3% rule)" };
   const HR_BACK = { to: "croatia", label: "Stations", on: true, tip: "Back to the units of local self-government (3,059 units, K = 13, 3% rule)" };
   const VARIANTS = { croatia: HR_PS,
-    // Bulgaria: the default page is the 12,228 polling sections of April 2026, 2021–2026 elections (provisional K = 10); municipalities 2013–2026 (K = 11)
-    bulgaria: { to: "bulgaria_muni", label: "Municipalities", on: false, tip: "Show the municipal blocs (265 municipalities, 2013–2026 elections, K = 11)" },
-    bulgaria_muni: { to: "bulgaria", label: "Municipalities", on: true, tip: "Back to the polling-section blocs (12,228 sections, 2021–2026 elections, provisional K = 10)" },
+    // Bulgaria: the default page is the 12,228 polling sections of April 2026, 2021–2026 elections, 3% rule K = 14, 1% rule K = 33; municipalities 2013–2026 (K = 11)
+    bulgaria: [{ to: "bulgaria_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 33, the largest K up to which every bloc holds at least 1% of sections" }, { to: "bulgaria_muni", label: "Municipalities", on: false, tip: "Show the municipal blocs (265 municipalities, 2013–2026 elections, K = 11)" }],
+    bulgaria_1pct: [{ to: "bulgaria", label: "1%", on: true, tip: "Back to the 3% blocs: K = 14, the largest K up to which every bloc holds at least 3% of sections" }, { to: "bulgaria_muni", label: "Municipalities", on: false, tip: "Show the municipal blocs (265 municipalities, 2013–2026 elections, K = 11)" }],
+    bulgaria_muni: { to: "bulgaria", label: "Municipalities", on: true, tip: "Back to the polling-section blocs (12,228 sections, 2021–2026 elections, K = 14, 3% rule)" },
     croatia_ps: [{ to: "croatia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 24, the largest K up to which every bloc holds at least 1% of stations" }, HR_BACK],
     // North Macedonia (DRAFT): polling stations, 3% rule K = 9 and strict 1% rule K = 14
     macedonia: { to: "macedonia_1pct", label: "1%", on: false, tip: "Show the 1% blocs: K = 14, the largest K before the first K whose smallest bloc falls under 1% of stations" },
@@ -75,7 +76,7 @@
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
     main.insertAdjacentHTML("beforeend", `<div id="ap-mount"></div>`);
-    const V = "?v=77";
+    const V = "?v=79";
     return Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css", "assets/bloc_profiles.css" + V, "assets/atlas.css" + V,
       "assets/site.css" + V, "assets/country_panel.css" + V].map(loadCSS))
       .then(() => loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"))
