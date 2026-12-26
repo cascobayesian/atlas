@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAFT New York City (2% rule, &zeta; = 1) &middot; Atlas of Voting Blocs</title>
+<meta name="description" content="Voting blocs in 38 US states and cities, inferred from precinct-level ballot questions and races with a beta-binomial mixture model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<link rel="stylesheet" href="bloc_profiles.css">
+<link rel="stylesheet" href="atlas_heatmap.css">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="site.css">
+<script>if (0) try { if (sessionStorage.getItem("atlas-scroll") && /[?&]place=/.test(location.search)) document.documentElement.classList.add("restoring"); } catch (e) {}</script>
+<style>.restoring body { visibility: hidden; }</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><span class="site-name">Voting blocs &middot; New York City</span></div></header>
+<main class="wrap">
+<p class="ap-note" role="note" style="border:1px solid #d9b44a;background:#fff8e1;border-radius:4px;padding:.55rem .75rem;margin:1rem 0"><b>Draft for discussion.</b> New York City voting blocs from a beta-binomial mixture fitted to 30 ballot measures, 2014&ndash;2024 (EM, &zeta; = 1, K = 13: the largest number of blocs with every bloc at least 2% of election districts). Bloc names are provisional.</p>
+<div id="ap-mount"></div>
+</main>
+<footer class="site-foot"><div class="wrap">Basemap &copy; OpenFreeMap, OpenMapTiles, OpenStreetMap.</div></footer>
+<script src="host.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+<script src="panel.js"></script>
+<script>
+  (() => { const ap = document.getElementById("ap");
+    ap.dataset.place = "nyc_2pct_z1"; ap.dataset.data = "./"; ap.dataset.over = "nyc_2pct_z1/over.json";
+    ap.dataset.why = "13, the largest number of blocs (K = 2&ndash;30, ten random starts each) in which every bloc holds at least 2% of the city&rsquo;s election districts; coarsened likelihood &zeta; = 1";
+    const c = document.getElementById("ap-colors"); if (c) c.remove();   // draft: no "About the color scheme"
+    const p = document.getElementById("ap-place"); if (p) p.closest(".ap-pick").hidden = true; })();
+</script>
+<script src="high_contrast.js"></script>
+<script src="atlas_draft.js"></script>
+<script src="primary.js"></script>
+</body>
+</html>
