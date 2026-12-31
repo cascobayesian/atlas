@@ -75,7 +75,7 @@
     document.title = `${C.title} · Atlas of Voting Blocs`;
     document.body.classList.add("light");
     document.querySelector(".ng-head").outerHTML = `<header class="site-head"><div class="wrap"><a class="site-name" href="./">Atlas of Voting Blocs</a>` +
-      `<nav class="site-nav" aria-label="Sections"><a href="./">Countries</a><a href="cities.html">Cities</a></nav>` +
+      `<nav class="site-nav" aria-label="Sections"><a href="./">Countries</a><a href="cities.html">Cities</a><a href="talks/nyc-blocs/">Voting Bloc Explainer</a></nav>` +
       `<a class="site-home" href="https://cascobayesian.github.io/">Jack O&rsquo;Brien &middot; Bowdoin College</a></div></header>`;
     const main = document.querySelector("main"); main.className = "wrap";
     ["c-title", "c-sub", "c-why", "c-panels", "c-row", "c-detail"].forEach(id => $(id).hidden = true);
