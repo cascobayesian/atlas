@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAFT Maine (67 questions, &zeta; = 1) &middot; Atlas of Voting Blocs</title>
+<meta name="description" content="Voting blocs in 38 US states and cities, inferred from precinct-level ballot questions and races with a beta-binomial mixture model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<link rel="stylesheet" href="bloc_profiles.css">
+<link rel="stylesheet" href="atlas_heatmap.css">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="site.css">
+<script>if (0) try { if (sessionStorage.getItem("atlas-scroll") && /[?&]place=/.test(location.search)) document.documentElement.classList.add("restoring"); } catch (e) {}</script>
+<style>.restoring body { visibility: hidden; }</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><span class="site-name">Voting blocs &middot; Maine</span></div></header>
+<main class="wrap">
+<p class="ap-note" role="note" style="border:1px solid #d9b44a;background:#fff8e1;border-radius:4px;padding:.55rem .75rem;margin:1rem 0"><b>Draft for discussion.</b> Maine voting blocs from a beta-binomial mixture fitted to 67 statewide ballot questions, 2008&ndash;2025 (stepping-stone, &zeta; = 1; 12 blocs, the most probable number). Five questions the model fits worst are left out: the 2008 and 2010 Oxford County casino, 2011 racetrack slots, 2011 Lewiston casino and 2009 school district consolidation repeal. Bloc names are provisional.</p>
+<div id="ap-mount"></div>
+</main>
+<footer class="site-foot"><div class="wrap">Basemap &copy; OpenFreeMap, OpenMapTiles, OpenStreetMap.</div></footer>
+<script src="host.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+<script src="panel.js"></script>
+<script>
+  (() => { const ap = document.getElementById("ap");
+    ap.dataset.place = "me_drop5_z1"; ap.dataset.data = "./"; ap.dataset.over = "me_drop5_z1/over.json"; ap.dataset.state = "1";
+    ap.dataset.why = "12, the most probable number of occupied blocs (p = 0.77; 13 has 0.23) pooled over stepping-stone runs at K = 3&ndash;20, three replicates each, on the 67 statewide questions left after dropping the five that the model fits worst (2008 and 2010 Oxford County casino, 2011 racetrack slots, 2011 Lewiston casino, 2009 school district consolidation repeal); coarsened likelihood &zeta; = 1";
+    const c = document.getElementById("ap-colors"); if (c) c.remove();   // no link back into the atlas
+    const p = document.getElementById("ap-place"); if (p) p.closest(".ap-pick").hidden = true; })();
+</script>
+<script src="high_contrast.js"></script>
+<script src="atlas_draft.js"></script>
+</body>
+</html>
